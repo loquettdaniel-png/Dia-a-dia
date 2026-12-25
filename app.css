@@ -153,6 +153,7 @@ h3 { font-size: 16.5px; font-weight: 700; }
 [data-course="lua"] .node.done .bub, [data-course="py"] .node.done .bub { color: #fff; }
 .node.cur .bub { background: var(--grad); color: #fff; animation: pulse 2s infinite; }
 .node.cur::before { content: 'COMEÇAR'; position: absolute; top: -30px; padding: 4px 12px; border-radius: 10px; background: var(--s1); border: 1px solid var(--line2); font-size: 12px; font-weight: 800; color: var(--c2); letter-spacing: .06em; animation: bob 1.6s ease-in-out infinite; }
+.node.cur { margin-top: 40px; }
 .node.proj .bub { border-radius: 24px; }
 .node .lab { font-size: 13.5px; font-weight: 700; text-align: center; line-height: 1.25; color: var(--mu); max-width: 200px; }
 .node.done .lab, .node.cur .lab { color: var(--tx); }
@@ -379,3 +380,12 @@ body.lesson #view { padding-top: calc(var(--top) + 76px); padding-bottom: calc(v
 
 @media (min-width: 700px) { .courses { grid-template-columns: 1fr 1fr 1fr; } .course { flex-direction: column; text-align: center; } .course .pc { margin: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* lista de aulas e copiar resumos */
+.idxbtn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 14px; font-weight: 800; font-size: 14px; background: var(--cbg, var(--s2)); color: var(--tx); border: 1px solid var(--line); box-shadow: inset 0 0 0 1.5px var(--c, transparent); }
+.idx-m { margin: 16px 2px 8px; font-weight: 800; font-size: 14px; color: var(--mu); letter-spacing: .2px; }
+.num { display: inline-block; min-width: 30px; padding: 1px 6px; margin-right: 4px; border-radius: 8px; font: 700 12.5px/1.5 JBM, ui-monospace, monospace; text-align: center; background: var(--cbg, var(--s2)); color: var(--c, var(--tx)); }
+.node .lab .num { min-width: 0; padding: 0 5px; margin-right: 2px; font-size: 11px; }
+.li.idx.lock { opacity: .72; }
+.li.idx.cur { box-shadow: inset 0 0 0 2px var(--c); }
+.cpb { flex: none; padding: 5px 10px; border-radius: 10px; font-weight: 700; font-size: 13px; background: var(--s2); border: 1px solid var(--line); color: var(--tx); }

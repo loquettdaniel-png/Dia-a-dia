@@ -124,7 +124,7 @@
     const s = S(); trCourse = trCourse || s.last || s.first; const c = course(trCourse);
     document.body.dataset.course = c.id;
     let html = `<div class="ltabs">${SC.ORDER.map(id => `<button data-tc="${id}" aria-pressed="${id === c.id}" data-course="${id}"><img src="${LOGO[id]}" alt="">${course(id).short}</button>`).join('')}</div>
-      <div class="trhead"><img src="${LOGO[c.id]}" alt=""><div><h1 style="font-size:24px">${c.name}</h1><div class="mu small">${SC.doneIn(c.id)} de ${c.all.length} aulas · ${pct(c.id)}%</div></div></div>
+      <div class="trhead"><img src="${LOGO[c.id]}" alt=""><div style="flex:1;min-width:0"><h1 style="font-size:24px">${c.name}</h1><div class="mu small">${SC.doneIn(c.id)} de ${c.all.length} aulas · ${pct(c.id)}%</div></div><button class="idxbtn" id="tIdx" aria-label="Lista de todas as aulas">📑 Lista</button></div>
       <p class="mu" style="margin:0 2px 6px;font-size:15px">${c.desc}</p>`;
     const curL = nextLesson(c.id);
     c.modules.forEach(m => {
@@ -133,7 +133,7 @@
       m.lessons.forEach((l, i) => {
         const st = status(l), x = Math.round(Math.sin((l.gi) * 1.1) * 62);
         const icon = st === 'done' ? '✓' : st === 'lock' ? '🔒' : (l.proj ? '🛠️' : '★');
-        html += `<div class="node ${st} ${l.proj ? 'proj' : ''}" style="transform:translateX(${x}px)"><button class="bub" data-l="${l.id}" aria-label="${esc(l.t)}">${l.proj && st !== 'lock' ? (st === 'done' ? '🏆' : '🛠️') : icon}</button><div class="lab">${esc(l.t)}</div></div>`;
+        html += `<div class="node ${st} ${l.proj ? 'proj' : ''}" style="transform:translateX(${x}px)"><button class="bub" data-l="${l.id}" aria-label="${esc(l.t)}">${l.proj && st !== 'lock' ? (st === 'done' ? '🏆' : '🛠️') : icon}</button><div class="lab"><b class="num">${num(l)}</b> ${esc(l.t)}</div></div>`;
       });
       html += `</div>`;
     });
@@ -142,15 +142,47 @@
     $$('[data-tc]').forEach(b => b.onclick = () => { trCourse = b.dataset.tc; S().last = trCourse; SC.save(); go('trilhas'); });
     $$('[data-l]').forEach(b => b.onclick = () => lessonSheet(findLesson(b.dataset.l)));
     $('#tCert') && ($('#tCert').onclick = () => certificate(c.id));
+    $('#tIdx').onclick = () => lessonIndex(c.id);
     const cur = $('.node.cur'); if (cur) setTimeout(() => cur.scrollIntoView({ block: 'center', behavior: 'smooth' }), 120);
+  }
+  const num = l => `${l.mi + 1}.${l.mod.lessons.indexOf(l) + 1}`;
+  // texto simples (sem marcações) para colar em outro app, como o Pastas Online
+  const plain = t => (t || '').replace(/```[a-z]*[^\n]*\n([\s\S]*?)```/g, (_, c) => c.replace(/\n$/, '').split('\n').map(x => '    ' + x).join('\n')).replace(/\*\*(.+?)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1').replace(/^[*!?]?> ?/gm, '').replace(/^### ?/gm, '').replace(/^\|(.*)\|\s*$/gm, (_, r) => r.split('|').map(x => x.trim()).join(' — ')).replace(/^\n+|\s+$/g, '');
+  const lessonText = l => `${course(l.course).name} · Aula ${num(l)}: ${l.t}\n\n${plain(l.note)}`;
+  function copy(txt, msg) {
+    const done = () => SC.toast(msg || '📋 Copiado! Agora é só colar.');
+    const fallback = () => { const t = document.createElement('textarea'); t.value = txt; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { SC.toast('Não deu para copiar 😕'); } document.body.removeChild(t); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
+  }
+  const norm = x => (x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  /* lista de todas as aulas, com número, nome e busca */
+  function lessonIndex(cid) {
+    const draw = (cid, q) => {
+      const c = course(cid); q = norm(q); let h = '';
+      c.modules.forEach(m => {
+        const ls = m.lessons.filter(l => !q || norm(num(l) + ' ' + l.t + ' ' + (l.d || '') + ' ' + m.t).includes(q));
+        if (!ls.length) return;
+        h += `<div class="idx-m">${m.e} Módulo ${m.i + 1} · ${esc(m.t)}</div><div class="list">` + ls.map(l => { const st = status(l); return `<button class="li idx ${st}" data-il="${l.id}"><span class="e">${st === 'done' ? '✅' : st === 'cur' ? '▶️' : l.proj ? '🛠️' : '⚪'}</span><div style="min-width:0"><div class="t"><span class="num">${num(l)}</span> ${esc(l.t)}</div><div class="d">${esc(l.d || '')}${st === 'cur' ? ' · <b style="color:var(--c)">você está aqui</b>' : ''}</div></div><span class="x">›</span></button>`; }).join('') + `</div>`;
+      });
+      return h || `<div class="empty-st"><div class="e">🔎</div>Nenhuma aula com esse nome.</div>`;
+    };
+    let cur = cid;
+    sheet(`<h2>📑 Todas as aulas</h2><div class="ltabs" style="margin-top:10px">${SC.ORDER.map(id => `<button data-ic="${id}" data-course="${id}" aria-pressed="${id === cur}"><img src="${LOGO[id]}" alt="">${course(id).short}</button>`).join('')}</div>
+      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ixQ" placeholder="Procurar pelo nome ou número (ex.: 3.2)" aria-label="Procurar aula"></div><div id="ixB" data-course="${cur}"></div>`, sh => {
+      const B = $('#ixB', sh), Q = $('#ixQ', sh);
+      const render = () => { B.dataset.course = cur; B.innerHTML = draw(cur, Q.value); $$('[data-il]', B).forEach(b => b.onclick = () => lessonSheet(findLesson(b.dataset.il))); };
+      $$('[data-ic]', sh).forEach(b => b.onclick = () => { cur = b.dataset.ic; $$('[data-ic]', sh).forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+      Q.oninput = render; render();
+      const here = $('.idx.cur', B); if (here) setTimeout(() => here.scrollIntoView({ block: 'center' }), 60);
+    });
   }
   const findLesson = id => { for (const c of SC.ORDER) { const l = course(c).all.find(x => x.id === id); if (l) return l; } };
   function lessonSheet(l) {
     const st = status(l), nEx = l.steps.filter(s => s.ex).length, nQ = l.steps.filter(s => s.quiz).length;
-    sheet(`<div data-course="${l.course}"><div class="kicker">${course(l.course).name} · Módulo ${l.mi + 1}</div><h2>${esc(l.t)}</h2><p class="mu" style="margin:6px 0 14px">${esc(l.d || l.mod.t)}</p>
+    sheet(`<div data-course="${l.course}"><div class="kicker">${course(l.course).name} · Aula ${num(l)} · ${esc(l.mod.t)}</div><h2>${esc(l.t)}</h2><p class="mu" style="margin:6px 0 14px">${esc(l.d || l.mod.t)}</p>
       <div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:18px"><span class="pill">⏱️ ${l.min || Math.max(3, l.steps.length)} min</span><span class="pill">📖 ${l.steps.length - nEx - nQ} explicações</span>${nQ ? `<span class="pill">🤔 ${nQ} perguntas</span>` : ''}${nEx ? `<span class="pill">💻 ${nEx} exercícios</span>` : ''}${st === 'done' ? '<span class="pill" style="color:var(--ok)">✓ Feita</span>' : ''}</div>
       ${st === 'lock' ? `<p class="small mu" style="margin:-6px 0 14px">🔒 Essa aula vem depois. Recomendo seguir a ordem, mas você pode pular se já sabe o assunto.</p>` : ''}
-      <button class="btn ${st === 'lock' ? 'ghost' : 'pri'} block" id="lsGo">${st === 'done' ? '🔁 Refazer aula' : st === 'lock' ? 'Pular para esta aula' : '▶ Começar aula'}</button></div>`, sh => { $('#lsGo', sh).onclick = () => { closeSheet(true); history.replaceState({ sc: 'root' }, ''); openLesson(l); }; });
+      <button class="btn ${st === 'lock' ? 'ghost' : 'pri'} block" id="lsGo">${st === 'done' ? '🔁 Refazer aula' : st === 'lock' ? 'Pular para esta aula' : '▶ Começar aula'}</button>${l.note && st === 'done' ? `<button class="btn ghost block" id="lsCp" style="margin-top:10px">📋 Copiar resumo da aula</button>` : ''}</div>`, sh => { $('#lsCp', sh) && ($('#lsCp', sh).onclick = () => copy(lessonText(l))); $('#lsGo', sh).onclick = () => { closeSheet(true); history.replaceState({ sc: 'root' }, ''); openLesson(l); }; });
   }
 
   /* ================= AULA ================= */
@@ -158,7 +190,7 @@
     CodeEd.hideKeybar();
     const steps = opts.steps || l.steps.slice();
     lessonState = { l, steps, i: 0, xp: 0, first: 0, wrong: 0, redo: !!S().done[l.id], retry: new Set(), daily: !!opts.daily, finished: false };
-    S().last = l.course; SC.save();
+    S().last = l.course; trCourse = l.course; SC.save();
     document.body.classList.add('lesson'); document.body.dataset.course = l.course;
     history.pushState({ sc: 'lesson' }, '');
     renderStep();
@@ -447,17 +479,19 @@
   function caderno() {
     const s = S(); const c = course(trCourse || s.last || s.first); document.body.dataset.course = c.id;
     const doneL = c.all.filter(l => s.done[l.id] && l.note);
-    V.innerHTML = `<div class="pgh"><h1>Caderno</h1></div>
+    V.innerHTML = `<div class="pgh"><h1 style="flex:1">Caderno</h1><button class="idxbtn" id="nbIdx2">📑 Aulas</button></div>
       <div class="ltabs">${SC.ORDER.map(id => `<button data-nc="${id}" data-course="${id}" aria-pressed="${id === c.id}"><img src="${LOGO[id]}" alt="">${course(id).short}</button>`).join('')}</div>
       <div class="chips" style="margin-bottom:14px">${[['res', '📒 Resumos'], ['glo', '📖 Glossário'], ['err', '🔁 Revisar erros'], ['cola', '🧾 Cola rápida']].map(([k, n]) => `<button class="chip" data-nt="${k}" aria-pressed="${nbTab === k}">${n}</button>`).join('')}</div>
       <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="nbQ" placeholder="Procurar no caderno…" aria-label="Procurar"></div><div id="nbB"></div>`;
     $$('[data-nc]').forEach(b => b.onclick = () => { trCourse = b.dataset.nc; go('caderno'); });
     $$('[data-nt]').forEach(b => b.onclick = () => { nbTab = b.dataset.nt; go('caderno'); });
+    $('#nbIdx2').onclick = () => lessonIndex(c.id);
     const render = q => {
-      q = (q || '').toLowerCase(); let h = '';
+      q = (q || '').toLowerCase(); let h = '', items = [];
       if (nbTab === 'res') {
-        const items = doneL.filter(l => !q || (l.t + l.note).toLowerCase().includes(q));
-        h = items.length ? items.map(l => `<div class="nb-item"><h3>✅ ${esc(l.t)}</h3><div class="md">${md(l.note, c.id)}</div></div>`).join('') : `<div class="empty-st"><div class="e">📒</div>${doneL.length ? 'Nada encontrado.' : 'Os resumos aparecem aqui conforme você termina as aulas de ' + c.name + '.'}</div>`;
+        items = doneL.filter(l => !q || norm(num(l) + ' ' + l.t + ' ' + l.note).includes(norm(q)));
+        let lastM = -1;
+        h = items.length ? `<div class="row" style="gap:8px;margin:0 0 12px"><button class="idxbtn" id="nbAll" style="flex:1">📋 Copiar todos (${items.length})</button><button class="idxbtn" id="nbIdx" style="flex:1">📑 Lista de aulas</button></div>` + items.map(l => { const mh = l.mi !== lastM ? `<div class="idx-m">${l.mod.e} Módulo ${l.mi + 1} · ${esc(l.mod.t)}</div>` : ''; lastM = l.mi; return `${mh}<div class="nb-item"><h3><span class="num">${num(l)}</span><span style="flex:1">${esc(l.t)}</span><button class="cpb" data-cp="${l.id}" aria-label="Copiar resumo">📋 Copiar</button></h3><div class="md">${md(l.note, c.id)}</div></div>`; }).join('') : `<div class="empty-st"><div class="e">📒</div>${doneL.length ? 'Nada encontrado.' : 'Os resumos aparecem aqui conforme você termina as aulas de ' + c.name + '.'}</div>`;
       } else if (nbTab === 'glo') {
         const g = (c.glossary || []).filter(([t, d]) => !q || (t + d).toLowerCase().includes(q));
         h = `<div class="card"><dl class="gl" style="margin:0">${g.map(([t, d]) => `<dt>${SC.inline(t)}</dt><dd>${SC.inline(d)}</dd>`).join('')}</dl></div>`;
@@ -472,6 +506,9 @@
       }
       $('#nbB').innerHTML = h; bindBlocks($('#nbB'), c.id);
       $$('[data-rl]').forEach(b => b.onclick = () => openLesson(findLesson(b.dataset.rl)));
+      $$('[data-cp]').forEach(b => b.onclick = () => copy(lessonText(findLesson(b.dataset.cp))));
+      $('#nbAll') && ($('#nbAll').onclick = () => copy(`📒 O que eu aprendi de ${c.name} (StudyCode)\n\n` + items.map(lessonText).join('\n\n────────\n\n'), `📋 ${items.length} resumos copiados!`));
+      $('#nbIdx') && ($('#nbIdx').onclick = () => lessonIndex(c.id));
     };
     $('#nbQ').oninput = e => render(e.target.value); render('');
   }
