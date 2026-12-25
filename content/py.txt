@@ -1,0 +1,3146 @@
+::course py | Python | Python
+::tag A mais fácil para começar · jogos, IA, automação
+::why Fácil de ler, ótima para começar. Usada em IA, ciência e automação.
+::desc Python é famosa por ser fácil de ler: parece quase inglês. É usada no YouTube, Instagram, Netflix, em inteligência artificial e em robôs. Ótima primeira linguagem!
+
+::glossary
+Programa :: Uma lista de instruções que o computador segue, na ordem, de cima para baixo.
+Código :: O texto que você escreve numa linguagem de programação.
+`print()` :: Mostra algo na tela.
+Variável :: Uma caixinha com nome que guarda um valor. Ex.: `idade = 12`.
+String (`str`) :: Um texto, sempre entre aspas: `"Olá"`.
+Inteiro (`int`) :: Número sem vírgula: `7`, `-3`, `100`.
+Decimal (`float`) :: Número com ponto: `3.14`, `0.5`.
+Booleano (`bool`) :: Só pode ser `True` (verdadeiro) ou `False` (falso).
+`input()` :: Pede para o usuário digitar algo. Sempre devolve um texto.
+Condição :: Uma pergunta de sim/não, como `idade >= 18`.
+`if` / `elif` / `else` :: Escolhem qual parte do código roda, dependendo de condições.
+Indentação :: Os espaços no começo da linha. No Python, eles mostram o que está "dentro" de um `if`, `for` ou `def`.
+Loop :: Uma repetição. Em Python: `for` e `while`.
+Loop infinito :: Um loop que nunca para, porque a condição nunca fica falsa.
+Lista :: Uma coleção de valores em ordem: `[1, 2, 3]`.
+Índice :: A posição de um item numa lista. Começa no 0!
+Função :: Um bloco de código com nome que você pode usar várias vezes. Criada com `def`.
+Parâmetro :: Um valor que a função recebe para trabalhar.
+`return` :: Devolve um resultado de dentro da função.
+Dicionário (`dict`) :: Guarda pares chave → valor: `{"nome": "Ana"}`.
+Tupla :: Como uma lista, mas não pode mudar: `(1, 2)`.
+Exceção :: Um erro que acontece enquanto o programa roda. Pode ser tratada com `try`/`except`.
+Módulo :: Um arquivo com código pronto que você importa: `import math`.
+Classe :: Um molde para criar objetos.
+Objeto :: Uma "coisa" criada a partir de uma classe, com dados (atributos) e ações (métodos).
+Recursão :: Quando uma função chama ela mesma.
+Algoritmo :: Uma receita passo a passo para resolver um problema.
+Bug :: Um erro no programa. Depurar (debug) é caçar e consertar bugs.
+
+::cheat Mostrar e guardar
+print("Olá")             # mostra texto
+print("Idade:", 12)      # vários valores
+nome = "Ana"             # variável
+print(f"Oi, {nome}!")    # f-string
+idade = int(input("Idade? "))
+::cheat Contas
+7 + 2   # 9
+7 - 2   # 5
+7 * 2   # 14
+7 / 2   # 3.5
+7 // 2  # 3  (divisão inteira)
+7 % 2   # 1  (resto)
+7 ** 2  # 49 (potência)
+::cheat Decisões
+if nota >= 7:
+    print("Aprovado")
+elif nota >= 5:
+    print("Recuperação")
+else:
+    print("Reprovado")
+# == igual  != diferente  and  or  not
+::cheat Repetições
+for i in range(5):        # 0 1 2 3 4
+    print(i)
+for i in range(1, 11):    # 1 até 10
+    print(i)
+while vidas > 0:
+    vidas -= 1
+# break sai do loop · continue pula para a próxima volta
+::cheat Listas
+nums = [3, 1, 2]
+nums.append(5)     # adiciona no fim
+nums[0]            # primeiro
+nums[-1]           # último
+len(nums)          # tamanho
+sorted(nums)       # nova lista em ordem
+for n in nums:
+    print(n)
+::cheat Funções
+def dobro(n):
+    return n * 2
+
+def oi(nome="amigo"):
+    print(f"Oi, {nome}")
+::cheat Dicionários
+aluno = {"nome": "Ana", "nota": 9}
+aluno["nota"]            # 9
+aluno["idade"] = 12      # cria/muda
+for chave, valor in aluno.items():
+    print(chave, valor)
+::cheat Classes
+class Cachorro:
+    def __init__(self, nome):
+        self.nome = nome
+    def latir(self):
+        print(f"{self.nome}: Au!")
+
+rex = Cachorro("Rex")
+rex.latir()
+
+::module 🐣 | Primeiros passos | Básico
+::lesson py-oque | O que é programar? | Seu primeiro contato com o código
+::note
+**Programar** é escrever instruções para o computador seguir, na ordem, de cima para baixo.
+```py
+print("Olá, mundo!")
+```
+- `print()` mostra algo na tela.
+- Texto vai sempre **entre aspas**.
+::exp Bem-vindo ao Python! 🐍
+Um **programa** é como uma **receita de bolo**: uma lista de passos que alguém segue na ordem.
+
+Só que quem segue a receita é o computador. E ele é muito obediente, mas nada esperto: faz **exatamente** o que você mandar, nem mais, nem menos.
+
+Para dar ordens ao computador, usamos uma **linguagem de programação**. Aqui você vai aprender **Python**, uma das mais usadas do mundo.
+*> Python é usado no YouTube, Instagram, Spotify, na NASA e em quase toda inteligência artificial, como os robôs que conversam com você.
+::exp Sua primeira instrução
+O comando mais famoso do Python é o `print`. Ele **mostra** alguma coisa na tela.
+
+Aperte **▶ Rodar** no código abaixo:
+```py
+print("Olá, mundo!")
+```
+Repare nas partes:
+- `print` é o nome do comando.
+- Os **parênteses** `( )` guardam o que vai ser mostrado.
+- As **aspas** `" "` dizem que aquilo é um **texto**.
+> Você pode apertar **✏️ Editar** em qualquer exemplo para mudar e testar do seu jeito. Experimente trocar o texto!
+::quiz
+O que o comando `print` faz?
+(x) Mostra alguma coisa na tela
+( ) Imprime numa impressora
+( ) Apaga o programa
+( ) Desliga o computador
+?? Apesar do nome (print = imprimir em inglês), ele mostra o texto na tela.
+::quiz
+Qual linha está **certa**?
+( ) `print(Olá)`
+( ) `print "Olá"`
+(x) `print("Olá")`
+( ) `Print("Olá")`
+?? Precisa dos parênteses, das aspas no texto, e `print` com letra minúscula: o Python diferencia maiúsculas de minúsculas!
+::ex Sua vez!
+Faça o computador mostrar exatamente:
+
+**Olá, mundo!**
+::code
+# escreva seu código aqui embaixo
+
+::sol
+print("Olá, mundo!")
+::out
+Olá, mundo!
+::hint Use `print(...)` com o texto entre aspas.
+::hint Fica assim: `print("Olá, mundo!")`. Cuidado com a vírgula e a exclamação!
+::after Você escreveu seu primeiro programa! 🎉 Todo programador do mundo começou exatamente assim.
+
+::lesson py-print | Mostrando várias coisas | Vários prints, números e vírgulas
+::note
+- Cada `print` mostra uma linha.
+- Números não precisam de aspas: `print(10)`.
+- Com vírgula, o print junta tudo com espaço: `print("Tenho", 12, "anos")`.
+- `print()` vazio pula uma linha.
+::exp Um print, uma linha
+O computador lê o código **de cima para baixo**. Cada `print` mostra **uma linha**:
+```py
+print("Primeiro")
+print("Segundo")
+print("Terceiro")
+```
+Se você trocar a ordem das linhas, a ordem na tela também muda.
+::exp Números e textos
+**Números** podem ir sem aspas. E o Python até faz contas!
+```py
+print(10)
+print(2 + 3)
+print("2 + 3")
+```
+Viu a diferença? Sem aspas, `2 + 3` é uma **conta** (resultado 5). Com aspas, é só um **texto** que aparece igualzinho.
+::exp Juntando com vírgula
+Dá para mostrar várias coisas no mesmo `print`, separando com **vírgula**. O Python coloca um espaço entre elas:
+```py
+print("Eu tenho", 12, "anos")
+print("Resultado:", 7 * 3)
+```
+> `print()` vazio, sem nada dentro, mostra uma linha em branco. Bom para separar as coisas!
+::quiz
+O que aparece na tela com `print(4 + 4)`?
+( ) 4 + 4
+(x) 8
+( ) "8"
+( ) 44
+?? Sem aspas, `4 + 4` é uma conta, então aparece o resultado: 8.
+::quiz
+E com `print("4 + 4")`?
+(x) 4 + 4
+( ) 8
+( ) Dá erro
+( ) 44
+?? Com aspas é texto, então aparece exatamente como está escrito.
+::ex Cardápio
+Mostre este cardápio, **uma coisa em cada linha**:
+```txt
+CARDÁPIO
+Pizza
+Hambúrguer
+Suco
+```
+::code
+
+::sol
+print("CARDÁPIO")
+print("Pizza")
+print("Hambúrguer")
+print("Suco")
+::out
+CARDÁPIO
+Pizza
+Hambúrguer
+Suco
+::hint Use 4 linhas, cada uma com um `print("...")`.
+::ex Conta com vírgula
+Use **um único print** com vírgula para mostrar o texto `O dobro de 21 é` e depois o resultado da conta `21 * 2`.
+
+Deve aparecer: **O dobro de 21 é 42**
+::code
+print(
+
+::sol
+print("O dobro de 21 é", 21 * 2)
+::out
+O dobro de 21 é 42
+::need print\(.*,.*\*  :: use vírgula e faça a conta com `*` dentro do print (não escreva 42 direto).
+::hint O texto vai entre aspas, depois uma vírgula, depois a conta sem aspas.
+::hint `print("O dobro de 21 é", 21 * 2)`
+
+::lesson py-erros | Comentários e erros | Os erros são seus amigos
+::note
+- `#` cria um **comentário**: o Python ignora tudo depois dele na linha.
+- Erros são normais! A mensagem diz **a linha** e **o motivo**.
+- Erros comuns: esquecer aspas, parênteses, ou escrever um nome errado.
+::exp Comentários: bilhetes para humanos
+Tudo que vem depois de um `#` é um **comentário**. O Python **ignora** comentários: eles servem para explicar o código para pessoas (incluindo você no futuro!).
+```py
+# Este programa dá oi
+print("Oi!")  # isso aqui também é comentário
+# print("isso não roda")
+```
+> Um truque muito usado: colocar `#` na frente de uma linha para "desligar" ela sem apagar.
+::exp Erros não mordem 🐛
+Todo programador vê erro **o tempo todo**. Até os profissionais! Quando o código tem um problema, o Python para e mostra uma mensagem.
+
+Rode este código com erro e veja o professor 🧑‍🏫 explicar:
+```py
+print("Vamos ver um erro")
+prin("Ops")
+```
+O nome certo é `print`, mas está escrito `prin`. O Python não conhece `prin` e reclama: **NameError**.
+!> Leia sempre a mensagem de erro! Ela diz **em qual linha** está o problema e dá uma pista do **motivo**.
+::quiz
+O que o Python faz com esta linha?
+```py
+# print("Olá")
+```
+( ) Mostra Olá
+(x) Nada, é um comentário
+( ) Mostra # print("Olá")
+( ) Dá erro
+?? Com `#` na frente, a linha inteira vira comentário e é ignorada.
+::ex Conserte o código 🔧
+Este código tem **3 erros**. Rode para ver, conserte e faça mostrar:
+```txt
+Eu gosto de programar
+Python é legal
+```
+::code
+print("Eu gosto de programar)
+Print("Python é legal")
+print("Isso não deveria aparecer")
+::sol
+print("Eu gosto de programar")
+print("Python é legal")
+# print("Isso não deveria aparecer")
+::out
+Eu gosto de programar
+Python é legal
+::hint Na primeira linha falta fechar as aspas.
+::hint Na segunda, `Print` deveria ser com p minúsculo.
+::hint A terceira linha não deve aparecer: apague ou transforme em comentário com `#`.
+
+::module 📦 | Variáveis e contas | Básico
+::lesson py-var | Variáveis: caixinhas com nome | Guardando valores para usar depois
+::note
+```py
+nome = "Ana"
+idade = 12
+idade = idade + 1   # agora é 13
+```
+- O `=` **guarda** o valor da direita na variável da esquerda.
+- Nomes: letras, números e `_`, sem espaço, sem começar com número.
+- Maiúsculas importam: `Nome` e `nome` são diferentes.
+::exp O que é uma variável?
+Imagine uma **caixinha com etiqueta**. Você guarda algo dentro e depois usa pelo nome da etiqueta.
+```py
+nome = "Daniel"
+idade = 12
+print(nome)
+print(idade)
+```
+O `=` aqui **não é "igual"** da matemática. Ele quer dizer **"guarde"**: guarde `"Daniel"` na caixinha chamada `nome`.
+::exp Usando e mudando
+Depois de criada, a variável pode ser usada quantas vezes quiser. E pode **mudar** de valor:
+```py
+pontos = 0
+print("Começou com", pontos)
+pontos = 10
+print("Agora tem", pontos)
+pontos = pontos + 5
+print("Ganhou mais 5:", pontos)
+```
+A linha `pontos = pontos + 5` parece estranha, mas é simples: pega o valor atual (10), soma 5 e guarda de novo na mesma caixinha.
+> Atalho: `pontos += 5` faz a mesma coisa que `pontos = pontos + 5`.
+::exp Regras dos nomes
+| Pode ✅ | Não pode ❌ |
+| `idade` | `minha idade` (espaço) |
+| `nome_jogador` | `2lugar` (começa com número) |
+| `vida2` | `vida-total` (hífen) |
+| `pontosTotais` | `print` (já é um comando) |
+!> `Idade` e `idade` são variáveis **diferentes**. O Python liga para maiúsculas!
+> Use nomes que explicam o que tem dentro: `pontos` é melhor que `p`.
+::quiz
+Depois deste código, quanto vale `x`?
+```py
+x = 5
+x = x + 3
+x = 2
+```
+( ) 5
+( ) 8
+(x) 2
+( ) 10
+?? A última linha guardou 2 por cima de tudo. A variável fica com o último valor guardado.
+::quiz
+Qual nome de variável é **inválido**?
+( ) `nome_do_heroi`
+(x) `1jogador`
+( ) `jogador1`
+( ) `_secreto`
+?? Nomes não podem começar com número.
+::ex Ficha do personagem
+Crie as variáveis `heroi` com o texto `Luna` e `nivel` com o número `7`. Depois mostre:
+```txt
+Herói: Luna
+Nível: 7
+```
+Use as variáveis no `print` (com vírgula)!
+::code
+heroi =
+nivel =
+
+::sol
+heroi = "Luna"
+nivel = 7
+print("Herói:", heroi)
+print("Nível:", nivel)
+::out
+Herói: Luna
+Nível: 7
+::need heroi\s*=\s*["']Luna["'] :: crie a variável `heroi` com o texto `"Luna"`.
+::need nivel\s*=\s*7 :: crie a variável `nivel` valendo `7`.
+::need print\([^)]*heroi :: use a variável `heroi` dentro do print.
+::hint `print("Herói:", heroi)` usa o texto e depois a variável.
+::ex Subindo de nível
+O código abaixo começa com `xp = 40`. Adicione **uma linha** que aumenta `xp` em 25, para o resultado final ser **65**.
+::code
+xp = 40
+
+print("XP:", xp)
+::sol
+xp = 40
+xp = xp + 25
+print("XP:", xp)
+::out
+XP: 65
+::need xp\s*(\+=\s*25|=\s*xp\s*\+\s*25) :: aumente a variável com `xp = xp + 25` (ou `xp += 25`).
+::hint Entre as duas linhas, escreva `xp = xp + 25`.
+
+::lesson py-math | Fazendo contas | O Python é uma calculadora turbinada
+::note
+| Sinal | Conta | Exemplo |
+| `+` | soma | `7 + 2` → 9 |
+| `-` | menos | `7 - 2` → 5 |
+| `*` | vezes | `7 * 2` → 14 |
+| `/` | dividir | `7 / 2` → 3.5 |
+| `//` | divisão inteira | `7 // 2` → 3 |
+| `%` | resto | `7 % 2` → 1 |
+| `**` | potência | `7 ** 2` → 49 |
+- Parênteses mudam a ordem: `(2 + 3) * 4` = 20.
+::exp As operações
+| Sinal | O que faz | Exemplo | Resultado |
+| `+` | soma | `7 + 2` | 9 |
+| `-` | subtrai | `7 - 2` | 5 |
+| `*` | multiplica | `7 * 2` | 14 |
+| `/` | divide | `7 / 2` | 3.5 |
+| `**` | potência | `2 ** 3` | 8 |
+No computador, **vezes é** `*` (asterisco), não "x".
+```py
+preco = 12
+quantidade = 3
+print("Total:", preco * quantidade)
+print("Metade de 9:", 9 / 2)
+```
+::exp Divisão inteira e resto
+Duas operações que parecem estranhas mas são **muito** úteis:
+- `//` divide e **joga fora** a parte quebrada.
+- `%` dá o **resto** da divisão.
+```py
+print(17 // 5)   # 17 dividido por 5 dá 3 (e sobra)
+print(17 % 5)    # sobram 2
+print(10 % 2)    # 0: é par!
+print(7 % 2)     # 1: é ímpar!
+```
+*> O `%` é usado para saber se um número é par (resto 0 ao dividir por 2), para fazer coisas a cada X vezes num jogo, e muito mais.
+::exp Ordem das contas
+Igual na matemática: primeiro `**`, depois `*` `/` `//` `%`, e por último `+` `-`. Parênteses vêm antes de tudo.
+```py
+print(2 + 3 * 4)     # 14, a multiplicação vem antes
+print((2 + 3) * 4)   # 20, os parênteses vêm primeiro
+```
+::quiz
+Quanto dá `print(20 % 6)`?
+( ) 3
+(x) 2
+( ) 3.33
+( ) 0
+?? 20 dividido por 6 dá 3, e sobram 2 (6×3 = 18, e 20 − 18 = 2).
+::quiz
+Quanto dá `print(10 / 4)`?
+( ) 2
+( ) 2.0
+(x) 2.5
+( ) 3
+?? A barra simples `/` faz a divisão completa, com vírgula (ponto, no Python): 2.5.
+::ex Pizza dividida 🍕
+Uma pizza tem **8 fatias** e **3 amigos** vão dividir igualmente. Usando as variáveis, mostre:
+```txt
+Cada um come: 2
+Sobram: 2
+```
+Use `//` e `%`. Não escreva os números 2 direto!
+::code
+fatias = 8
+amigos = 3
+
+::sol
+fatias = 8
+amigos = 3
+print("Cada um come:", fatias // amigos)
+print("Sobram:", fatias % amigos)
+::out
+Cada um come: 2
+Sobram: 2
+::need // :: use a divisão inteira `//`.
+::need % :: use o resto `%`.
+::hint `fatias // amigos` dá quantas fatias cada um come.
+::hint `fatias % amigos` dá quantas sobram.
+::ex Área do retângulo
+Crie `largura = 7` e `altura = 4`, calcule a área (largura × altura) numa variável `area` e mostre:
+
+**Área: 28**
+::code
+
+::sol
+largura = 7
+altura = 4
+area = largura * altura
+print("Área:", area)
+::out
+Área: 28
+::need area\s*= :: guarde o resultado numa variável `area`.
+::hint `area = largura * altura`
+
+::lesson py-str | Textos (strings) | Juntar, repetir e medir textos
+::note
+```py
+nome = "Ana"
+print("Oi, " + nome)        # juntar
+print("ha" * 3)             # hahaha
+print(len(nome))            # 3 letras
+print(f"Oi, {nome}!")       # f-string
+```
+- Texto + número dá erro: use `str(numero)` ou f-string.
+::exp Juntando textos
+Textos (chamados de **strings**) podem ser **juntados** com `+`:
+```py
+nome = "Ana"
+print("Bom dia, " + nome + "!")
+```
+Repare no espaço depois da vírgula em `"Bom dia, "`: o `+` não coloca espaço sozinho.
+
+E dá para **repetir** um texto com `*`:
+```py
+print("ha" * 5)
+print("=" * 20)
+```
+::exp O tamanho de um texto
+`len()` conta quantos caracteres tem um texto (espaços também contam!):
+```py
+print(len("Python"))
+print(len("Oi, tudo bem?"))
+```
+::exp f-strings: o jeito mais fácil ✨
+Colocando um `f` antes das aspas, você pode encaixar variáveis dentro do texto usando `{ }`:
+```py
+nome = "Daniel"
+idade = 12
+print(f"Eu sou {nome} e tenho {idade} anos.")
+print(f"Ano que vem terei {idade + 1}.")
+```
+Dá até para fazer contas dentro das chaves!
+!> Juntar texto com número usando `+` dá **erro**: `"Tenho " + 12`. Use f-string, vírgula, ou transforme com `str(12)`.
+::quiz
+O que mostra `print("ab" * 3)`?
+( ) ab3
+(x) ababab
+( ) ab ab ab
+( ) Dá erro
+?? `*` repete o texto: "ab" três vezes.
+::quiz
+Quanto é `len("oi oi")`?
+( ) 4
+(x) 5
+( ) 2
+( ) 3
+?? São 5 caracteres: o, i, espaço, o, i. O espaço também conta!
+::ex Crachá
+Com as variáveis prontas, use uma **f-string** para mostrar:
+
+**Olá! Meu nome é Bia e eu tenho 13 anos.**
+::code
+nome = "Bia"
+idade = 13
+
+::sol
+nome = "Bia"
+idade = 13
+print(f"Olá! Meu nome é {nome} e eu tenho {idade} anos.")
+::out
+Olá! Meu nome é Bia e eu tenho 13 anos.
+::need f["'] :: use uma f-string: um `f` antes das aspas.
+::need \{nome\} :: coloque `{nome}` dentro da f-string.
+::hint `print(f"Olá! Meu nome é {nome} e eu tenho {idade} anos.")`
+::ex Moldura
+Usando `*` para repetir, mostre uma moldura com 20 sinais de `=` em cima e embaixo, e o texto `  BEM-VINDO` no meio (com 2 espaços antes):
+```txt
+====================
+  BEM-VINDO
+====================
+```
+::code
+
+::sol
+print("=" * 20)
+print("  BEM-VINDO")
+print("=" * 20)
+::out
+====================
+  BEM-VINDO
+====================
+::need \* *20 :: use `"=" * 20` em vez de digitar os 20 sinais.
+
+::lesson py-input | Conversando com o usuário | input(), int() e float()
+::note
+```py
+nome = input("Seu nome? ")
+idade = int(input("Sua idade? "))
+altura = float(input("Altura? "))
+```
+- `input()` **sempre** devolve texto.
+- Para fazer contas, converta: `int()` para inteiros, `float()` para decimais.
+::exp Pedindo informações
+Até agora os programas sempre faziam a mesma coisa. Com `input()`, o programa **pergunta** e espera o usuário digitar:
+```py in=Daniel
+nome = input("Qual é o seu nome? ")
+print("Prazer, " + nome + "!")
+```
+O que o usuário digitar fica guardado na variável `nome`.
+> No StudyCode, quando o programa pede algo, a resposta vem da caixinha **⌨️ Entradas**. Nos exercícios, eu digito por você para testar!
+::exp Cuidado: input devolve TEXTO
+Mesmo que a pessoa digite `12`, o `input` devolve o **texto** `"12"`, não o número. Se tentar fazer conta, dá ruim:
+```py in=12
+idade = input("Idade? ")
+print(idade + 1)
+```
+Para virar número, use `int()` (inteiro) ou `float()` (decimal):
+```py in=12
+idade = int(input("Idade? "))
+print("Ano que vem você terá", idade + 1)
+```
+::quiz
+O usuário digitou `5`. O que `x` guarda em `x = input()`?
+( ) O número 5
+(x) O texto "5"
+( ) Nada
+( ) 5.0
+?? `input()` sempre devolve texto. Para virar número use `int(input())`.
+::ex Dobro do número
+Peça um número inteiro ao usuário e mostre o dobro dele, assim:
+
+**O dobro é 14** (se digitar 7)
+::code
+n =
+
+::sol
+n = int(input("Digite um número: "))
+print("O dobro é", n * 2)
+::test
+in: 7
+out:
+O dobro é 14
+::test
+in: 50
+out:
+O dobro é 100
+::need int\( :: converta o que foi digitado com `int(...)`.
+::hint `n = int(input("Digite um número: "))`
+::hint Depois: `print("O dobro é", n * 2)`
+::ex Idade daqui a 10 anos
+Pergunte o **nome** e a **idade**, e mostre, por exemplo:
+
+**Leo, daqui a 10 anos você terá 22 anos.**
+::code
+
+::sol
+nome = input("Nome: ")
+idade = int(input("Idade: "))
+print(f"{nome}, daqui a 10 anos você terá {idade + 10} anos.")
+::test
+in: Leo|12
+out:
+Leo, daqui a 10 anos você terá 22 anos.
+::test
+in: Maria|30
+out:
+Maria, daqui a 10 anos você terá 40 anos.
+::hint Primeiro `input` para o nome (texto), depois `int(input(...))` para a idade.
+::hint Use uma f-string: `f"{nome}, daqui a 10 anos você terá {idade + 10} anos."`
+
+::lesson py-tipos | Tipos de dados | int, float, str e bool
+::note
+| Tipo | Exemplo | Converter |
+| `int` | `12` | `int("12")` |
+| `float` | `3.5` | `float("3.5")` |
+| `str` | `"oi"` | `str(12)` |
+| `bool` | `True` / `False` | `bool(...)` |
+- `type(x)` mostra o tipo.
+::exp Cada valor tem um tipo
+| Tipo | O que é | Exemplos |
+| `int` | número inteiro | `7`, `-2`, `1000` |
+| `float` | número com ponto | `3.14`, `0.5`, `2.0` |
+| `str` | texto | `"oi"`, `"123"` |
+| `bool` | verdadeiro ou falso | `True`, `False` |
+A função `type()` diz o tipo de um valor:
+```py
+print(type(10))
+print(type(2.5))
+print(type("Olá"))
+print(type(True))
+```
+!> No Python, o número decimal usa **ponto**, não vírgula: `3.5`, e não `3,5`.
+::exp Convertendo
+Dá para transformar um tipo em outro:
+```py
+print(int("42") + 1)      # texto → inteiro
+print(float("2.5") * 2)   # texto → decimal
+print(str(100) + " reais") # número → texto
+print(int(9.99))          # corta a parte decimal: 9
+```
+::quiz
+Qual é o tipo de `"3.14"`?
+( ) float
+( ) int
+(x) str
+( ) bool
+?? Está entre aspas, então é texto (str), mesmo parecendo número.
+::ex Preço com desconto
+Peça o preço de um produto (pode ter centavos, use `float`) e mostre o preço com **10% de desconto** (multiplique por 0.9).
+
+Se digitar `50`, deve mostrar: **Com desconto: 45.0**
+::code
+
+::sol
+preco = float(input("Preço: "))
+print("Com desconto:", preco * 0.9)
+::test
+in: 50
+out:
+Com desconto: 45.0
+::test
+in: 20
+out:
+Com desconto: 18.0
+::need float\( :: use `float(...)` para aceitar preços com centavos.
+::hint `preco = float(input("Preço: "))`
+
+::module 🔀 | Decisões | Básico
+::lesson py-comp | Comparações | Verdadeiro ou falso?
+::note
+| Sinal | Pergunta |
+| `==` | é igual? |
+| `!=` | é diferente? |
+| `>` `<` | maior? menor? |
+| `>=` `<=` | maior ou igual? menor ou igual? |
+- O resultado é sempre `True` ou `False`.
+- `=` guarda · `==` compara!
+::exp Perguntas de sim ou não
+Comparações são perguntas que o computador responde com **True** (verdadeiro) ou **False** (falso):
+```py
+print(5 > 3)
+print(5 < 3)
+print(10 == 10)
+print(10 != 10)
+print("gato" == "Gato")
+```
+| Sinal | Pergunta |
+| `==` | é igual? |
+| `!=` | é diferente? |
+| `>` | é maior? |
+| `<` | é menor? |
+| `>=` | é maior ou igual? |
+| `<=` | é menor ou igual? |
+!> Muita gente confunde: um `=` **guarda** um valor. Dois `==` **comparam**.
+::quiz
+Quanto dá `print(7 >= 7)`?
+(x) True
+( ) False
+( ) 7
+( ) Dá erro
+?? 7 é igual a 7, e `>=` quer dizer "maior OU igual", então é verdadeiro.
+::quiz
+Qual linha **compara** se `nota` é igual a 10?
+( ) `nota = 10`
+(x) `nota == 10`
+( ) `nota => 10`
+( ) `nota === 10`
+?? `==` compara. Um só `=` guardaria 10 na variável.
+::ex Verdadeiro ou falso
+Com `idade = 15`, mostre o resultado destas 3 comparações, uma por linha:
+1. idade é maior ou igual a 18?
+2. idade é diferente de 15?
+3. idade é menor que 20?
+::code
+idade = 15
+
+::sol
+idade = 15
+print(idade >= 18)
+print(idade != 15)
+print(idade < 20)
+::out
+False
+False
+True
+::need >= :: use `>=` na primeira comparação.
+::need != :: use `!=` na segunda.
+
+::lesson py-if | if e else | O programa toma decisões
+::note
+```py
+if idade >= 18:
+    print("Pode dirigir")
+else:
+    print("Ainda não")
+```
+- O `if` termina com `:`.
+- O que está **dentro** tem 4 espaços na frente.
+::exp Se... senão...
+Com `if` (se) o programa decide **se** roda um pedaço de código:
+```py
+idade = 15
+if idade >= 18:
+    print("Você pode tirar carteira")
+else:
+    print("Ainda não pode dirigir")
+print("Fim do programa")
+```
+Lê-se: **se** a idade for maior ou igual a 18, mostre isso; **senão**, mostre aquilo.
+
+Mude a idade para 20 no **✏️ Editar** e veja o que acontece!
+::exp A indentação (os espaços)
+Repare em duas coisas obrigatórias:
+1. A linha do `if` e do `else` termina com **dois-pontos** `:`
+2. As linhas de dentro começam com **4 espaços** (use o botão **⇥ Tab**)
+Esses espaços dizem ao Python o que está **dentro** do `if`. A linha `print("Fim do programa")` não tem espaço, então roda sempre.
+```py
+vida = 0
+if vida == 0:
+    print("Game over!")
+    print("Tente de novo")
+print("Obrigado por jogar")
+```
+!> Esquecer os `:` ou os espaços é o erro mais comum de quem começa em Python. Se der erro, confira isso primeiro!
+::quiz
+O que aparece com `x = 3`?
+```py
+if x > 5:
+    print("A")
+print("B")
+```
+( ) A e B
+(x) Só B
+( ) Só A
+( ) Nada
+?? 3 não é maior que 5, então "A" não aparece. Mas `print("B")` está fora do if (sem espaços), então sempre aparece.
+::ex Par ou ímpar?
+Peça um número e diga se é **par** ou **ímpar**. Lembre do `%`: se o resto da divisão por 2 for 0, é par.
+```txt
+Par
+```
+::code
+n = int(input("Número: "))
+
+::sol
+n = int(input("Número: "))
+if n % 2 == 0:
+    print("Par")
+else:
+    print("Ímpar")
+::test
+in: 8
+out:
+Par
+::test
+in: 7
+out:
+Ímpar
+::test
+in: 0
+out:
+Par
+::need if :: use um `if`.
+::hint A condição é `n % 2 == 0`.
+::hint Não esqueça os `:` no fim do `if` e do `else`, e os 4 espaços nas linhas de dentro.
+::ex Senha secreta
+Peça uma senha. Se for exatamente `dragao123`, mostre `Acesso liberado 🔓`; senão, mostre `Senha errada 🔒`.
+::code
+
+::sol
+senha = input("Senha: ")
+if senha == "dragao123":
+    print("Acesso liberado 🔓")
+else:
+    print("Senha errada 🔒")
+::test
+in: dragao123
+out:
+Acesso liberado 🔓
+::test
+in: 123
+out:
+Senha errada 🔒
+::hint Compare textos com `==` e aspas: `if senha == "dragao123":`
+
+::lesson py-elif | Várias opções com elif | Quando tem mais de 2 caminhos
+::note
+```py
+if nota >= 9:
+    print("A")
+elif nota >= 7:
+    print("B")
+else:
+    print("C")
+```
+- `elif` = "senão, se". Só o **primeiro** que for verdadeiro roda.
+::exp elif: senão, se...
+Quando existem **mais de dois caminhos**, use `elif` (abreviação de "else if"):
+```py
+nota = 7.5
+if nota >= 9:
+    print("Excelente! 🌟")
+elif nota >= 7:
+    print("Muito bom! 👍")
+elif nota >= 5:
+    print("Recuperação 📚")
+else:
+    print("Reprovado 😢")
+```
+O Python testa **de cima para baixo** e roda **só o primeiro** caminho verdadeiro. Os outros são pulados.
+> Por isso a ordem importa! Se `nota >= 5` viesse primeiro, uma nota 10 cairia nele.
+::quiz
+Com `temp = 30`, o que aparece?
+```py
+if temp > 35:
+    print("Muito quente")
+elif temp > 25:
+    print("Quente")
+elif temp > 15:
+    print("Agradável")
+else:
+    print("Frio")
+```
+( ) Quente e Agradável
+(x) Quente
+( ) Agradável
+( ) Muito quente
+?? 30 > 25 é o primeiro verdadeiro. Mesmo que 30 > 15 também seja, só o primeiro roda.
+::ex Classificação de idade
+Peça a idade e mostre:
+- menos de 13: `Criança`
+- de 13 a 17: `Adolescente`
+- de 18 a 59: `Adulto`
+- 60 ou mais: `Idoso`
+::code
+idade = int(input("Idade: "))
+
+::sol
+idade = int(input("Idade: "))
+if idade < 13:
+    print("Criança")
+elif idade < 18:
+    print("Adolescente")
+elif idade < 60:
+    print("Adulto")
+else:
+    print("Idoso")
+::test
+in: 8
+out:
+Criança
+::test
+in: 13
+out:
+Adolescente
+::test
+in: 17
+out:
+Adolescente
+::test
+in: 35
+out:
+Adulto
+::test
+in: 60
+out:
+Idoso
+::need elif :: use `elif` para os casos do meio.
+::hint Comece pelo menor: `if idade < 13:` ... `elif idade < 18:` ...
+
+::lesson py-logic | and, or e not | Juntando condições
+::note
+- `a and b`: verdadeiro se **os dois** forem.
+- `a or b`: verdadeiro se **pelo menos um** for.
+- `not a`: inverte.
+```py
+if idade >= 12 and altura >= 1.4:
+    print("Pode ir na montanha-russa")
+```
+::exp E, ou, não
+Às vezes uma decisão depende de **mais de uma coisa**:
+- `and` (e): **as duas** precisam ser verdadeiras.
+- `or` (ou): basta **uma** ser verdadeira.
+- `not` (não): **inverte** True ↔ False.
+```py
+idade = 13
+altura = 1.45
+if idade >= 12 and altura >= 1.40:
+    print("Pode ir na montanha-russa! 🎢")
+
+dia = "sábado"
+if dia == "sábado" or dia == "domingo":
+    print("Fim de semana! 🎉")
+
+chovendo = False
+if not chovendo:
+    print("Bora jogar bola ⚽")
+```
+::quiz
+Quanto dá `True and False`?
+( ) True
+(x) False
+?? Com `and`, os dois lados precisam ser verdadeiros.
+::quiz
+Quanto dá `False or True`?
+(x) True
+( ) False
+?? Com `or`, basta um lado ser verdadeiro.
+::ex Entrada no cinema 🎬
+Peça a **idade** e se a pessoa está **acompanhada** de um adulto (`s` ou `n`).
+
+Pode entrar (`Pode entrar`) se tiver **14 anos ou mais**, **ou** se estiver acompanhada (`s`). Senão: `Não pode entrar`.
+::code
+idade = int(input("Idade: "))
+acompanhado = input("Acompanhado? (s/n) ")
+
+::sol
+idade = int(input("Idade: "))
+acompanhado = input("Acompanhado? (s/n) ")
+if idade >= 14 or acompanhado == "s":
+    print("Pode entrar")
+else:
+    print("Não pode entrar")
+::test
+in: 15|n
+out:
+Pode entrar
+::test
+in: 10|s
+out:
+Pode entrar
+::test
+in: 10|n
+out:
+Não pode entrar
+::need \bor\b :: use `or` para juntar as duas condições.
+::hint `if idade >= 14 or acompanhado == "s":`
+
+::lesson py-proj1 | Projeto: Calculadora | Junte tudo o que aprendeu | proj
+::note
+Projeto: calculadora que lê dois números e uma operação, usando `if`/`elif`/`else`.
+::exp Hora do projeto! 🛠️
+Projetos juntam tudo que você aprendeu até agora. Vamos fazer uma **calculadora** de verdade:
+1. Pedir o primeiro número.
+2. Pedir a operação: `+`, `-`, `*` ou `/`.
+3. Pedir o segundo número.
+4. Mostrar o resultado.
+Programadores sempre **planejam** antes de escrever. Pense: quais variáveis vou precisar? Que decisões o programa toma?
+::ex Calculadora
+Faça a calculadora. Use `float` para os números. Mostre `Resultado: X`. Se a operação não for nenhuma das 4, mostre `Operação inválida`. Se tentar dividir por zero, mostre `Não dá para dividir por zero`.
+::code
+a = float(input("Primeiro número: "))
+op = input("Operação (+ - * /): ")
+b = float(input("Segundo número: "))
+
+::sol
+a = float(input("Primeiro número: "))
+op = input("Operação (+ - * /): ")
+b = float(input("Segundo número: "))
+if op == "+":
+    print("Resultado:", a + b)
+elif op == "-":
+    print("Resultado:", a - b)
+elif op == "*":
+    print("Resultado:", a * b)
+elif op == "/":
+    if b == 0:
+        print("Não dá para dividir por zero")
+    else:
+        print("Resultado:", a / b)
+else:
+    print("Operação inválida")
+::test
+in: 6|+|4
+out:
+Resultado: 10.0
+::test
+in: 6|*|4
+out:
+Resultado: 24.0
+::test
+in: 9|/|2
+out:
+Resultado: 4.5
+::test
+in: 9|-|10
+out:
+Resultado: -1.0
+::test
+in: 5|/|0
+out:
+Não dá para dividir por zero
+::test
+in: 5|x|2
+out:
+Operação inválida
+::hint Use `if op == "+":`, depois `elif op == "-":` e assim por diante.
+::hint Dentro do caso `/`, coloque outro `if b == 0:` para evitar dividir por zero. Um if dentro do outro precisa de 8 espaços!
+::after Você fez um programa de verdade! Guarde ele no editor livre e mostre para alguém.
+
+::module 🔁 | Repetições | Intermediário
+::lesson py-while | Repetindo com while | Enquanto for verdade, repita
+::note
+```py
+n = 1
+while n <= 5:
+    print(n)
+    n += 1
+```
+- Repete **enquanto** a condição for verdadeira.
+- Algo dentro do loop precisa mudar, senão vira **loop infinito**!
+::exp Enquanto...
+Imagine mostrar os números de 1 a 100. Escrever 100 `print`s? Nada disso! Use um **loop** (repetição).
+
+O `while` (enquanto) repete o código **enquanto** a condição for verdadeira:
+```py
+contador = 1
+while contador <= 5:
+    print("Volta número", contador)
+    contador = contador + 1
+print("Acabou!")
+```
+Passo a passo:
+1. `contador` começa em 1. É ≤ 5? Sim, então roda o bloco e soma 1.
+2. Agora vale 2. É ≤ 5? Sim... e assim vai.
+3. Quando vira 6, a condição fica falsa e o loop para.
+::exp Cuidado com o loop infinito ♾️
+Se nada mudar dentro do loop, a condição nunca fica falsa e o programa **nunca para**:
+```py norun
+x = 1
+while x <= 5:
+    print(x)
+    # esqueceu de aumentar o x!
+```
+!> O StudyCode para o programa sozinho depois de alguns segundos, e o professor avisa que foi loop infinito.
+::exp Contagem regressiva
+O loop também pode **diminuir**:
+```py
+n = 5
+while n > 0:
+    print(n)
+    n -= 1
+print("Feliz ano novo! 🎆")
+```
+> `n -= 1` é o mesmo que `n = n - 1`.
+::quiz
+Quantas vezes "Oi" aparece?
+```py
+i = 0
+while i < 3:
+    print("Oi")
+    i += 1
+```
+( ) 2
+(x) 3
+( ) 4
+( ) Infinitas
+?? i vale 0, 1 e 2 (três voltas). Quando vira 3, para.
+::ex Números pares até 20
+Use `while` para mostrar os números pares de **2 até 20**, um por linha.
+::code
+n = 2
+
+::sol
+n = 2
+while n <= 20:
+    print(n)
+    n += 2
+::out
+2
+4
+6
+8
+10
+12
+14
+16
+18
+20
+::need while :: use um `while`.
+::hint Comece com `n = 2` e some 2 a cada volta.
+::ex Senha com tentativas
+Peça a senha **até** a pessoa acertar `abc`. A cada erro, mostre `Errou, tente de novo`. Quando acertar, mostre `Bem-vindo!`.
+::code
+senha = input("Senha: ")
+
+::sol
+senha = input("Senha: ")
+while senha != "abc":
+    print("Errou, tente de novo")
+    senha = input("Senha: ")
+print("Bem-vindo!")
+::test
+in: abc
+out:
+Bem-vindo!
+::test
+in: 123|xyz|abc
+out:
+Errou, tente de novo
+Errou, tente de novo
+Bem-vindo!
+::need while :: use `while` para repetir enquanto estiver errada.
+::hint `while senha != "abc":`
+::hint Dentro do loop, mostre a mensagem e peça a senha de novo com `senha = input("Senha: ")`.
+
+::lesson py-for | for e range | Repetir um número certo de vezes
+::note
+```py
+for i in range(5):        # 0, 1, 2, 3, 4
+for i in range(1, 6):     # 1 até 5
+for i in range(0, 11, 2): # 0, 2, 4... 10
+for i in range(5, 0, -1): # 5, 4, 3, 2, 1
+```
+- O último número do `range` **não entra**.
+::exp O loop for
+Quando você sabe **quantas vezes** quer repetir, o `for` é mais prático:
+```py
+for i in range(5):
+    print("Repetição", i)
+```
+`range(5)` gera os números **0, 1, 2, 3, 4**. Isso mesmo: começa no 0 e **não inclui o 5**. São 5 números.
+
+A variável `i` assume cada valor, um por vez.
+::exp Escolhendo início, fim e passo
+```py
+for n in range(1, 6):
+    print(n)
+```
+`range(1, 6)` vai de 1 até 5 (o 6 não entra).
+
+Com um terceiro número, você escolhe o **passo** (de quanto em quanto):
+```py
+for n in range(0, 21, 5):
+    print(n)
+print("---")
+for n in range(3, 0, -1):
+    print(n)
+```
+| Código | Gera |
+| `range(4)` | 0 1 2 3 |
+| `range(2, 5)` | 2 3 4 |
+| `range(0, 10, 3)` | 0 3 6 9 |
+| `range(5, 0, -1)` | 5 4 3 2 1 |
+::exp for com textos
+O `for` também percorre **cada letra** de um texto:
+```py
+for letra in "PYTHON":
+    print(letra)
+```
+::quiz
+Quais números `range(2, 6)` gera?
+( ) 2 3 4 5 6
+(x) 2 3 4 5
+( ) 3 4 5 6
+( ) 2 4 6
+?? Começa no 2 e para antes do 6.
+::ex Tabuada
+Peça um número e mostre a tabuada dele de 1 a 10, neste formato (para o 3):
+```txt
+3 x 1 = 3
+3 x 2 = 6
+...
+3 x 10 = 30
+```
+::code
+n = int(input("Tabuada do: "))
+
+::sol
+n = int(input("Tabuada do: "))
+for i in range(1, 11):
+    print(f"{n} x {i} = {n * i}")
+::test
+in: 3
+out:
+3 x 1 = 3
+3 x 2 = 6
+3 x 3 = 9
+3 x 4 = 12
+3 x 5 = 15
+3 x 6 = 18
+3 x 7 = 21
+3 x 8 = 24
+3 x 9 = 27
+3 x 10 = 30
+::test
+in: 7
+out:
+7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+7 x 6 = 42
+7 x 7 = 49
+7 x 8 = 56
+7 x 9 = 63
+7 x 10 = 70
+::need for :: use `for` com `range`.
+::hint `for i in range(1, 11):`
+::hint Dentro: `print(f"{n} x {i} = {n * i}")`
+::ex Contagem regressiva
+Use `for` com `range` de passo negativo para mostrar 10, 9, 8... até 1, e depois `Decolar! 🚀`.
+::code
+
+::sol
+for i in range(10, 0, -1):
+    print(i)
+print("Decolar! 🚀")
+::out
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+Decolar! 🚀
+::need range\(\s*10\s*,\s*0\s*,\s*-1\s*\) :: use `range(10, 0, -1)`.
+
+::lesson py-acum | Contadores e acumuladores | Somando dentro do loop
+::note
+```py
+soma = 0              # começa zerado
+for n in range(1, 101):
+    soma += n          # acumula
+print(soma)            # 5050
+```
+- **Contador**: soma 1 a cada vez (`conta += 1`).
+- **Acumulador**: soma valores (`total += valor`).
+::exp Somando de 1 a 100
+Um truque muito usado: uma variável que começa em **0** e vai **acumulando** a cada volta do loop.
+```py
+soma = 0
+for n in range(1, 101):
+    soma = soma + n
+print("A soma de 1 a 100 é", soma)
+```
+Na 1ª volta soma vira 1, na 2ª vira 3, na 3ª vira 6... até 5050.
+*> Dizem que o matemático Gauss, ainda criança, achou essa soma de cabeça em segundos. Você acabou de fazer em 3 linhas!
+::exp Contando coisas
+Um **contador** soma **1** toda vez que algo acontece:
+```py
+pares = 0
+for n in range(1, 21):
+    if n % 2 == 0:
+        pares += 1
+print("Existem", pares, "números pares de 1 a 20")
+```
+::quiz
+O que este código mostra?
+```py
+t = 0
+for i in range(4):
+    t += 10
+print(t)
+```
+( ) 10
+( ) 4
+(x) 40
+( ) 0
+?? O loop roda 4 vezes, somando 10 em cada: 40.
+::ex Média das notas
+Peça **4 notas** (use `float`) com um `for` e mostre a média assim: `Média: 7.5`
+::code
+soma = 0
+
+::sol
+soma = 0
+for i in range(4):
+    nota = float(input("Nota: "))
+    soma += nota
+print("Média:", soma / 4)
+::test
+in: 7|8|6|9
+out:
+Média: 7.5
+::test
+in: 10|10|10|10
+out:
+Média: 10.0
+::need for :: use um `for` para pedir as 4 notas.
+::hint Dentro do for: `nota = float(input("Nota: "))` e `soma += nota`.
+::hint No fim, fora do for: `print("Média:", soma / 4)`
+::ex Quantos múltiplos de 3?
+Conte quantos números de **1 a 100** são múltiplos de 3 e mostre: `Múltiplos de 3: 33`
+::code
+
+::sol
+conta = 0
+for n in range(1, 101):
+    if n % 3 == 0:
+        conta += 1
+print("Múltiplos de 3:", conta)
+::out
+Múltiplos de 3: 33
+::need for|while :: use um loop.
+::need % *3 :: use `% 3 == 0` para saber se é múltiplo de 3.
+
+::lesson py-break | break e continue | Controlando o loop
+::note
+- `break`: **para** o loop na hora.
+- `continue`: pula o resto **desta volta** e vai para a próxima.
+- `while True:` + `break` = repetir até alguma coisa acontecer.
+::exp Parando no meio: break
+`break` **sai do loop** imediatamente:
+```py
+for n in range(1, 100):
+    if n * n > 50:
+        print("Primeiro número cujo quadrado passa de 50:", n)
+        break
+```
+Um padrão muito comum é `while True` (repete para sempre) com um `break` para sair:
+```py in=5|-2|0
+while True:
+    n = int(input("Número (0 para sair): "))
+    if n == 0:
+        break
+    print("O dobro é", n * 2)
+print("Tchau!")
+```
+::exp Pulando uma volta: continue
+`continue` **pula** o resto do código desta volta e vai direto para a próxima:
+```py
+for n in range(1, 11):
+    if n % 3 == 0:
+        continue
+    print(n)
+```
+Os múltiplos de 3 (3, 6, 9) foram pulados!
+::quiz
+O que este código mostra?
+```py
+for i in range(1, 6):
+    if i == 3:
+        break
+    print(i)
+```
+( ) 1 2 3
+(x) 1 2
+( ) 1 2 4 5
+( ) 3
+?? Quando i chega em 3, o break para o loop antes do print.
+::ex Somar até digitar zero
+Peça números **até** o usuário digitar `0`. Depois mostre a soma de todos: `Soma: 15`
+::code
+soma = 0
+
+::sol
+soma = 0
+while True:
+    n = int(input("Número: "))
+    if n == 0:
+        break
+    soma += n
+print("Soma:", soma)
+::test
+in: 5|10|0
+out:
+Soma: 15
+::test
+in: 0
+out:
+Soma: 0
+::test
+in: 1|2|3|4|0
+out:
+Soma: 10
+::need break :: use `break` para sair quando for 0.
+::hint Use `while True:`, peça o número, e se for 0 dê `break`.
+
+::lesson py-nested | Loops dentro de loops | Desenhos e tabelas
+::note
+```py
+for linha in range(3):
+    for coluna in range(4):
+        print("*", end="")
+    print()
+```
+- O loop de dentro roda **inteiro** a cada volta do de fora.
+- `print(x, end="")` não pula linha.
+::exp Loop dentro de loop
+Um loop pode ficar **dentro** de outro. Para cada volta do de fora, o de dentro roda **inteirinho**:
+```py
+for i in range(1, 4):
+    for j in range(1, 4):
+        print(i, "x", j, "=", i * j)
+    print("---")
+```
+::exp Desenhando com texto
+`print` normalmente pula linha no final. Com `end=""` ele **não pula**:
+```py
+for linha in range(1, 6):
+    for c in range(linha):
+        print("⭐", end="")
+    print()
+```
+O `print()` vazio no final pula a linha depois de cada fileira.
+> Atalho: `print("⭐" * linha)` faz a mesma coisa sem o loop de dentro!
+::quiz
+Quantas vezes "x" é mostrado?
+```py
+for a in range(3):
+    for b in range(4):
+        print("x")
+```
+( ) 7
+(x) 12
+( ) 3
+( ) 4
+?? 3 voltas de fora × 4 voltas de dentro = 12.
+::ex Escadinha
+Peça um número `n` e desenhe uma escada de `#` com `n` degraus. Para `4`:
+```txt
+#
+##
+###
+####
+```
+::code
+n = int(input("Degraus: "))
+
+::sol
+n = int(input("Degraus: "))
+for i in range(1, n + 1):
+    print("#" * i)
+::test
+in: 4
+out:
+#
+##
+###
+####
+::test
+in: 2
+out:
+#
+##
+::need for :: use um `for`.
+::hint `for i in range(1, n + 1):` e dentro `print("#" * i)`.
+
+::lesson py-proj2 | Projeto: Adivinhe o número | Um jogo de verdade! | proj
+::note
+Jogo: o computador escolhe um número com `random.randint`, e um `while` repete até o jogador acertar, dando dicas de "maior" ou "menor".
+::exp Vamos fazer um jogo 🎮
+O computador pensa num número e você tenta adivinhar. A cada chute, ele diz se o número secreto é **maior** ou **menor**.
+
+Para sortear números, usamos o módulo `random`:
+```py
+import random
+print(random.randint(1, 10))
+print(random.randint(1, 10))
+```
+Rode várias vezes e veja os números mudarem!
+> No exercício, para eu conseguir corrigir, o número secreto já vem escolhido (42). Depois, no editor livre, troque pela versão com `random`!
+::ex Adivinhe o número
+O número secreto é `secreto = 42`. Peça chutes até acertar. A cada chute:
+- maior que o secreto: `Menor!`
+- menor que o secreto: `Maior!`
+- igual: `Acertou em X tentativas!`
+::code
+secreto = 42
+tentativas = 0
+
+::sol
+secreto = 42
+tentativas = 0
+while True:
+    chute = int(input("Seu chute: "))
+    tentativas += 1
+    if chute > secreto:
+        print("Menor!")
+    elif chute < secreto:
+        print("Maior!")
+    else:
+        print(f"Acertou em {tentativas} tentativas!")
+        break
+::test
+in: 50|30|42
+out:
+Menor!
+Maior!
+Acertou em 3 tentativas!
+::test
+in: 42
+out:
+Acertou em 1 tentativas!
+::test
+in: 1|99|41|43|42
+out:
+Maior!
+Menor!
+Maior!
+Menor!
+Acertou em 5 tentativas!
+::hint Use `while True:` e dentro peça o chute com `int(input(...))`.
+::hint Some 1 em `tentativas` a cada chute. Use `if`/`elif`/`else` para comparar, e `break` quando acertar.
+::after Agora abra o editor livre e troque `secreto = 42` por `secreto = random.randint(1, 100)` (com `import random` no começo). Jogue com seus amigos!
+
+::module 📋 | Listas | Intermediário
+::lesson py-list | Criando listas | Vários valores numa variável só
+::note
+```py
+frutas = ["maçã", "uva", "pera"]
+frutas[0]    # "maçã" (começa no 0!)
+frutas[-1]   # "pera" (último)
+len(frutas)  # 3
+frutas[1] = "kiwi"   # muda um item
+```
+::exp Uma variável, vários valores
+Uma **lista** guarda vários valores em ordem, entre colchetes `[ ]`:
+```py
+frutas = ["maçã", "banana", "uva"]
+notas = [7.5, 9, 6]
+print(frutas)
+print(len(frutas), "frutas")
+```
+::exp Pegando itens pelo índice
+Cada item tem uma **posição** (índice). E atenção: **começa no 0**!
+| Índice | 0 | 1 | 2 |
+| Item | maçã | banana | uva |
+```py
+frutas = ["maçã", "banana", "uva"]
+print(frutas[0])
+print(frutas[2])
+print(frutas[-1])   # negativo conta do fim!
+frutas[1] = "manga"
+print(frutas)
+```
+!> Pedir uma posição que não existe (como `frutas[3]` aqui) dá **IndexError**.
+::quiz
+Com `cores = ["azul", "verde", "rosa", "preto"]`, quanto vale `cores[2]`?
+( ) verde
+(x) rosa
+( ) azul
+( ) preto
+?? Contando do zero: 0 = azul, 1 = verde, 2 = rosa.
+::quiz
+E `cores[-1]`?
+( ) azul
+(x) preto
+( ) Dá erro
+?? Índices negativos contam do final: -1 é o último.
+::ex Time de futebol
+Crie uma lista `time` com os jogadores `"Ana"`, `"Bruno"`, `"Caio"` e `"Duda"`. Depois mostre:
+```txt
+Capitã: Ana
+Último: Duda
+Total: 4
+```
+Use índices e `len`!
+::code
+
+::sol
+time = ["Ana", "Bruno", "Caio", "Duda"]
+print("Capitã:", time[0])
+print("Último:", time[-1])
+print("Total:", len(time))
+::out
+Capitã: Ana
+Último: Duda
+Total: 4
+::need \[\s*0\s*\] :: use `time[0]` para a primeira.
+::need len\( :: use `len(time)` para o total.
+
+::lesson py-listmod | Mudando listas | append, insert, remove e pop
+::note
+```py
+lista.append(x)     # adiciona no fim
+lista.insert(0, x)  # adiciona na posição
+lista.remove(x)     # remove pelo valor
+lista.pop()         # remove o último (e devolve)
+x in lista          # True se existe
+```
+::exp Adicionando e removendo
+Listas podem **crescer e diminuir**:
+```py
+mochila = ["lápis", "caderno"]
+mochila.append("estojo")       # coloca no fim
+print(mochila)
+mochila.insert(0, "garrafa")   # coloca na posição 0
+print(mochila)
+mochila.remove("lápis")        # tira pelo nome
+print(mochila)
+ultimo = mochila.pop()         # tira o último
+print("Tirei:", ultimo)
+print(mochila)
+```
+::exp Está na lista?
+O `in` pergunta se um valor está na lista:
+```py
+convidados = ["Ana", "Leo", "Bia"]
+print("Leo" in convidados)
+print("Zé" in convidados)
+if "Bia" in convidados:
+    print("A Bia vem! 🎉")
+```
+::quiz
+Depois deste código, como fica `x`?
+```py
+x = [1, 2]
+x.append(3)
+x.insert(0, 9)
+```
+( ) [1, 2, 3, 9]
+(x) [9, 1, 2, 3]
+( ) [9, 2, 3]
+( ) [1, 9, 2, 3]
+?? append coloca o 3 no fim, e insert(0, 9) coloca o 9 no começo.
+::ex Lista de compras
+Comece com uma lista vazia `compras = []`. Peça **3 itens** com um `for` e adicione cada um com `append`. Depois mostre a lista inteira com `print(compras)`.
+::code
+compras = []
+
+::sol
+compras = []
+for i in range(3):
+    item = input("Item: ")
+    compras.append(item)
+print(compras)
+::test
+in: arroz|leite|pão
+out:
+['arroz', 'leite', 'pão']
+::need append :: use `.append(...)` para adicionar.
+::hint Dentro do for: `item = input("Item: ")` e depois `compras.append(item)`.
+
+::lesson py-listfor | Percorrendo listas | for, sum, max e min
+::note
+```py
+for nome in nomes:
+    print(nome)
+for i, nome in enumerate(nomes):
+    print(i, nome)
+sum(nums), max(nums), min(nums)
+```
+::exp for em listas
+O `for` passa por **cada item** da lista, um de cada vez:
+```py
+animais = ["gato", "cachorro", "papagaio"]
+for animal in animais:
+    print("Eu gosto de", animal)
+```
+Quer o índice junto? Use `enumerate`:
+```py
+animais = ["gato", "cachorro", "papagaio"]
+for i, animal in enumerate(animais):
+    print(i + 1, "-", animal)
+```
+::exp Funções prontas para listas
+```py
+pontos = [30, 85, 12, 64]
+print("Soma:", sum(pontos))
+print("Maior:", max(pontos))
+print("Menor:", min(pontos))
+print("Média:", sum(pontos) / len(pontos))
+```
+::quiz
+O que mostra `print(max([3, 17, 8]))`?
+( ) 3
+(x) 17
+( ) 8
+( ) 28
+?? `max` devolve o maior valor da lista.
+::ex Notas acima da média
+Com a lista de notas abaixo, mostre **só as notas maiores ou iguais a 7**, uma por linha. Depois mostre quantas foram: `Aprovadas: 3`
+::code
+notas = [8, 5.5, 7, 4, 9.5, 6]
+
+::sol
+notas = [8, 5.5, 7, 4, 9.5, 6]
+conta = 0
+for nota in notas:
+    if nota >= 7:
+        print(nota)
+        conta += 1
+print("Aprovadas:", conta)
+::out
+8
+7
+9.5
+Aprovadas: 3
+::need for :: percorra a lista com `for`.
+
+::lesson py-slice | Fatias e ordem | Pedaços de listas, sort e reverse
+::note
+```py
+x = [10, 20, 30, 40, 50]
+x[1:3]    # [20, 30]
+x[:2]     # [10, 20]
+x[-2:]    # [40, 50]
+sorted(x) # nova lista em ordem
+x.sort()  # ordena a própria lista
+x[::-1]   # invertida
+```
+::exp Fatias (slices)
+Com `[início:fim]` você pega um **pedaço** da lista. O `fim` não entra, igual ao `range`:
+```py
+letras = ["a", "b", "c", "d", "e"]
+print(letras[1:4])
+print(letras[:2])    # do começo até antes do 2
+print(letras[3:])    # do 3 até o fim
+print(letras[::-1])  # de trás para frente
+```
+Funciona com textos também:
+```py
+palavra = "Programação"
+print(palavra[:4])
+print(palavra[::-1])
+```
+::exp Ordenando
+```py
+nums = [5, 2, 9, 1]
+print(sorted(nums))           # cria uma lista nova em ordem
+print(sorted(nums, reverse=True))
+nums.sort()                   # ordena a própria lista
+print(nums)
+```
+::quiz
+Quanto é `"PYTHON"[1:3]`?
+( ) PYT
+(x) YT
+( ) YTH
+( ) PY
+?? Posições 1 e 2: Y e T. A posição 3 não entra.
+::ex Pódio 🏆
+Com a lista de pontos, ordene do **maior para o menor** e mostre só os **3 primeiros** (o pódio).
+::code
+pontos = [45, 90, 12, 77, 63, 88]
+
+::sol
+pontos = [45, 90, 12, 77, 63, 88]
+podio = sorted(pontos, reverse=True)[:3]
+print(podio)
+::out
+[90, 88, 77]
+::need sort :: use `sorted(...)` ou `.sort()` para ordenar.
+::need :3\] :: pegue os 3 primeiros com `[:3]`.
+::hint `sorted(pontos, reverse=True)` ordena do maior para o menor.
+::ex Palíndromo
+Peça uma palavra e diga se ela é um **palíndromo** (lida igual de trás para frente, como "arara" ou "osso"): `É palíndromo` ou `Não é palíndromo`.
+::code
+
+::sol
+p = input("Palavra: ")
+if p == p[::-1]:
+    print("É palíndromo")
+else:
+    print("Não é palíndromo")
+::test
+in: arara
+out:
+É palíndromo
+::test
+in: python
+out:
+Não é palíndromo
+::test
+in: osso
+out:
+É palíndromo
+::hint Compare a palavra com ela mesma invertida: `p[::-1]`.
+
+::module 🧩 | Funções | Intermediário
+::lesson py-def | Criando funções | Seus próprios comandos
+::note
+```py
+def saudacao():
+    print("Olá!")
+    print("Bem-vindo!")
+
+saudacao()   # chama a função
+```
+- `def` cria, `nome()` usa.
+- A função precisa ser criada **antes** de ser usada.
+::exp Por que funções?
+Uma **função** é um pedaço de código com **nome** que você pode usar várias vezes. Você já usou várias: `print()`, `len()`, `input()`. Agora vai criar as suas!
+```py
+def placar():
+    print("=========")
+    print(" GOOOOL! ")
+    print("=========")
+
+placar()
+print("O jogo continua...")
+placar()
+```
+- `def` quer dizer "definir": cria a função.
+- O código de dentro (com 4 espaços) **só roda quando você chamar** `placar()`.
+::exp Vantagens
+- **Não repete código**: escreveu uma vez, usa quantas quiser.
+- **Organiza**: cada função faz uma coisa, com um nome que explica o quê.
+- **Fácil de consertar**: muda num lugar só.
+!> Crie a função **antes** de chamar. O Python lê de cima para baixo!
+::quiz
+Quantas vezes "Oi" aparece?
+```py
+def oi():
+    print("Oi")
+
+oi()
+oi()
+```
+( ) 1
+(x) 2
+( ) 3
+( ) 0
+?? A função foi criada uma vez e chamada duas.
+::ex Menu do jogo
+Crie uma função `menu()` que mostra estas 3 linhas. Depois chame ela **2 vezes**.
+```txt
+1 - Jogar
+2 - Opções
+3 - Sair
+```
+::code
+
+::sol
+def menu():
+    print("1 - Jogar")
+    print("2 - Opções")
+    print("3 - Sair")
+
+menu()
+menu()
+::out
+1 - Jogar
+2 - Opções
+3 - Sair
+1 - Jogar
+2 - Opções
+3 - Sair
+::need def menu\(\) :: crie a função com `def menu():`.
+
+::lesson py-param | Parâmetros e return | Funções que recebem e devolvem
+::note
+```py
+def area(largura, altura):
+    return largura * altura
+
+a = area(3, 4)   # 12
+```
+- **Parâmetros** são os valores que a função recebe.
+- `return` **devolve** o resultado (e para a função).
+::exp Parâmetros: mandando informação
+Funções podem **receber** valores entre os parênteses:
+```py
+def ola(nome):
+    print(f"Olá, {nome}! 👋")
+
+ola("Ana")
+ola("Daniel")
+```
+`nome` é um **parâmetro**: uma variável que recebe o valor mandado na chamada.
+
+Pode ter vários, separados por vírgula:
+```py
+def apresentar(nome, idade):
+    print(f"{nome} tem {idade} anos")
+
+apresentar("Leo", 12)
+```
+::exp return: devolvendo um resultado
+Muitas vezes queremos que a função **calcule** algo e **devolva** a resposta. Para isso serve o `return`:
+```py
+def dobro(n):
+    return n * 2
+
+x = dobro(5)
+print(x)
+print(dobro(100) + 1)
+```
+A diferença: `print` só **mostra** na tela. `return` **entrega** o valor para quem chamou, que pode guardar numa variável e usar em contas.
+::quiz
+O que mostra este código?
+```py
+def soma(a, b):
+    return a + b
+
+print(soma(2, 3) * 10)
+```
+( ) 5
+( ) 23
+(x) 50
+( ) 2310
+?? soma(2, 3) devolve 5, e 5 × 10 = 50.
+::ex Função maior
+Crie a função `maior(a, b)` que **retorna** o maior dos dois números (não use a função `max` pronta!).
+::code
+def maior(a, b):
+
+
+::sol
+def maior(a, b):
+    if a > b:
+        return a
+    return b
+::test
+add: print(maior(3, 9))
+out:
+9
+::test
+add: print(maior(10, 2))
+out:
+10
+::test
+add: print(maior(-5, -1))
+out:
+-1
+::need return :: use `return` para devolver o resultado.
+::hint Dentro: `if a > b:` então `return a`, senão `return b`.
+::ex Conversor de temperatura
+Crie `celsius_para_f(c)` que retorna a temperatura em Fahrenheit: **F = C × 9 / 5 + 32**.
+::code
+
+::sol
+def celsius_para_f(c):
+    return c * 9 / 5 + 32
+::test
+add: print(celsius_para_f(0))
+out:
+32.0
+::test
+add: print(celsius_para_f(100))
+out:
+212.0
+::test
+add: print(celsius_para_f(-40))
+out:
+-40.0
+::need def celsius_para_f\( :: crie a função com o nome `celsius_para_f`.
+::need return :: use `return`.
+::hint `return c * 9 / 5 + 32`
+
+::lesson py-scope | Escopo e valores padrão | Onde a variável existe
+::note
+- Variáveis criadas **dentro** de uma função só existem lá dentro (**locais**).
+- Parâmetro com valor padrão: `def oi(nome="amigo"):`
+- Uma função pode devolver vários valores: `return a, b`.
+::exp Valores padrão
+Um parâmetro pode ter um **valor padrão**, usado quando ninguém manda nada:
+```py
+def cumprimentar(nome="visitante", emoji="👋"):
+    print(f"Olá, {nome} {emoji}")
+
+cumprimentar()
+cumprimentar("Ana")
+cumprimentar("Leo", "😎")
+```
+::exp Variáveis locais
+Uma variável criada **dentro** de uma função é **local**: só existe ali dentro.
+```py
+def calcula():
+    resultado = 42
+    print("Dentro:", resultado)
+
+calcula()
+print("Fora:", resultado)   # erro! não existe aqui fora
+```
+Por isso usamos `return`: é o jeito certo de tirar um valor de dentro da função.
+::exp Devolvendo vários valores
+```py
+def min_max(lista):
+    return min(lista), max(lista)
+
+menor, maior = min_max([4, 9, 1, 7])
+print(menor, maior)
+```
+::quiz
+O que aparece?
+```py
+def f(x=10):
+    return x + 1
+
+print(f(), f(5))
+```
+(x) 11 6
+( ) 11 11
+( ) 6 6
+( ) Dá erro
+?? Sem argumento, x vale 10 (padrão). Com f(5), x vale 5.
+::ex Potência
+Crie `potencia(base, exp=2)` que retorna `base ** exp`. Se não mandar o expoente, eleva ao quadrado.
+::code
+
+::sol
+def potencia(base, exp=2):
+    return base ** exp
+::test
+add: print(potencia(5))
+out:
+25
+::test
+add: print(potencia(2, 10))
+out:
+1024
+::test
+add: print(potencia(3, 3))
+out:
+27
+::need exp\s*=\s*2 :: dê o valor padrão `exp=2`.
+
+::lesson py-proj3 | Projeto: Loja virtual | Funções trabalhando juntas | proj
+::note
+Projeto: várias funções pequenas (calcular subtotal, aplicar desconto, frete) usadas juntas.
+::exp Pensando em funções
+Programas grandes são feitos de **funções pequenas** que trabalham juntas. Cada uma faz **uma coisa só** e faz bem feito.
+
+Vamos montar o caixa de uma loja:
+- `subtotal(precos)`: soma os preços.
+- `desconto(valor)`: compras de 100 ou mais ganham 10% de desconto.
+- `frete(valor)`: grátis a partir de 150; senão custa 15.
+::ex Caixa da loja 🛒
+Crie as 3 funções descritas acima. Os testes chamam cada uma.
+
+- `subtotal([20, 30])` → `50`
+- `desconto(200)` → `180.0` e `desconto(50)` → `50`
+- `frete(150)` → `0` e `frete(80)` → `15`
+::code
+def subtotal(precos):
+
+
+def desconto(valor):
+
+
+def frete(valor):
+
+
+::sol
+def subtotal(precos):
+    return sum(precos)
+
+def desconto(valor):
+    if valor >= 100:
+        return valor * 0.9
+    return valor
+
+def frete(valor):
+    if valor >= 150:
+        return 0
+    return 15
+::test
+add: print(subtotal([20, 30]))
+out:
+50
+::test
+add: print(desconto(200), desconto(50), desconto(100))
+out:
+180.0 50 90.0
+::test
+add: print(frete(150), frete(80), frete(200))
+out:
+0 15 0
+::test
+add: v = desconto(subtotal([100, 60])); print(v, frete(v))
+out:
+144.0 15
+::hint `subtotal` pode usar `sum(precos)`.
+::hint Em `desconto`: `if valor >= 100: return valor * 0.9`, senão `return valor`.
+
+::module 📚 | Dicionários e textos | Intermediário
+::lesson py-dict | Dicionários | Guardando com etiquetas
+::note
+```py
+aluno = {"nome": "Ana", "idade": 12}
+aluno["nome"]          # "Ana"
+aluno["nota"] = 9      # adiciona
+aluno.get("cor", "?")  # sem erro se não existir
+"idade" in aluno       # True
+```
+::exp Chave → valor
+Uma lista usa **números** (índices) para achar as coisas. Um **dicionário** usa **nomes** (chaves):
+```py
+jogador = {
+    "nome": "Luna",
+    "vida": 100,
+    "nivel": 3
+}
+print(jogador["nome"])
+print(jogador["vida"])
+```
+É como um dicionário de verdade: você procura a **palavra** (chave) e acha o **significado** (valor).
+::exp Mudando e adicionando
+```py
+jogador = {"nome": "Luna", "vida": 100}
+jogador["vida"] = 80          # muda
+jogador["arma"] = "espada"    # adiciona nova chave
+print(jogador)
+print("arma" in jogador)
+print(jogador.get("escudo", "nenhum"))
+```
+!> Pedir uma chave que não existe com `[ ]` dá **KeyError**. Use `.get(chave, padrão)` para não dar erro.
+::quiz
+Com `d = {"a": 1, "b": 2}`, o que faz `d["c"] = 3`?
+( ) Dá erro
+(x) Adiciona a chave "c" com valor 3
+( ) Muda o "a" para 3
+( ) Nada
+?? Guardar numa chave que não existe cria ela.
+::ex Ficha do Pokémon
+Crie um dicionário `poke` com `"nome": "Pikachu"`, `"tipo": "elétrico"` e `"nivel": 5`. Depois **suba o nível** para 6 e mostre:
+```txt
+Pikachu (elétrico) está no nível 6
+```
+::code
+
+::sol
+poke = {"nome": "Pikachu", "tipo": "elétrico", "nivel": 5}
+poke["nivel"] = 6
+print(f"{poke['nome']} ({poke['tipo']}) está no nível {poke['nivel']}")
+::out
+Pikachu (elétrico) está no nível 6
+::need \{ :: crie um dicionário com chaves `{ }`.
+::need \[\s*["']nivel["']\s*\]\s*(=|\+=) :: mude o nível com `poke["nivel"] = 6` (ou `+= 1`).
+::hint Dentro de uma f-string com aspas duplas, use aspas simples na chave: `{poke['nome']}`.
+
+::lesson py-dictfor | Percorrendo dicionários | items() e contagem
+::note
+```py
+for chave, valor in d.items():
+    print(chave, valor)
+
+conta = {}
+for x in lista:
+    conta[x] = conta.get(x, 0) + 1
+```
+::exp Passando por tudo
+```py
+precos = {"pão": 1.5, "leite": 4.0, "ovo": 0.8}
+for produto, preco in precos.items():
+    print(f"{produto}: R$ {preco}")
+print("Produtos:", list(precos.keys()))
+```
+::exp Contando com dicionário
+Um truque clássico: contar quantas vezes cada coisa aparece.
+```py
+votos = ["azul", "verde", "azul", "rosa", "azul", "verde"]
+conta = {}
+for v in votos:
+    conta[v] = conta.get(v, 0) + 1
+print(conta)
+```
+`conta.get(v, 0)` pega o valor atual (ou 0 se ainda não existe) e soma 1.
+::quiz
+O que `d.items()` devolve em `for k, v in d.items():`?
+( ) Só as chaves
+( ) Só os valores
+(x) Pares de chave e valor
+( ) O tamanho
+?? `items()` dá cada par (chave, valor).
+::ex Contador de letras
+Peça uma palavra e mostre quantas vezes cada letra aparece, **na ordem em que aparecem pela primeira vez**, no formato `letra: quantidade`. Para `banana`:
+```txt
+b: 1
+a: 3
+n: 2
+```
+::code
+palavra = input("Palavra: ")
+
+::sol
+palavra = input("Palavra: ")
+conta = {}
+for letra in palavra:
+    conta[letra] = conta.get(letra, 0) + 1
+for letra, n in conta.items():
+    print(f"{letra}: {n}")
+::test
+in: banana
+out:
+b: 1
+a: 3
+n: 2
+::test
+in: ovo
+out:
+o: 2
+v: 1
+::hint Primeiro conte com `conta[letra] = conta.get(letra, 0) + 1`.
+::hint Depois percorra com `for letra, n in conta.items():`.
+
+::lesson py-strm | Truques com textos | upper, split, replace e mais
+::note
+```py
+s = "  Olá Mundo  "
+s.upper() / s.lower()
+s.strip()            # tira espaços das pontas
+s.replace("a", "4")
+"a,b,c".split(",")   # ['a', 'b', 'c']
+"-".join(["a", "b"]) # "a-b"
+f"{3.14159:.2f}"     # "3.14"
+```
+::exp Métodos de texto
+Textos têm várias ferramentas prontas:
+```py
+frase = "  Python é Demais  "
+print(frase.upper())
+print(frase.lower())
+print(frase.strip())
+print(frase.replace("Demais", "incrível"))
+print(frase.count("e"))
+print("Python" in frase)
+```
+!> Esses métodos **não mudam** o texto original: eles criam um novo. Guarde o resultado: `frase = frase.strip()`.
+::exp Separar e juntar
+`split` quebra um texto numa **lista**. `join` faz o contrário:
+```py
+frase = "eu gosto de programar"
+palavras = frase.split()
+print(palavras)
+print(len(palavras), "palavras")
+print("-".join(palavras))
+```
+::exp Formatando números
+Na f-string, `:.2f` mostra o número com 2 casas decimais:
+```py
+preco = 19.9
+media = 7.3333333
+print(f"R$ {preco:.2f}")
+print(f"Média: {media:.1f}")
+```
+::quiz
+O que mostra `print("a-b-c".split("-"))`?
+( ) abc
+(x) ['a', 'b', 'c']
+( ) a b c
+( ) ['a-b-c']
+?? split("-") quebra o texto em cada hífen, formando uma lista.
+::ex Nome de usuário
+Peça o nome completo e crie um nome de usuário: tudo **minúsculo**, sem espaços nas pontas, trocando os espaços do meio por `_`. Para `  Daniel Loquetti `:
+```txt
+daniel_loquetti
+```
+::code
+
+::sol
+nome = input("Nome completo: ")
+print(nome.strip().lower().replace(" ", "_"))
+::test
+in:   Daniel Loquetti
+out:
+daniel_loquetti
+::test
+in: Ana Clara Souza
+out:
+ana_clara_souza
+::need lower\(\) :: use `.lower()`.
+::need replace\( :: use `.replace(" ", "_")`.
+::hint Dá para encadear: `nome.strip().lower().replace(" ", "_")`.
+::ex Iniciais
+Peça um nome completo e mostre as **iniciais** em maiúsculas, juntas. Para `maria clara souza` mostre `MCS`.
+::code
+
+::sol
+nome = input("Nome: ")
+iniciais = ""
+for p in nome.split():
+    iniciais += p[0].upper()
+print(iniciais)
+::test
+in: maria clara souza
+out:
+MCS
+::test
+in: Daniel Loquetti
+out:
+DL
+::need split :: use `.split()` para separar as palavras.
+::hint Percorra `nome.split()` e pegue a primeira letra de cada palavra com `p[0]`.
+
+::lesson py-tuple | Tuplas e conjuntos | Listas que não mudam e sem repetição
+::note
+- **Tupla** `(1, 2)`: como lista, mas não pode mudar.
+- **Conjunto** `{1, 2}`: não tem repetidos nem ordem.
+- `set(lista)` tira repetidos.
+::exp Tuplas
+Uma **tupla** é parecida com a lista, mas usa parênteses e **não pode ser mudada**:
+```py
+posicao = (10, 25)
+print("x =", posicao[0], " y =", posicao[1])
+x, y = posicao     # "desempacotar"
+print(x + y)
+```
+Use tupla para coisas que não devem mudar: coordenadas, datas, cores RGB...
+::exp Conjuntos (set)
+Um **conjunto** não guarda repetidos:
+```py
+nums = [1, 2, 2, 3, 3, 3]
+unicos = set(nums)
+print(unicos)
+print(len(unicos), "valores diferentes")
+
+a = {"ana", "leo", "bia"}
+b = {"leo", "zé"}
+print(a & b)   # quem está nos dois
+print(a | b)   # todos juntos
+```
+::quiz
+Quanto é `len(set([5, 5, 5, 2]))`?
+( ) 4
+(x) 2
+( ) 1
+( ) 3
+?? O conjunto fica {5, 2}: só 2 valores diferentes.
+::ex Sem repetidos
+Peça **5 nomes** e mostre quantos nomes **diferentes** foram digitados: `Nomes diferentes: 3`
+::code
+
+::sol
+nomes = []
+for i in range(5):
+    nomes.append(input("Nome: "))
+print("Nomes diferentes:", len(set(nomes)))
+::test
+in: Ana|Leo|Ana|Bia|Leo
+out:
+Nomes diferentes: 3
+::test
+in: a|b|c|d|e
+out:
+Nomes diferentes: 5
+::need set\( :: use `set(...)` para tirar os repetidos.
+
+::module 🛡️ | Programas fortes | Avançado
+::lesson py-try | Tratando erros: try e except | Programas que não quebram
+::note
+```py
+try:
+    n = int(input("Número: "))
+except ValueError:
+    print("Isso não é número!")
+```
+- O código "perigoso" vai no `try`.
+- Se der erro, roda o `except` em vez de quebrar.
+::exp Quando o usuário digita besteira
+O que acontece se pedirmos um número e a pessoa digitar `abc`?
+```py in=abc
+idade = int(input("Idade: "))
+print(idade)
+```
+O programa **quebra** com `ValueError`. Programas de verdade não podem quebrar por isso!
+::exp try e except
+Com `try` (tente) e `except` (exceto se der erro), você **trata** o problema:
+```py in=abc
+try:
+    idade = int(input("Idade: "))
+    print("Ano que vem:", idade + 1)
+except ValueError:
+    print("Por favor, digite só números!")
+```
+Dá para tratar erros diferentes de jeitos diferentes:
+```py
+try:
+    print(10 / 0)
+except ZeroDivisionError:
+    print("Não dá para dividir por zero!")
+```
+::exp Perguntando até dar certo
+Juntando `while True`, `try` e `break`, o programa insiste até receber um número válido:
+```py in=abc|12x|15
+while True:
+    try:
+        n = int(input("Número: "))
+        break
+    except ValueError:
+        print("Inválido, tente de novo")
+print("Você digitou", n)
+```
+::quiz
+Que erro acontece em `int("olá")`?
+( ) ZeroDivisionError
+(x) ValueError
+( ) NameError
+( ) IndexError
+?? Converter um texto que não é número dá ValueError.
+::ex Divisão segura
+Peça dois números inteiros e mostre a divisão. Trate os erros:
+- se não for número: `Digite números válidos`
+- se o segundo for zero: `Divisão por zero`
+- senão: `Resultado: X`
+::code
+
+::sol
+try:
+    a = int(input("A: "))
+    b = int(input("B: "))
+    print("Resultado:", a / b)
+except ValueError:
+    print("Digite números válidos")
+except ZeroDivisionError:
+    print("Divisão por zero")
+::test
+in: 10|4
+out:
+Resultado: 2.5
+::test
+in: 10|0
+out:
+Divisão por zero
+::test
+in: dez|2
+out:
+Digite números válidos
+::need try: :: use `try:`.
+::need except :: use `except`.
+::hint Coloque tudo no `try:` e use dois `except`: um `ValueError` e um `ZeroDivisionError`.
+
+::lesson py-mod | Módulos: math e random | Usando código pronto
+::note
+```py
+import math
+math.sqrt(16)      # 4.0
+math.pi            # 3.14159...
+math.ceil(2.1)     # 3
+import random
+random.randint(1, 6)
+random.choice(lista)
+random.shuffle(lista)
+```
+::exp import
+Python vem com **muito código pronto** em módulos. Você só precisa **importar**:
+```py
+import math
+print(math.sqrt(81))     # raiz quadrada
+print(math.pi)
+print(math.floor(4.7))   # arredonda para baixo
+print(math.ceil(4.2))    # arredonda para cima
+print(round(3.14159, 2)) # round não precisa de import
+```
+::exp random: sorteios
+```py
+import random
+print(random.randint(1, 6))   # dado de 6 lados
+cores = ["vermelho", "azul", "verde"]
+print(random.choice(cores))   # escolhe um
+random.shuffle(cores)         # embaralha
+print(cores)
+```
+*> Jogos usam `random` o tempo todo: dano crítico, itens que caem, posição dos inimigos...
+::quiz
+Quanto dá `math.ceil(7.01)`?
+( ) 7
+(x) 8
+( ) 7.0
+( ) 7.01
+?? `ceil` arredonda sempre para cima.
+::ex Círculo
+Peça o **raio** (float) e mostre a área do círculo (π × r²) com 2 casas decimais usando `math.pi`: `Área: 78.54` (para raio 5)
+::code
+import math
+
+::sol
+import math
+r = float(input("Raio: "))
+area = math.pi * r ** 2
+print(f"Área: {area:.2f}")
+::test
+in: 5
+out:
+Área: 78.54
+::test
+in: 1
+out:
+Área: 3.14
+::need math\.pi :: use `math.pi`.
+::hint `area = math.pi * r ** 2`, e mostre com `f"Área: {area:.2f}"`.
+
+::lesson py-comp2 | Compreensões e lambda | Código curto e poderoso
+::note
+```py
+quadrados = [n * n for n in range(5)]
+pares = [n for n in nums if n % 2 == 0]
+dobro = lambda x: x * 2
+sorted(nomes, key=len)
+```
+::exp List comprehension
+Um jeito **curtinho** de criar listas a partir de outras:
+```py
+# jeito longo
+quadrados = []
+for n in range(1, 6):
+    quadrados.append(n * n)
+print(quadrados)
+
+# jeito curto (list comprehension)
+quadrados = [n * n for n in range(1, 6)]
+print(quadrados)
+```
+Com filtro (`if`):
+```py
+nums = [3, 8, 11, 14, 20, 7]
+pares = [n for n in nums if n % 2 == 0]
+print(pares)
+```
+::exp lambda: funções de uma linha
+`lambda` cria uma função pequena, sem nome. É muito usada com `sorted`, `max`, `min`:
+```py
+nomes = ["Bia", "Alexandre", "Leo", "Fernanda"]
+print(sorted(nomes, key=len))
+jogadores = [("Ana", 30), ("Leo", 85), ("Bia", 60)]
+print(max(jogadores, key=lambda j: j[1]))
+```
+::quiz
+O que é `[x * 10 for x in [1, 2, 3]]`?
+( ) [1, 2, 3, 10]
+(x) [10, 20, 30]
+( ) 60
+( ) [10]
+?? Cada x vira x × 10.
+::ex Só os aprovados
+Com a lista de `alunos` (nome, nota), crie com **list comprehension** uma lista só com os **nomes** de quem tirou 7 ou mais, e mostre ela.
+::code
+alunos = [("Ana", 8), ("Leo", 5), ("Bia", 9.5), ("Caio", 7), ("Duda", 6)]
+
+::sol
+alunos = [("Ana", 8), ("Leo", 5), ("Bia", 9.5), ("Caio", 7), ("Duda", 6)]
+aprovados = [nome for nome, nota in alunos if nota >= 7]
+print(aprovados)
+::out
+['Ana', 'Bia', 'Caio']
+::need \[[^\]]*for [^\]]* in  :: use list comprehension: `[... for ... in ...]`.
+::hint `[nome for nome, nota in alunos if nota >= 7]`
+
+::module 🏗️ | Classes e objetos | Avançado
+::lesson py-class | Classes e objetos | Moldes para criar coisas
+::note
+```py
+class Heroi:
+    def __init__(self, nome, vida):
+        self.nome = nome
+        self.vida = vida
+
+    def levar_dano(self, n):
+        self.vida -= n
+
+h = Heroi("Luna", 100)
+h.levar_dano(30)
+print(h.vida)   # 70
+```
+::exp Classe = molde, objeto = coisa
+Uma **classe** é como a **forma de bolo**. Os **objetos** são os bolos feitos com ela. Cada bolo é separado, mas todos têm o mesmo formato.
+
+Num jogo, a classe `Inimigo` descreve como todo inimigo é. Cada inimigo na tela é um **objeto** diferente.
+```py
+class Cachorro:
+    def __init__(self, nome, raca):
+        self.nome = nome
+        self.raca = raca
+
+    def latir(self):
+        print(f"{self.nome} diz: Au au! 🐶")
+
+rex = Cachorro("Rex", "vira-lata")
+bob = Cachorro("Bob", "poodle")
+rex.latir()
+bob.latir()
+print(bob.raca)
+```
+::exp Entendendo as peças
+- `class Cachorro:` cria a classe (nome com letra **maiúscula**, por costume).
+- `__init__` é o **construtor**: roda quando o objeto nasce. Serve para guardar os dados iniciais.
+- `self` é **o próprio objeto**. `self.nome` é o nome **daquele** cachorro.
+- `latir` é um **método**: uma função que pertence ao objeto.
+- `Cachorro("Rex", "vira-lata")` cria um objeto novo.
+::quiz
+O que é `self` dentro de uma classe?
+( ) Uma variável global
+(x) O próprio objeto que está sendo usado
+( ) O nome da classe
+( ) Um tipo de loop
+?? `self` aponta para o objeto, por isso `self.nome` é o nome daquele objeto específico.
+::ex Conta bancária 🏦
+Crie a classe `Conta` com:
+- `__init__(self, dono)`: guarda o `dono` e começa com `saldo` 0.
+- `depositar(self, valor)`: soma no saldo.
+- `sacar(self, valor)`: se tiver saldo suficiente, tira e retorna `True`; senão retorna `False` sem mudar nada.
+::code
+class Conta:
+    def __init__(self, dono):
+
+
+::sol
+class Conta:
+    def __init__(self, dono):
+        self.dono = dono
+        self.saldo = 0
+
+    def depositar(self, valor):
+        self.saldo += valor
+
+    def sacar(self, valor):
+        if valor > self.saldo:
+            return False
+        self.saldo -= valor
+        return True
+::test
+add: c = Conta("Ana"); c.depositar(100); print(c.dono, c.saldo)
+out:
+Ana 100
+::test
+add: c = Conta("Leo"); c.depositar(50); print(c.sacar(20), c.saldo)
+out:
+True 30
+::test
+add: c = Conta("Bia"); c.depositar(10); print(c.sacar(99), c.saldo)
+out:
+False 10
+::hint No `__init__`: `self.dono = dono` e `self.saldo = 0`.
+::hint Em `sacar`: `if valor > self.saldo: return False`. Senão, diminua e `return True`.
+
+::lesson py-heranca | Herança | Classes filhas
+::note
+```py
+class Animal:
+    def __init__(self, nome):
+        self.nome = nome
+    def falar(self):
+        return "..."
+
+class Gato(Animal):
+    def falar(self):
+        return "Miau"
+```
+- A filha herda tudo da mãe e pode **mudar** (sobrescrever) métodos.
+- `super().__init__(...)` chama o construtor da mãe.
+::exp Herdando da classe mãe
+Com **herança**, uma classe nova aproveita tudo de outra e só muda o que precisa:
+```py
+class Personagem:
+    def __init__(self, nome, vida):
+        self.nome = nome
+        self.vida = vida
+
+    def atacar(self):
+        return 10
+
+class Mago(Personagem):
+    def atacar(self):
+        return 25
+
+class Guerreiro(Personagem):
+    def __init__(self, nome):
+        super().__init__(nome, 150)
+
+m = Mago("Merlin", 80)
+g = Guerreiro("Conan")
+print(m.nome, m.vida, m.atacar())
+print(g.nome, g.vida, g.atacar())
+```
+- `class Mago(Personagem)`: Mago **é um** Personagem.
+- O Mago **sobrescreve** `atacar`. O Guerreiro usa o `atacar` da mãe.
+- `super().__init__(...)` chama o construtor da classe mãe.
+::quiz
+No exemplo, quanto dano o `Guerreiro` causa?
+( ) 25
+(x) 10
+( ) 150
+( ) 0
+?? O Guerreiro não mudou `atacar`, então usa o da mãe (Personagem), que retorna 10.
+::ex Formas geométricas
+Crie a classe `Forma` com o método `area()` que retorna 0. Depois crie:
+- `Retangulo(Forma)` com `__init__(self, l, a)` e `area()` = l × a
+- `Circulo(Forma)` com `__init__(self, r)` e `area()` = 3.14 × r × r
+::code
+class Forma:
+    def area(self):
+        return 0
+
+::sol
+class Forma:
+    def area(self):
+        return 0
+
+class Retangulo(Forma):
+    def __init__(self, l, a):
+        self.l = l
+        self.a = a
+    def area(self):
+        return self.l * self.a
+
+class Circulo(Forma):
+    def __init__(self, r):
+        self.r = r
+    def area(self):
+        return 3.14 * self.r * self.r
+::test
+add: print(Retangulo(3, 4).area(), Forma().area())
+out:
+12 0
+::test
+add: print(round(Circulo(10).area(), 2))
+out:
+314.0
+::test
+add: print(isinstance(Circulo(1), Forma))
+out:
+True
+::need class Retangulo\(Forma\) :: `Retangulo` precisa herdar de `Forma`: `class Retangulo(Forma):`.
+::need class Circulo\(Forma\) :: `Circulo` precisa herdar de `Forma`.
+
+::lesson py-dunder | Métodos especiais | __str__ e amigos
+::note
+- `__str__` define o que aparece no `print(objeto)`.
+- `__len__` faz funcionar `len(objeto)`.
+- `__eq__` define quando dois objetos são iguais.
+::exp Deixando o print bonito
+Sem nada, dar `print` num objeto mostra algo feio. O método especial `__str__` resolve:
+```py
+class Carta:
+    def __init__(self, valor, naipe):
+        self.valor = valor
+        self.naipe = naipe
+
+    def __str__(self):
+        return f"{self.valor} de {self.naipe}"
+
+c = Carta("Ás", "copas ♥")
+print(c)
+```
+Métodos com dois `_` antes e depois são **especiais**: o Python chama eles sozinho em certas situações.
+```py
+class Playlist:
+    def __init__(self):
+        self.musicas = []
+    def __len__(self):
+        return len(self.musicas)
+
+p = Playlist()
+p.musicas.append("Música 1")
+print(len(p))
+```
+::quiz
+Quando o Python usa o `__str__` de um objeto?
+( ) Quando ele é criado
+(x) Quando você dá print nele (ou usa str())
+( ) Quando ele é apagado
+( ) Nunca
+?? `print(obj)` e `str(obj)` chamam o `__str__`.
+::ex Vetor 2D
+Crie a classe `Vetor` com `x` e `y`, um `__str__` que mostra `(x, y)` e um método `soma(self, outro)` que retorna um **novo** Vetor com a soma.
+::code
+class Vetor:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+::sol
+class Vetor:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+    def soma(self, outro):
+        return Vetor(self.x + outro.x, self.y + outro.y)
+::test
+add: print(Vetor(1, 2))
+out:
+(1, 2)
+::test
+add: print(Vetor(1, 2).soma(Vetor(10, 20)))
+out:
+(11, 22)
+::need __str__ :: crie o método `__str__`.
+::hint `return f"({self.x}, {self.y})"`
+
+::module 🧠 | Algoritmos | Avançado
+::lesson py-rec | Recursão | Funções que chamam a si mesmas
+::note
+```py
+def fatorial(n):
+    if n <= 1:          # caso base: para!
+        return 1
+    return n * fatorial(n - 1)
+```
+- Toda recursão precisa de um **caso base**, senão nunca para.
+::exp Uma função que chama ela mesma
+**Recursão** é quando uma função **chama ela mesma** para resolver um pedaço menor do problema.
+
+Exemplo: o **fatorial** de 5 é 5 × 4 × 3 × 2 × 1. Repare que 5! = 5 × 4!. E 4! = 4 × 3!...
+```py
+def fatorial(n):
+    if n <= 1:
+        return 1
+    return n * fatorial(n - 1)
+
+print(fatorial(5))
+print(fatorial(10))
+```
+::exp O caso base
+Toda recursão precisa de duas partes:
+1. **Caso base**: quando parar (aqui, `n <= 1`).
+2. **Passo recursivo**: chamar a si mesma com um problema **menor**.
+```py
+def contagem(n):
+    if n == 0:
+        print("Fim!")
+        return
+    print(n)
+    contagem(n - 1)
+
+contagem(3)
+```
+!> Sem caso base, a função se chama para sempre e dá **RecursionError**.
+::quiz
+O que é o **caso base** numa recursão?
+( ) A primeira linha da função
+(x) A condição em que a função para de chamar a si mesma
+( ) O maior valor possível
+( ) O nome da função
+?? Sem caso base, a recursão nunca termina.
+::ex Fibonacci
+A sequência de Fibonacci é: 0, 1, 1, 2, 3, 5, 8, 13... Cada número é a **soma dos dois anteriores**.
+
+Crie `fib(n)` **recursiva**: `fib(0)` = 0, `fib(1)` = 1, e `fib(n)` = `fib(n-1) + fib(n-2)`.
+::code
+def fib(n):
+
+
+::sol
+def fib(n):
+    if n < 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+::test
+add: print(fib(0), fib(1), fib(2))
+out:
+0 1 1
+::test
+add: print([fib(i) for i in range(10)])
+out:
+[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+::test
+add: print(fib(20))
+out:
+6765
+::need fib\(n *- *1\) :: a função precisa chamar ela mesma: `fib(n - 1)`.
+::hint Caso base: `if n < 2: return n`.
+::ex Soma dos dígitos
+Crie `soma_digitos(n)` **recursiva** que soma os dígitos de um número. `soma_digitos(1234)` = 1+2+3+4 = 10.
+
+Dica: `n % 10` dá o último dígito e `n // 10` tira o último dígito.
+::code
+
+::sol
+def soma_digitos(n):
+    if n < 10:
+        return n
+    return n % 10 + soma_digitos(n // 10)
+::test
+add: print(soma_digitos(1234))
+out:
+10
+::test
+add: print(soma_digitos(7), soma_digitos(999))
+out:
+7 27
+::need soma_digitos\([^)]*//  :: chame a função de novo com `n // 10`.
+
+::lesson py-busca | Busca linear e binária | Achando coisas rápido
+::note
+- **Busca linear**: olha item por item. Simples, mas lenta em listas grandes.
+- **Busca binária**: só funciona em lista **ordenada**. Olha o meio e descarta metade a cada passo. Muito rápida!
+::exp Busca linear
+O jeito mais simples de achar algo: olhar **um por um**.
+```py
+def busca(lista, alvo):
+    for i in range(len(lista)):
+        if lista[i] == alvo:
+            return i
+    return -1
+
+nums = [4, 8, 15, 16, 23, 42]
+print(busca(nums, 23))
+print(busca(nums, 7))
+```
+Numa lista de 1 milhão de itens, pode precisar olhar 1 milhão de vezes! 😰
+::exp Busca binária 🚀
+Se a lista estiver **ordenada**, dá para ser muito mais esperto. É como procurar uma palavra no dicionário: você abre no meio e vê se a palavra está antes ou depois.
+```py
+def busca_binaria(lista, alvo):
+    ini, fim = 0, len(lista) - 1
+    while ini <= fim:
+        meio = (ini + fim) // 2
+        if lista[meio] == alvo:
+            return meio
+        elif lista[meio] < alvo:
+            ini = meio + 1
+        else:
+            fim = meio - 1
+    return -1
+
+nums = list(range(0, 1000, 3))
+print(busca_binaria(nums, 300))
+```
+A cada passo, **metade** da lista é descartada. Com 1 milhão de itens, precisa de no máximo **20 passos**!
+*> Esse é o tipo de algoritmo que faz o Google achar coisas em bilhões de páginas num piscar de olhos.
+::quiz
+Qual é a condição para usar a busca binária?
+( ) A lista ter números pares
+(x) A lista estar ordenada
+( ) A lista ser pequena
+( ) Não ter números repetidos
+?? Ela decide para que lado ir comparando com o meio, e isso só funciona se estiver em ordem.
+::ex Contando passos
+Crie `passos_binaria(lista, alvo)` que faz a busca binária e retorna **quantas vezes** olhou o meio até achar (ou até desistir).
+::code
+def passos_binaria(lista, alvo):
+    ini, fim = 0, len(lista) - 1
+    passos = 0
+
+
+::sol
+def passos_binaria(lista, alvo):
+    ini, fim = 0, len(lista) - 1
+    passos = 0
+    while ini <= fim:
+        meio = (ini + fim) // 2
+        passos += 1
+        if lista[meio] == alvo:
+            return passos
+        elif lista[meio] < alvo:
+            ini = meio + 1
+        else:
+            fim = meio - 1
+    return passos
+::test
+add: print(passos_binaria([1, 2, 3, 4, 5, 6, 7], 4))
+out:
+1
+::test
+add: print(passos_binaria(list(range(1000000)), 999999))
+out:
+20
+::test
+add: print(passos_binaria([1, 3, 5, 7], 2))
+out:
+2
+::hint Copie a busca binária da explicação e some 1 em `passos` toda vez que calcular o `meio`.
+
+::lesson py-sort | Ordenando listas | Bubble sort por dentro
+::note
+**Bubble sort**: compara vizinhos e troca se estiverem fora de ordem. Repete até ninguém mais trocar.
+```py
+for i in range(len(x)):
+    for j in range(len(x) - 1 - i):
+        if x[j] > x[j + 1]:
+            x[j], x[j + 1] = x[j + 1], x[j]
+```
+::exp Como o computador ordena?
+O `sorted()` é ótimo, mas como ele funciona por dentro? Vamos criar nosso próprio jeito de ordenar: o **bubble sort** (ordenação bolha).
+
+A ideia: andar pela lista comparando **vizinhos**. Se estiverem fora de ordem, **troca**. Os maiores vão "subindo" para o fim, como bolhas.
+```py
+nums = [5, 1, 4, 2, 8]
+n = len(nums)
+for i in range(n):
+    for j in range(n - 1 - i):
+        if nums[j] > nums[j + 1]:
+            nums[j], nums[j + 1] = nums[j + 1], nums[j]
+    print("Volta", i + 1, ":", nums)
+```
+> `a, b = b, a` troca dois valores de lugar numa linha só. Truque do Python!
+::quiz
+O que faz `a, b = b, a`?
+( ) Dá erro
+(x) Troca os valores de a e b
+( ) Deixa os dois iguais
+( ) Apaga os dois
+?? É a troca em uma linha, muito usada em ordenação.
+::ex Ordem decrescente
+Crie `ordena_desc(lista)` usando **bubble sort** (sem usar `sort` nem `sorted`!) que **retorna** a lista do **maior para o menor**.
+::code
+def ordena_desc(lista):
+    x = lista[:]
+
+
+::sol
+def ordena_desc(lista):
+    x = lista[:]
+    n = len(x)
+    for i in range(n):
+        for j in range(n - 1 - i):
+            if x[j] < x[j + 1]:
+                x[j], x[j + 1] = x[j + 1], x[j]
+    return x
+::test
+add: print(ordena_desc([3, 9, 1, 7]))
+out:
+[9, 7, 3, 1]
+::test
+add: print(ordena_desc([5, 5, 2, 8, 0, -3]))
+out:
+[8, 5, 5, 2, 0, -3]
+::test
+add: print(ordena_desc([]))
+out:
+[]
+::need for[\s\S]*for :: use dois `for` (um dentro do outro).
+::ban \bsort(ed)?\( :: não vale usar `sort()` nem `sorted()`: faça a ordenação você mesmo!
+::hint Igual ao exemplo, mas troque quando `x[j] < x[j + 1]` (o contrário).
+
+::lesson py-final | Projeto final: Boletim da turma | Tudo junto: classes, listas, dicionários e funções | proj
+::note
+Projeto final: classe `Aluno` com lista de notas, média, situação, e um relatório da turma ordenado.
+::exp O grande projeto 🎓
+Você chegou longe! Agora vai usar **tudo**: classes, listas, funções, decisões, loops e formatação.
+
+Vamos criar um sistema de **boletim**:
+- Cada `Aluno` tem nome e uma lista de notas.
+- Calcula a média e a situação (Aprovado ≥ 7, Recuperação ≥ 5, Reprovado < 5).
+- A função `relatorio(alunos)` mostra todos, **do maior para o menor** média.
+::ex Boletim
+Crie:
+- `class Aluno` com `__init__(self, nome)` (começa com `self.notas = []`), `add_nota(self, n)`, `media(self)` (0 se não tiver notas) e `situacao(self)`.
+- `relatorio(alunos)`: mostra uma linha por aluno, ordenado pela média (maior primeiro), assim: `Ana: 8.50 - Aprovado`
+::code
+class Aluno:
+    def __init__(self, nome):
+        self.nome = nome
+        self.notas = []
+
+::sol
+class Aluno:
+    def __init__(self, nome):
+        self.nome = nome
+        self.notas = []
+
+    def add_nota(self, n):
+        self.notas.append(n)
+
+    def media(self):
+        if not self.notas:
+            return 0
+        return sum(self.notas) / len(self.notas)
+
+    def situacao(self):
+        m = self.media()
+        if m >= 7:
+            return "Aprovado"
+        elif m >= 5:
+            return "Recuperação"
+        return "Reprovado"
+
+def relatorio(alunos):
+    for a in sorted(alunos, key=lambda a: a.media(), reverse=True):
+        print(f"{a.nome}: {a.media():.2f} - {a.situacao()}")
+::test
+add: a = Aluno("Ana"); a.add_nota(8); a.add_nota(9); print(a.media(), a.situacao())
+out:
+8.5 Aprovado
+::test
+add: b = Aluno("Leo"); print(b.media()); b.add_nota(5); b.add_nota(6); print(b.situacao())
+out:
+0
+Recuperação
+::test
+add: x = Aluno("Ana"); x.add_nota(8); x.add_nota(9); y = Aluno("Leo"); y.add_nota(4); z = Aluno("Bia"); z.add_nota(10); z.add_nota(9.5); w = Aluno("Caio"); w.add_nota(6); relatorio([x, y, z, w])
+out:
+Bia: 9.75 - Aprovado
+Ana: 8.50 - Aprovado
+Caio: 6.00 - Recuperação
+Leo: 4.00 - Reprovado
+::hint `media`: se a lista estiver vazia (`if not self.notas:`) retorne 0; senão `sum / len`.
+::hint No relatório use `sorted(alunos, key=lambda a: a.media(), reverse=True)`.
+::hint Para mostrar com 2 casas: `f"{a.nome}: {a.media():.2f} - {a.situacao()}"`.
+::after 🎓 Você terminou o curso de Python! Agora você sabe o que muitos programadores profissionais usam todos os dias. Continue criando projetos no editor livre!

@@ -1,0 +1,2570 @@
+::course js | JavaScript | JavaScript
+::tag A linguagem da internet · sites, apps e jogos
+::why A linguagem de todos os sites e apps da web. Faz jogos que rodam no navegador.
+::desc JavaScript roda em todo navegador do mundo. É com ela que se fazem sites interativos, apps (como este!) e jogos que rodam no celular. No fim do curso você vai desenhar e animar na tela.
+
+::glossary
+`console.log()` :: Mostra algo na saída (o "console").
+Variável :: Uma caixinha com nome que guarda um valor.
+`let` :: Cria uma variável que pode mudar.
+`const` :: Cria uma variável que nunca muda de valor.
+String :: Um texto, entre aspas `"..."`, `'...'` ou crases `` `...` ``.
+Template string :: Texto com crases onde você encaixa valores com `${ }`.
+Number :: Qualquer número: `7`, `3.5`, `-2`.
+Boolean :: `true` (verdadeiro) ou `false` (falso).
+`undefined` :: "Sem valor": uma variável que ainda não recebeu nada.
+`null` :: "Vazio de propósito".
+`===` :: Compara se é igual (valor e tipo). Prefira sempre ao `==`.
+Bloco :: Código entre chaves `{ }`.
+Array :: Lista de valores em ordem: `[1, 2, 3]`. Começa no índice 0.
+Objeto :: Guarda pares chave: valor. `{ nome: "Ana" }`.
+Função :: Bloco de código com nome que você pode reaproveitar.
+Arrow function :: Jeito curto de escrever função: `x => x * 2`.
+Método :: Uma função que pertence a um objeto: `lista.push(4)`.
+Callback :: Uma função que você passa para outra função chamar depois.
+Classe :: Um molde para criar objetos.
+DOM :: A "árvore" de elementos da página, que o JavaScript pode mudar.
+Canvas :: Uma área de desenho na página.
+Evento :: Algo que acontece (um toque, um clique) e que o código pode "ouvir".
+Promise :: Uma promessa de valor que vai chegar no futuro.
+`async`/`await` :: Jeito fácil de esperar Promises.
+
+::cheat Básico
+console.log("Olá");
+let pontos = 0;       // pode mudar
+const nome = "Ana";   // não muda
+console.log(`Oi, ${nome}!`);
+const idade = Number(prompt("Idade?"));
+::cheat Decisões
+if (nota >= 7) {
+    console.log("Aprovado");
+} else if (nota >= 5) {
+    console.log("Recuperação");
+} else {
+    console.log("Reprovado");
+}
+// === igual  !== diferente  && e  || ou  ! não
+::cheat Repetições
+for (let i = 0; i < 5; i++) { }
+while (vidas > 0) { vidas--; }
+for (const item of lista) { }
+::cheat Arrays
+const nums = [3, 1, 2];
+nums.push(5);          // adiciona no fim
+nums[0];               // primeiro
+nums.length;           // tamanho
+nums.includes(2);      // true
+nums.map(n => n * 2);  // [6, 2, 4, 10]
+nums.filter(n => n > 1);
+::cheat Funções
+function dobro(n) {
+    return n * 2;
+}
+const triplo = n => n * 3;
+::cheat Objetos e classes
+const aluno = { nome: "Ana", nota: 9 };
+aluno.nota;            // 9
+class Heroi {
+    constructor(nome) { this.nome = nome; }
+    falar() { console.log(this.nome); }
+}
+::cheat Canvas
+const tela = document.getElementById("tela");
+const ctx = tela.getContext("2d");
+ctx.fillStyle = "red";
+ctx.fillRect(10, 10, 50, 50);
+requestAnimationFrame(desenhar);
+
+::module 🐣 | Primeiros passos | Básico
+::lesson js-oque | O que é programar? | Seu primeiro código JavaScript
+::note
+**Programar** é dar instruções para o computador, que ele segue de cima para baixo.
+```js
+console.log("Olá, mundo!");
+```
+- `console.log()` mostra algo na tela.
+- Textos vão entre aspas. O `;` no fim marca o fim da instrução.
+::exp Bem-vindo ao JavaScript! ⚡
+Um **programa** é uma lista de instruções que o computador segue **na ordem**, como uma receita.
+
+**JavaScript** é a linguagem da internet: **todo** site que você usa tem JavaScript. O YouTube, o Instagram, o WhatsApp Web... e este app também!
+*> Com JavaScript dá para fazer sites, apps de celular, jogos no navegador e até servidores.
+::exp Sua primeira instrução
+Para mostrar algo, usamos `console.log`. Aperte **▶ Rodar**:
+```js
+console.log("Olá, mundo!");
+```
+- `console.log` é o comando que **mostra** coisas.
+- O que vai aparecer fica dentro dos **parênteses** `( )`.
+- Textos ficam entre **aspas** `" "`.
+- O **ponto e vírgula** `;` no fim marca o fim da instrução, como o ponto final de uma frase.
+> Aperte **✏️ Editar** e troque o texto para ver o que acontece!
+::quiz
+Para que serve o `console.log`?
+(x) Mostrar alguma coisa na tela
+( ) Fazer login
+( ) Desligar o computador
+( ) Criar um site
+?? Ele mostra o que estiver dentro dos parênteses.
+::quiz
+Qual linha está **certa**?
+( ) `console.log(Olá)`
+( ) `Console.Log("Olá");`
+(x) `console.log("Olá");`
+( ) `console log("Olá");`
+?? Tudo minúsculo, com ponto entre console e log, e o texto entre aspas.
+::ex Sua vez!
+Mostre exatamente: **Olá, mundo!**
+::code
+// escreva aqui embaixo
+
+::sol
+console.log("Olá, mundo!");
+::out
+Olá, mundo!
+::hint Use `console.log("...")`.
+::hint `console.log("Olá, mundo!");`
+::after Seu primeiro programa em JavaScript! 🎉
+
+::lesson js-log | Mostrando várias coisas | Vários logs, números e vírgulas
+::note
+- Cada `console.log` mostra uma linha.
+- Números sem aspas: `console.log(2 + 3)` mostra 5.
+- Com vírgula: `console.log("Tenho", 12, "anos")`.
+::exp Uma linha de cada vez
+O computador lê **de cima para baixo**. Cada `console.log` mostra uma linha:
+```js
+console.log("Primeiro");
+console.log("Segundo");
+console.log("Terceiro");
+```
+::exp Números e contas
+Números não precisam de aspas, e o JavaScript faz contas:
+```js
+console.log(10);
+console.log(2 + 3);
+console.log("2 + 3");
+```
+Sem aspas, `2 + 3` é uma conta. Com aspas, é texto.
+::exp Vários valores juntos
+Separe com **vírgula** e o `console.log` coloca um espaço entre eles:
+```js
+console.log("Eu tenho", 12, "anos");
+console.log("Resultado:", 7 * 3);
+```
+::quiz
+O que aparece com `console.log(4 + 4);`?
+( ) 4 + 4
+(x) 8
+( ) 44
+( ) Dá erro
+?? Sem aspas é conta: 8.
+::ex Cardápio
+Mostre, um em cada linha:
+```txt
+CARDÁPIO
+Pizza
+Hambúrguer
+Suco
+```
+::code
+
+::sol
+console.log("CARDÁPIO");
+console.log("Pizza");
+console.log("Hambúrguer");
+console.log("Suco");
+::out
+CARDÁPIO
+Pizza
+Hambúrguer
+Suco
+::ex Conta com vírgula
+Use **um** `console.log` com vírgula para mostrar `O triplo de 15 é` e o resultado da conta `15 * 3`:
+
+**O triplo de 15 é 45**
+::code
+
+::sol
+console.log("O triplo de 15 é", 15 * 3);
+::out
+O triplo de 15 é 45
+::need log\(.*,.*\* :: use vírgula e faça a conta `15 * 3` dentro do log.
+
+::lesson js-erros | Comentários e erros | Erros são normais!
+::note
+- `//` comenta até o fim da linha. `/* ... */` comenta várias linhas.
+- Erros mostram a linha e o motivo. Leia com calma!
+::exp Comentários
+Comentários são **bilhetes para pessoas**: o JavaScript ignora.
+```js
+// Isto é um comentário de uma linha
+console.log("Oi!"); // aqui também
+/* Isto é um comentário
+   de várias linhas */
+// console.log("isso não roda");
+```
+::exp Erros não mordem 🐛
+Rode o código abaixo e veja o professor 🧑‍🏫 explicar o erro:
+```js
+console.log("Vamos ver um erro");
+consol.log("Ops");
+```
+`consol` está escrito errado, e o JavaScript não conhece esse nome: **ReferenceError**.
+!> Sempre leia a mensagem de erro! Ela diz a **linha** e o **motivo**.
+::quiz
+O que acontece com `// console.log("A");`?
+( ) Mostra A
+(x) Nada, é comentário
+( ) Dá erro
+?? Com `//` na frente, a linha é ignorada.
+::ex Conserte o código 🔧
+Conserte os erros para mostrar:
+```txt
+Eu gosto de programar
+JavaScript é legal
+```
+::code
+console.log("Eu gosto de programar);
+Console.log("JavaScript é legal");
+console.log("Isso não deveria aparecer");
+::sol
+console.log("Eu gosto de programar");
+console.log("JavaScript é legal");
+// console.log("Isso não deveria aparecer");
+::out
+Eu gosto de programar
+JavaScript é legal
+::hint Falta fechar as aspas na primeira linha.
+::hint `Console` deveria ser `console` (minúsculo).
+::hint Comente ou apague a terceira linha.
+
+::module 📦 | Variáveis e tipos | Básico
+::lesson js-var | Variáveis: let e const | Guardando valores
+::note
+```js
+let pontos = 0;       // pode mudar
+pontos = pontos + 5;
+pontos += 5;          // atalho
+const nome = "Ana";   // nunca muda
+```
+- Use `const` sempre que o valor não for mudar; senão, `let`.
+::exp Caixinhas com nome
+Uma **variável** guarda um valor com um nome. Em JavaScript criamos com `let` ou `const`:
+```js
+let nome = "Daniel";
+let idade = 12;
+console.log(nome);
+console.log(idade);
+```
+O `=` quer dizer **"guarde"**, não "igual".
+::exp let pode mudar, const não
+```js
+let pontos = 0;
+console.log("Começou:", pontos);
+pontos = 10;
+pontos = pontos + 5;
+pontos += 5;   // mesmo que pontos = pontos + 5
+console.log("Agora:", pontos);
+
+const PI = 3.14;
+console.log(PI);
+```
+- `let`: o valor **pode mudar**.
+- `const`: o valor **nunca muda** (tentar dá erro).
+> Dica de profissional: use `const` por padrão e `let` só quando precisar mudar.
+::exp Regras dos nomes
+| Pode ✅ | Não pode ❌ |
+| `idade` | `minha idade` |
+| `nomeJogador` | `2lugar` |
+| `vida2` | `vida-total` |
+| `_secreto` | `let` (palavra reservada) |
+Em JavaScript, o costume é o **camelCase**: `pontosTotais`, `nomeDoJogador`.
+!> `Idade` e `idade` são diferentes!
+::quiz
+O que acontece aqui?
+```js
+const x = 5;
+x = 10;
+```
+( ) x vira 10
+( ) x vira 15
+(x) Dá erro, porque const não pode mudar
+( ) Nada
+?? Variáveis `const` não podem receber outro valor. Use `let` se precisar mudar.
+::ex Ficha do personagem
+Crie `const heroi` com `"Luna"` e `let nivel` com `7`. Depois **aumente** o nível em 1 e mostre:
+```txt
+Herói: Luna
+Nível: 8
+```
+::code
+
+::sol
+const heroi = "Luna";
+let nivel = 7;
+nivel = nivel + 1;
+console.log("Herói:", heroi);
+console.log("Nível:", nivel);
+::out
+Herói: Luna
+Nível: 8
+::need const\s+heroi :: crie `heroi` com `const`.
+::need let\s+nivel\s*=\s*7 :: crie `nivel` com `let`, valendo 7.
+::need nivel\s*(\+=|=\s*nivel\s*\+|\+\+) :: aumente o nível com `nivel = nivel + 1` (ou `nivel++`).
+
+::lesson js-math | Contas | +, -, *, /, % e **
+::note
+| Sinal | Conta | Exemplo |
+| `+ - * /` | básicas | `7 / 2` → 3.5 |
+| `%` | resto | `7 % 2` → 1 |
+| `**` | potência | `2 ** 3` → 8 |
+- `Math.floor(3.7)` → 3 · `Math.round` · `Math.ceil`
+- `x++` soma 1 · `x--` tira 1
+::exp As operações
+```js
+console.log(7 + 2);
+console.log(7 - 2);
+console.log(7 * 2);
+console.log(7 / 2);
+console.log(7 % 2);   // resto
+console.log(2 ** 3);  // potência
+```
+O `%` dá o **resto** da divisão: ótimo para saber se é par (`n % 2 === 0`).
+::exp Arredondando
+Não existe "divisão inteira" direto, mas o objeto `Math` ajuda:
+```js
+console.log(Math.floor(17 / 5));  // para baixo: 3
+console.log(Math.ceil(4.1));      // para cima: 5
+console.log(Math.round(4.5));     // mais perto: 5
+console.log(Math.max(3, 9, 2));
+console.log(Math.sqrt(81));
+```
+::exp Atalhos
+```js
+let vidas = 3;
+vidas++;      // soma 1
+vidas++;
+vidas--;      // tira 1
+vidas *= 10;  // multiplica por 10
+console.log(vidas);
+```
+::quiz
+Quanto dá `console.log(20 % 6);`?
+( ) 3
+(x) 2
+( ) 3.33
+?? 20 dividido por 6 dá 3 e sobram 2.
+::ex Pizza dividida 🍕
+São **8 fatias** e **3 amigos**. Mostre quantas cada um come (inteiro, use `Math.floor`) e quantas sobram (use `%`):
+```txt
+Cada um come: 2
+Sobram: 2
+```
+::code
+const fatias = 8;
+const amigos = 3;
+
+::sol
+const fatias = 8;
+const amigos = 3;
+console.log("Cada um come:", Math.floor(fatias / amigos));
+console.log("Sobram:", fatias % amigos);
+::out
+Cada um come: 2
+Sobram: 2
+::need Math\.floor :: use `Math.floor(...)`.
+::need % :: use `%` para o resto.
+
+::lesson js-str | Textos e template strings | Juntar e encaixar valores
+::note
+```js
+const nome = "Ana";
+"Oi, " + nome          // juntar
+`Oi, ${nome}!`         // template string (crases)
+nome.length            // 3
+"ha".repeat(3)         // "hahaha"
+nome.toUpperCase()     // "ANA"
+```
+::exp Juntando textos
+Com `+` você junta textos:
+```js
+const nome = "Ana";
+console.log("Bom dia, " + nome + "!");
+console.log("ha".repeat(5));
+console.log("Python".length);
+```
+!> Cuidado: `"5" + 3` dá `"53"` (junta como texto), não 8!
+::exp Template strings ✨
+Com **crases** `` ` `` (fica perto do Enter no teclado, ou no botão do teclado de símbolos), você encaixa valores com `${ }`:
+```js
+const nome = "Daniel";
+const idade = 12;
+console.log(`Eu sou ${nome} e tenho ${idade} anos.`);
+console.log(`Ano que vem terei ${idade + 1}.`);
+```
+É o jeito mais usado hoje em dia!
+::quiz
+O que mostra `console.log("5" + 3);`?
+( ) 8
+(x) 53
+( ) Dá erro
+( ) 5 3
+?? Quando um lado é texto, o `+` junta os dois como texto.
+::ex Crachá
+Use uma **template string** para mostrar:
+
+**Olá! Meu nome é Bia e eu tenho 13 anos.**
+::code
+const nome = "Bia";
+const idade = 13;
+
+::sol
+const nome = "Bia";
+const idade = 13;
+console.log(`Olá! Meu nome é ${nome} e eu tenho ${idade} anos.`);
+::out
+Olá! Meu nome é Bia e eu tenho 13 anos.
+::need `[^`]*\$\{nome\} :: use uma template string com crases e `${nome}`.
+
+::lesson js-input | Pedindo dados ao usuário | prompt e Number
+::note
+```js
+const nome = prompt("Seu nome?");
+const idade = Number(prompt("Idade?"));
+```
+- `prompt` sempre devolve **texto**. Converta com `Number()`.
+::exp Perguntando
+`prompt` faz uma pergunta e devolve o que a pessoa digitou:
+```js in=Daniel
+const nome = prompt("Qual é o seu nome?");
+console.log(`Prazer, ${nome}!`);
+```
+> No StudyCode as respostas vêm da caixa **⌨️ Entradas**. Nos exercícios eu digito por você.
+::exp prompt devolve texto
+Mesmo digitando `12`, vem o **texto** `"12"`. Olha a confusão:
+```js in=12
+const idade = prompt("Idade?");
+console.log(idade + 1);
+```
+Deu `121`! Para virar número, use `Number()`:
+```js in=12
+const idade = Number(prompt("Idade?"));
+console.log(idade + 1);
+```
+::quiz
+Se o usuário digitar 5, quanto dá `prompt() + 5`?
+( ) 10
+(x) "55"
+( ) Dá erro
+?? prompt devolve texto, então + junta: "55". Use `Number(prompt())`.
+::ex Dobro
+Peça um número e mostre `O dobro é X`.
+::code
+
+::sol
+const n = Number(prompt("Número:"));
+console.log("O dobro é", n * 2);
+::test
+in: 7
+out:
+O dobro é 14
+::test
+in: 50
+out:
+O dobro é 100
+::need Number\(|parseInt|parseFloat|\+prompt :: converta o texto para número com `Number(...)`.
+::ex Daqui a 10 anos
+Pergunte o nome e a idade e mostre, por exemplo:
+
+**Leo, daqui a 10 anos você terá 22 anos.**
+::code
+
+::sol
+const nome = prompt("Nome:");
+const idade = Number(prompt("Idade:"));
+console.log(`${nome}, daqui a 10 anos você terá ${idade + 10} anos.`);
+::test
+in: Leo|12
+out:
+Leo, daqui a 10 anos você terá 22 anos.
+::test
+in: Maria|30
+out:
+Maria, daqui a 10 anos você terá 40 anos.
+
+::lesson js-tipos | Tipos de dados | number, string, boolean...
+::note
+| Tipo | Exemplo |
+| `number` | `7`, `3.5` |
+| `string` | `"oi"` |
+| `boolean` | `true`, `false` |
+| `undefined` | sem valor |
+| `null` | vazio de propósito |
+- `typeof x` mostra o tipo.
+::exp Os tipos
+```js
+console.log(typeof 42);
+console.log(typeof 3.5);
+console.log(typeof "olá");
+console.log(typeof true);
+let nada;
+console.log(nada, typeof nada);
+```
+| Tipo | O que é |
+| `number` | qualquer número |
+| `string` | texto |
+| `boolean` | `true` ou `false` |
+| `undefined` | ainda não tem valor |
+| `null` | vazio de propósito |
+::exp Convertendo
+```js
+console.log(Number("42") + 1);
+console.log(String(100) + " reais");
+console.log(parseInt("9.99"));
+console.log(Number("abc"));   // NaN = "não é um número"
+```
+::quiz
+O que é `typeof "10"`?
+( ) number
+(x) string
+( ) boolean
+?? Está entre aspas: é texto (string).
+::ex Preço com desconto
+Peça um preço e mostre com 10% de desconto (multiplique por 0.9): `Com desconto: 45` (para 50).
+::code
+
+::sol
+const preco = Number(prompt("Preço:"));
+console.log("Com desconto:", preco * 0.9);
+::test
+in: 50
+out:
+Com desconto: 45
+::test
+in: 20
+out:
+Com desconto: 18
+
+::module 🔀 | Decisões | Básico
+::lesson js-comp | Comparações | true ou false
+::note
+| Sinal | Pergunta |
+| `===` | igual? |
+| `!==` | diferente? |
+| `> < >= <=` | maior/menor |
+- Use **sempre** `===` em vez de `==`.
+::exp Perguntas de sim ou não
+```js
+console.log(5 > 3);
+console.log(5 < 3);
+console.log(10 === 10);
+console.log(10 !== 10);
+console.log("gato" === "Gato");
+```
+::exp Por que três iguais?
+O `==` (dois) tenta "adivinhar" e converte tipos, o que causa surpresas. O `===` (três) compara **valor e tipo**:
+```js
+console.log(5 == "5");    // true 😬
+console.log(5 === "5");   // false 👍
+```
+!> Use sempre `===` e `!==`. Um só `=` **guarda** valor!
+::quiz
+Quanto dá `7 === "7"`?
+( ) true
+(x) false
+?? Um é número e o outro é texto: tipos diferentes.
+::ex Verdadeiro ou falso
+Com `const idade = 15;`, mostre (uma por linha):
+1. idade é maior ou igual a 18?
+2. idade é diferente de 15?
+3. idade é menor que 20?
+::code
+const idade = 15;
+
+::sol
+const idade = 15;
+console.log(idade >= 18);
+console.log(idade !== 15);
+console.log(idade < 20);
+::out
+false
+false
+true
+::need !== :: use `!==` para diferente.
+
+::lesson js-if | if e else | Tomando decisões
+::note
+```js
+if (idade >= 18) {
+    console.log("Pode dirigir");
+} else {
+    console.log("Ainda não");
+}
+```
+- Condição entre `( )`, código entre `{ }`.
+::exp Se... senão...
+```js
+const idade = 15;
+if (idade >= 18) {
+    console.log("Você pode tirar carteira");
+} else {
+    console.log("Ainda não pode dirigir");
+}
+console.log("Fim");
+```
+- A condição vai entre **parênteses** `( )`.
+- O que deve rodar fica entre **chaves** `{ }`.
+> A indentação (os espaços) não é obrigatória em JavaScript, mas deixa o código muito mais fácil de ler. Use sempre!
+::quiz
+Com `x = 3`, o que aparece?
+```js
+if (x > 5) {
+    console.log("A");
+}
+console.log("B");
+```
+( ) A e B
+(x) Só B
+( ) Só A
+?? 3 não é maior que 5, então só o que está fora do if roda.
+::ex Par ou ímpar
+Peça um número e mostre `Par` ou `Ímpar`.
+::code
+const n = Number(prompt("Número:"));
+
+::sol
+const n = Number(prompt("Número:"));
+if (n % 2 === 0) {
+    console.log("Par");
+} else {
+    console.log("Ímpar");
+}
+::test
+in: 8
+out:
+Par
+::test
+in: 7
+out:
+Ímpar
+::need if\s*\( :: use um `if`.
+::hint A condição é `n % 2 === 0`.
+::ex Senha secreta
+Se a senha digitada for `dragao123`, mostre `Acesso liberado 🔓`; senão, `Senha errada 🔒`.
+::code
+
+::sol
+const senha = prompt("Senha:");
+if (senha === "dragao123") {
+    console.log("Acesso liberado 🔓");
+} else {
+    console.log("Senha errada 🔒");
+}
+::test
+in: dragao123
+out:
+Acesso liberado 🔓
+::test
+in: abc
+out:
+Senha errada 🔒
+
+::lesson js-elseif | else if e switch | Vários caminhos
+::note
+```js
+if (nota >= 9) { ... }
+else if (nota >= 7) { ... }
+else { ... }
+
+switch (dia) {
+    case "sáb": case "dom": console.log("Folga"); break;
+    default: console.log("Aula");
+}
+```
+::exp Vários caminhos
+```js
+const nota = 7.5;
+if (nota >= 9) {
+    console.log("Excelente! 🌟");
+} else if (nota >= 7) {
+    console.log("Muito bom! 👍");
+} else if (nota >= 5) {
+    console.log("Recuperação 📚");
+} else {
+    console.log("Reprovado 😢");
+}
+```
+Só o **primeiro** caminho verdadeiro roda.
+::exp switch
+Quando você compara **uma variável** com vários valores exatos, o `switch` fica mais organizado:
+```js
+const fruta = "uva";
+switch (fruta) {
+    case "maçã":
+        console.log("Vermelha");
+        break;
+    case "uva":
+        console.log("Roxa");
+        break;
+    default:
+        console.log("Não sei");
+}
+```
+!> Não esqueça o `break`! Sem ele, o código continua rodando os próximos `case`.
+::quiz
+Com `t = 30`, o que aparece?
+```js
+if (t > 35) console.log("Muito quente");
+else if (t > 25) console.log("Quente");
+else console.log("Agradável");
+```
+(x) Quente
+( ) Muito quente
+( ) Agradável
+( ) Quente e Agradável
+?? 30 > 25 é o primeiro verdadeiro.
+::ex Faixa etária
+Peça a idade e mostre: `Criança` (menos de 13), `Adolescente` (13 a 17), `Adulto` (18 a 59) ou `Idoso` (60+).
+::code
+const idade = Number(prompt("Idade:"));
+
+::sol
+const idade = Number(prompt("Idade:"));
+if (idade < 13) {
+    console.log("Criança");
+} else if (idade < 18) {
+    console.log("Adolescente");
+} else if (idade < 60) {
+    console.log("Adulto");
+} else {
+    console.log("Idoso");
+}
+::test
+in: 8
+out:
+Criança
+::test
+in: 17
+out:
+Adolescente
+::test
+in: 18
+out:
+Adulto
+::test
+in: 60
+out:
+Idoso
+::need else if :: use `else if`.
+
+::lesson js-logic | &&, || e ! | Juntando condições
+::note
+- `a && b`: as duas verdadeiras.
+- `a || b`: pelo menos uma.
+- `!a`: inverte.
+::exp E, ou, não
+```js
+const idade = 13, altura = 1.45;
+if (idade >= 12 && altura >= 1.40) {
+    console.log("Pode ir na montanha-russa! 🎢");
+}
+const dia = "sábado";
+if (dia === "sábado" || dia === "domingo") {
+    console.log("Fim de semana! 🎉");
+}
+const chovendo = false;
+if (!chovendo) {
+    console.log("Bora jogar bola ⚽");
+}
+```
+::quiz
+Quanto dá `true && false`?
+( ) true
+(x) false
+?? Com `&&` os dois precisam ser verdadeiros.
+::ex Cinema 🎬
+Peça a idade e se está acompanhado (`s` ou `n`). Mostre `Pode entrar` se tiver 14+ **ou** estiver acompanhado; senão `Não pode entrar`.
+::code
+const idade = Number(prompt("Idade:"));
+const acomp = prompt("Acompanhado? (s/n)");
+
+::sol
+const idade = Number(prompt("Idade:"));
+const acomp = prompt("Acompanhado? (s/n)");
+if (idade >= 14 || acomp === "s") {
+    console.log("Pode entrar");
+} else {
+    console.log("Não pode entrar");
+}
+::test
+in: 15|n
+out:
+Pode entrar
+::test
+in: 10|s
+out:
+Pode entrar
+::test
+in: 10|n
+out:
+Não pode entrar
+::need \|\| :: use `||` (ou).
+
+::lesson js-proj1 | Projeto: Calculadora | Junte tudo | proj
+::note
+Projeto: calculadora com `prompt`, `Number` e `switch`/`if`.
+::exp Hora do projeto! 🛠️
+Vamos fazer uma calculadora: pede o primeiro número, a operação (`+ - * /`) e o segundo número, e mostra o resultado.
+> Planeje antes: quais variáveis? Quais decisões? Que erros podem acontecer?
+::ex Calculadora
+Mostre `Resultado: X`. Operação desconhecida: `Operação inválida`. Divisão por zero: `Não dá para dividir por zero`.
+::code
+const a = Number(prompt("Primeiro número:"));
+const op = prompt("Operação (+ - * /):");
+const b = Number(prompt("Segundo número:"));
+
+::sol
+const a = Number(prompt("Primeiro número:"));
+const op = prompt("Operação (+ - * /):");
+const b = Number(prompt("Segundo número:"));
+switch (op) {
+    case "+": console.log("Resultado:", a + b); break;
+    case "-": console.log("Resultado:", a - b); break;
+    case "*": console.log("Resultado:", a * b); break;
+    case "/":
+        if (b === 0) console.log("Não dá para dividir por zero");
+        else console.log("Resultado:", a / b);
+        break;
+    default: console.log("Operação inválida");
+}
+::test
+in: 6|+|4
+out:
+Resultado: 10
+::test
+in: 6|*|4
+out:
+Resultado: 24
+::test
+in: 9|/|2
+out:
+Resultado: 4.5
+::test
+in: 5|/|0
+out:
+Não dá para dividir por zero
+::test
+in: 5|x|2
+out:
+Operação inválida
+::hint Use `switch (op)` com um `case` para cada operação, ou `if`/`else if`.
+
+::module 🔁 | Repetições | Intermediário
+::lesson js-while | while | Enquanto for verdade...
+::note
+```js
+let n = 1;
+while (n <= 5) {
+    console.log(n);
+    n++;
+}
+```
+- Algo precisa mudar dentro, senão é **loop infinito**.
+::exp Repetindo
+```js
+let contador = 1;
+while (contador <= 5) {
+    console.log("Volta", contador);
+    contador++;
+}
+console.log("Acabou!");
+```
+Enquanto a condição for `true`, o bloco repete.
+!> Se nada mudar dentro do loop, ele nunca para. O StudyCode para sozinho depois de uns segundos.
+::quiz
+Quantas vezes aparece "Oi"?
+```js
+let i = 0;
+while (i < 3) { console.log("Oi"); i++; }
+```
+( ) 2
+(x) 3
+( ) 4
+?? i vale 0, 1, 2: três voltas.
+::ex Pares até 20
+Use `while` para mostrar os pares de 2 a 20.
+::code
+
+::sol
+let n = 2;
+while (n <= 20) {
+    console.log(n);
+    n += 2;
+}
+::out
+2
+4
+6
+8
+10
+12
+14
+16
+18
+20
+::need while :: use `while`.
+::ex Senha até acertar
+Peça a senha até ser `abc`. A cada erro: `Errou, tente de novo`. No fim: `Bem-vindo!`.
+::code
+
+::sol
+let senha = prompt("Senha:");
+while (senha !== "abc") {
+    console.log("Errou, tente de novo");
+    senha = prompt("Senha:");
+}
+console.log("Bem-vindo!");
+::test
+in: abc
+out:
+Bem-vindo!
+::test
+in: 1|2|abc
+out:
+Errou, tente de novo
+Errou, tente de novo
+Bem-vindo!
+
+::lesson js-for | O loop for | Contando certinho
+::note
+```js
+for (let i = 0; i < 5; i++) { }   // 0 a 4
+for (let i = 1; i <= 10; i++) { } // 1 a 10
+for (let i = 10; i > 0; i--) { }  // 10 a 1
+```
+::exp As 3 partes do for
+```js
+for (let i = 1; i <= 5; i++) {
+    console.log("Repetição", i);
+}
+```
+Dentro dos parênteses tem **3 partes** separadas por `;`:
+1. `let i = 1`: **começo** (roda uma vez).
+2. `i <= 5`: **condição** (enquanto for verdade, repete).
+3. `i++`: **passo** (roda no fim de cada volta).
+```js
+for (let i = 10; i >= 0; i -= 5) {
+    console.log(i);
+}
+```
+::quiz
+Quantas vezes roda `for (let i = 0; i < 4; i++)`?
+( ) 3
+(x) 4
+( ) 5
+?? i = 0, 1, 2, 3: quatro vezes.
+::ex Tabuada
+Peça um número e mostre a tabuada de 1 a 10 no formato `3 x 1 = 3`.
+::code
+const n = Number(prompt("Tabuada do:"));
+
+::sol
+const n = Number(prompt("Tabuada do:"));
+for (let i = 1; i <= 10; i++) {
+    console.log(`${n} x ${i} = ${n * i}`);
+}
+::test
+in: 3
+out:
+3 x 1 = 3
+3 x 2 = 6
+3 x 3 = 9
+3 x 4 = 12
+3 x 5 = 15
+3 x 6 = 18
+3 x 7 = 21
+3 x 8 = 24
+3 x 9 = 27
+3 x 10 = 30
+::need for\s*\( :: use `for`.
+::ex Contagem regressiva
+Mostre 10, 9, ... 1 com `for` e depois `Decolar! 🚀`.
+::code
+
+::sol
+for (let i = 10; i >= 1; i--) {
+    console.log(i);
+}
+console.log("Decolar! 🚀");
+::out
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+Decolar! 🚀
+::need for\s*\( :: use `for`.
+
+::lesson js-acum | Contadores e acumuladores | Somando no loop
+::note
+```js
+let soma = 0;
+for (let n = 1; n <= 100; n++) soma += n;
+console.log(soma); // 5050
+```
+::exp Acumulando
+```js
+let soma = 0;
+for (let n = 1; n <= 100; n++) {
+    soma += n;
+}
+console.log("Soma de 1 a 100:", soma);
+```
+E um **contador**:
+```js
+let pares = 0;
+for (let n = 1; n <= 20; n++) {
+    if (n % 2 === 0) pares++;
+}
+console.log(pares, "pares");
+```
+> Quando o `if` tem só uma linha, dá para tirar as chaves. Mas cuidado para não confundir!
+::ex Média de 4 notas
+Peça 4 notas com um `for` e mostre `Média: 7.5`.
+::code
+let soma = 0;
+
+::sol
+let soma = 0;
+for (let i = 0; i < 4; i++) {
+    soma += Number(prompt("Nota:"));
+}
+console.log("Média:", soma / 4);
+::test
+in: 7|8|6|9
+out:
+Média: 7.5
+::test
+in: 10|10|10|10
+out:
+Média: 10
+::need for\s*\( :: use `for`.
+::ex Múltiplos de 3
+Conte quantos números de 1 a 100 são múltiplos de 3: `Múltiplos de 3: 33`.
+::code
+
+::sol
+let conta = 0;
+for (let n = 1; n <= 100; n++) {
+    if (n % 3 === 0) conta++;
+}
+console.log("Múltiplos de 3:", conta);
+::out
+Múltiplos de 3: 33
+
+::lesson js-break | break e continue | Controlando o loop
+::note
+- `break` sai do loop.
+- `continue` pula para a próxima volta.
+- `while (true) { ... if (...) break; }`
+::exp break e continue
+```js
+for (let n = 1; n < 100; n++) {
+    if (n * n > 50) {
+        console.log("Primeiro com quadrado > 50:", n);
+        break;
+    }
+}
+for (let n = 1; n <= 10; n++) {
+    if (n % 3 === 0) continue;
+    console.log(n);
+}
+```
+::ex Somar até zero
+Peça números até digitar `0` e mostre `Soma: X`.
+::code
+let soma = 0;
+
+::sol
+let soma = 0;
+while (true) {
+    const n = Number(prompt("Número:"));
+    if (n === 0) break;
+    soma += n;
+}
+console.log("Soma:", soma);
+::test
+in: 5|10|0
+out:
+Soma: 15
+::test
+in: 0
+out:
+Soma: 0
+::need break :: use `break`.
+
+::lesson js-nested | Loops dentro de loops | Desenhando com texto
+::note
+- O loop de dentro roda inteiro a cada volta do de fora.
+- `"#".repeat(n)` repete um texto.
+::exp Loop dentro de loop
+```js
+for (let i = 1; i <= 3; i++) {
+    let linha = "";
+    for (let j = 1; j <= 3; j++) {
+        linha += (i * j) + "\t";
+    }
+    console.log(linha);
+}
+```
+Para desenhar, `repeat` ajuda muito:
+```js
+for (let i = 1; i <= 5; i++) {
+    console.log("⭐".repeat(i));
+}
+```
+::ex Escadinha
+Peça `n` e desenhe uma escada de `#` com `n` degraus.
+::code
+const n = Number(prompt("Degraus:"));
+
+::sol
+const n = Number(prompt("Degraus:"));
+for (let i = 1; i <= n; i++) {
+    console.log("#".repeat(i));
+}
+::test
+in: 4
+out:
+#
+##
+###
+####
+::test
+in: 2
+out:
+#
+##
+
+::lesson js-proj2 | Projeto: Adivinhe o número | Um jogo! | proj
+::note
+Jogo de adivinhação com `while`, `prompt` e dicas de maior/menor. Sorteio: `Math.floor(Math.random() * 100) + 1`.
+::exp Sorteando números
+```js
+console.log(Math.random());                       // entre 0 e 1
+console.log(Math.floor(Math.random() * 6) + 1);   // dado: 1 a 6
+```
+`Math.random()` dá um número quebrado entre 0 e 1. Multiplicando por 6 e arredondando para baixo, temos 0 a 5. Somando 1: **1 a 6**.
+> No exercício, o número secreto já vem escolhido (42) para eu conseguir corrigir.
+::ex Adivinhe o número
+Secreto = 42. Peça chutes até acertar: `Menor!` se o chute for maior, `Maior!` se for menor, e `Acertou em X tentativas!`.
+::code
+const secreto = 42;
+let tentativas = 0;
+
+::sol
+const secreto = 42;
+let tentativas = 0;
+while (true) {
+    const chute = Number(prompt("Seu chute:"));
+    tentativas++;
+    if (chute > secreto) {
+        console.log("Menor!");
+    } else if (chute < secreto) {
+        console.log("Maior!");
+    } else {
+        console.log(`Acertou em ${tentativas} tentativas!`);
+        break;
+    }
+}
+::test
+in: 50|30|42
+out:
+Menor!
+Maior!
+Acertou em 3 tentativas!
+::test
+in: 42
+out:
+Acertou em 1 tentativas!
+::after No editor livre, troque por `Math.floor(Math.random() * 100) + 1` e jogue de verdade!
+
+::module 📋 | Arrays (listas) | Intermediário
+::lesson js-arr | Criando arrays | Vários valores juntos
+::note
+```js
+const frutas = ["maçã", "uva", "pera"];
+frutas[0];               // "maçã"
+frutas[frutas.length-1]; // último
+frutas.at(-1);           // último também
+frutas[1] = "kiwi";
+```
+::exp Listas de valores
+```js
+const frutas = ["maçã", "banana", "uva"];
+console.log(frutas);
+console.log(frutas.length, "frutas");
+console.log(frutas[0]);
+console.log(frutas[2]);
+console.log(frutas.at(-1));   // último
+frutas[1] = "manga";
+console.log(frutas);
+```
+O índice **começa no 0**!
+!> Pedir uma posição que não existe não dá erro em JS: dá `undefined`.
+::quiz
+Com `const c = ["azul", "verde", "rosa"]`, quanto vale `c[1]`?
+( ) azul
+(x) verde
+( ) rosa
+?? Começa no 0: 0 = azul, 1 = verde.
+::ex Time
+Crie `time` com `"Ana"`, `"Bruno"`, `"Caio"`, `"Duda"` e mostre:
+```txt
+Capitã: Ana
+Último: Duda
+Total: 4
+```
+::code
+
+::sol
+const time = ["Ana", "Bruno", "Caio", "Duda"];
+console.log("Capitã:", time[0]);
+console.log("Último:", time[time.length - 1]);
+console.log("Total:", time.length);
+::out
+Capitã: Ana
+Último: Duda
+Total: 4
+::need \.length :: use `.length`.
+
+::lesson js-arrmod | Mudando arrays | push, pop, shift, unshift, includes
+::note
+```js
+lista.push(x);       // no fim
+lista.unshift(x);    // no começo
+lista.pop();         // tira o último
+lista.shift();       // tira o primeiro
+lista.includes(x);   // true/false
+lista.indexOf(x);    // posição ou -1
+lista.splice(i, 1);  // remove na posição i
+```
+::exp Adicionando e tirando
+```js
+const mochila = ["lápis", "caderno"];
+mochila.push("estojo");
+mochila.unshift("garrafa");
+console.log(mochila);
+const ultimo = mochila.pop();
+console.log("Tirei:", ultimo);
+console.log(mochila.includes("lápis"));
+console.log(mochila.indexOf("caderno"));
+mochila.splice(0, 1);   // remove 1 item na posição 0
+console.log(mochila);
+```
+> Repare: `const` não deixa trocar a lista inteira, mas deixa mudar o **conteúdo** dela.
+::quiz
+Depois de `x = [1, 2]; x.push(3); x.unshift(9);`, como fica `x`?
+( ) [1, 2, 3, 9]
+(x) [9, 1, 2, 3]
+( ) [9, 2, 3]
+?? push coloca no fim, unshift no começo.
+::ex Lista de compras
+Comece com `const compras = [];`, peça 3 itens e adicione com `push`. Mostre `compras.join(", ")`.
+::code
+const compras = [];
+
+::sol
+const compras = [];
+for (let i = 0; i < 3; i++) {
+    compras.push(prompt("Item:"));
+}
+console.log(compras.join(", "));
+::test
+in: arroz|leite|pão
+out:
+arroz, leite, pão
+::need push :: use `.push(...)`.
+
+::lesson js-arrfor | Percorrendo arrays | for...of e forEach
+::note
+```js
+for (const x of lista) { }
+lista.forEach((x, i) => { });
+Math.max(...lista)
+```
+::exp for...of
+```js
+const animais = ["gato", "cachorro", "papagaio"];
+for (const animal of animais) {
+    console.log("Eu gosto de", animal);
+}
+animais.forEach((animal, i) => {
+    console.log(i + 1, "-", animal);
+});
+```
+::exp Maior, menor, soma
+```js
+const pontos = [30, 85, 12, 64];
+console.log("Maior:", Math.max(...pontos));
+console.log("Menor:", Math.min(...pontos));
+let soma = 0;
+for (const p of pontos) soma += p;
+console.log("Soma:", soma, "Média:", soma / pontos.length);
+```
+Os `...` "espalham" a lista como se fossem valores separados.
+::ex Notas aprovadas
+Mostre só as notas ≥ 7 (uma por linha) e depois `Aprovadas: 3`.
+::code
+const notas = [8, 5.5, 7, 4, 9.5, 6];
+
+::sol
+const notas = [8, 5.5, 7, 4, 9.5, 6];
+let conta = 0;
+for (const nota of notas) {
+    if (nota >= 7) {
+        console.log(nota);
+        conta++;
+    }
+}
+console.log("Aprovadas:", conta);
+::out
+8
+7
+9.5
+Aprovadas: 3
+
+::lesson js-arrmet | Ordenar, fatiar e juntar | sort, slice, join, reverse
+::note
+```js
+nums.sort((a, b) => a - b);  // crescente
+nums.sort((a, b) => b - a);  // decrescente
+nums.slice(0, 3);            // primeiros 3
+lista.join(" - ");
+"abc".split("").reverse().join("") // "cba"
+```
+::exp slice, join e reverse
+```js
+const letras = ["a", "b", "c", "d", "e"];
+console.log(letras.slice(1, 4));
+console.log(letras.join("-"));
+console.log([...letras].reverse());
+console.log("Programação".split("").reverse().join(""));
+```
+::exp Ordenando números (cuidado!)
+O `sort` sozinho ordena como **texto**, o que dá problema com números:
+```js
+console.log([10, 9, 100, 2].sort());
+console.log([10, 9, 100, 2].sort((a, b) => a - b));
+console.log([10, 9, 100, 2].sort((a, b) => b - a));
+```
+!> Para números, use sempre `sort((a, b) => a - b)`.
+::quiz
+O que dá `[1, 2, 3].join("+")`?
+( ) 6
+(x) "1+2+3"
+( ) [1+2+3]
+?? join junta os itens num texto, usando o separador.
+::ex Pódio 🏆
+Ordene do maior para o menor e mostre os 3 primeiros com `join(", ")`: `90, 88, 77`
+::code
+const pontos = [45, 90, 12, 77, 63, 88];
+
+::sol
+const pontos = [45, 90, 12, 77, 63, 88];
+const podio = [...pontos].sort((a, b) => b - a).slice(0, 3);
+console.log(podio.join(", "));
+::out
+90, 88, 77
+::need sort :: use `sort`.
+::need slice :: use `slice` para pegar os 3 primeiros.
+::ex Palíndromo
+Peça uma palavra: `É palíndromo` ou `Não é palíndromo`.
+::code
+
+::sol
+const p = prompt("Palavra:");
+if (p === p.split("").reverse().join("")) {
+    console.log("É palíndromo");
+} else {
+    console.log("Não é palíndromo");
+}
+::test
+in: arara
+out:
+É palíndromo
+::test
+in: java
+out:
+Não é palíndromo
+
+::module 🧩 | Funções | Intermediário
+::lesson js-fn | Criando funções | Seus próprios comandos
+::note
+```js
+function saudacao() {
+    console.log("Olá!");
+}
+saudacao();
+```
+::exp Funções
+Uma **função** é um bloco de código com nome, que você usa quando quiser:
+```js
+function placar() {
+    console.log("=========");
+    console.log(" GOOOOL! ");
+    console.log("=========");
+}
+placar();
+console.log("O jogo continua...");
+placar();
+```
+> Em JavaScript, funções criadas com `function` podem ser chamadas até antes de aparecerem no código (isso se chama *hoisting*). Mas o costume é criar primeiro!
+::ex Menu
+Crie a função `menu()` que mostra `1 - Jogar`, `2 - Opções`, `3 - Sair` e chame **2 vezes**.
+::code
+
+::sol
+function menu() {
+    console.log("1 - Jogar");
+    console.log("2 - Opções");
+    console.log("3 - Sair");
+}
+menu();
+menu();
+::out
+1 - Jogar
+2 - Opções
+3 - Sair
+1 - Jogar
+2 - Opções
+3 - Sair
+::need function menu\s*\( :: crie `function menu()`.
+
+::lesson js-param | Parâmetros e return | Recebendo e devolvendo
+::note
+```js
+function area(l, a) {
+    return l * a;
+}
+const x = area(3, 4); // 12
+```
+::exp Parâmetros e return
+```js
+function ola(nome) {
+    console.log(`Olá, ${nome}! 👋`);
+}
+ola("Ana");
+
+function dobro(n) {
+    return n * 2;
+}
+const x = dobro(5);
+console.log(x, dobro(100) + 1);
+```
+`return` **entrega** o resultado para quem chamou. `console.log` só mostra.
+::quiz
+Quanto mostra `console.log(soma(2, 3) * 10)` se `soma` retorna a + b?
+( ) 5
+(x) 50
+( ) 23
+?? soma(2, 3) = 5; 5 × 10 = 50.
+::ex Maior
+Crie `maior(a, b)` que **retorna** o maior (sem usar `Math.max`).
+::code
+function maior(a, b) {
+
+}
+::sol
+function maior(a, b) {
+    if (a > b) return a;
+    return b;
+}
+::test
+add: console.log(maior(3, 9))
+out:
+9
+::test
+add: console.log(maior(10, 2), maior(-5, -1))
+out:
+10 -1
+::need return :: use `return`.
+::ban Math\.max :: não vale usar `Math.max`, faça você mesmo com `if`!
+::ex Temperatura
+Crie `celsiusParaF(c)` que retorna `c * 9 / 5 + 32`.
+::code
+
+::sol
+function celsiusParaF(c) {
+    return c * 9 / 5 + 32;
+}
+::test
+add: console.log(celsiusParaF(0), celsiusParaF(100), celsiusParaF(-40))
+out:
+32 212 -40
+
+::lesson js-arrow | Arrow functions e escopo | O jeito moderno
+::note
+```js
+const dobro = n => n * 2;
+const soma = (a, b) => a + b;
+const oi = (nome = "amigo") => `Oi, ${nome}`;
+```
+- Variáveis criadas dentro de `{ }` só existem ali dentro.
+::exp Arrow functions ➡️
+Um jeito mais curto de escrever funções:
+```js
+const dobro = n => n * 2;
+const soma = (a, b) => a + b;
+const ola = () => console.log("Olá!");
+const media = (a, b) => {
+    const s = a + b;
+    return s / 2;
+};
+console.log(dobro(4), soma(2, 3), media(7, 8));
+ola();
+```
+Se tem uma expressão só, o `return` é automático!
+::exp Valores padrão e escopo
+```js
+function cumprimentar(nome = "visitante") {
+    console.log(`Olá, ${nome}`);
+}
+cumprimentar();
+cumprimentar("Leo");
+
+if (true) {
+    let segredo = 42;
+}
+console.log(typeof segredo);   // não existe aqui fora
+```
+Variáveis com `let`/`const` só existem **dentro das chaves** onde foram criadas.
+::quiz
+O que `(x => x + 1)(5)` dá?
+( ) 5
+(x) 6
+( ) x + 1
+?? A arrow function recebe 5 e devolve 5 + 1.
+::ex Potência
+Crie a arrow function `potencia` com `(base, exp = 2)` que retorna `base ** exp`.
+::code
+
+::sol
+const potencia = (base, exp = 2) => base ** exp;
+::test
+add: console.log(potencia(5), potencia(2, 10), potencia(3, 3))
+out:
+25 1024 27
+::need => :: use uma arrow function `=>`.
+::need exp\s*=\s*2 :: valor padrão `exp = 2`.
+
+::lesson js-proj3 | Projeto: Loja | Funções juntas | proj
+::note
+Projeto: funções pequenas (subtotal, desconto, frete) trabalhando juntas.
+::exp Pequenas funções
+Crie o caixa de uma loja com 3 funções:
+- `subtotal(precos)`: soma os preços.
+- `desconto(valor)`: 10% se for 100 ou mais.
+- `frete(valor)`: grátis a partir de 150; senão 15.
+::ex Caixa 🛒
+Crie as 3 funções.
+::code
+function subtotal(precos) {
+
+}
+
+function desconto(valor) {
+
+}
+
+function frete(valor) {
+
+}
+::sol
+function subtotal(precos) {
+    let s = 0;
+    for (const p of precos) s += p;
+    return s;
+}
+
+function desconto(valor) {
+    if (valor >= 100) return valor * 0.9;
+    return valor;
+}
+
+function frete(valor) {
+    return valor >= 150 ? 0 : 15;
+}
+::test
+add: console.log(subtotal([20, 30]), subtotal([]))
+out:
+50 0
+::test
+add: console.log(desconto(200), desconto(50), desconto(100))
+out:
+180 50 90
+::test
+add: console.log(frete(150), frete(80))
+out:
+0 15
+::hint `valor >= 150 ? 0 : 15` é um "if de uma linha" (operador ternário).
+
+::module 🗂️ | Objetos | Intermediário
+::lesson js-obj | Objetos | Chave: valor
+::note
+```js
+const jogador = { nome: "Luna", vida: 100 };
+jogador.nome;          // "Luna"
+jogador["vida"];       // 100
+jogador.arma = "arco"; // adiciona
+delete jogador.arma;
+"vida" in jogador;     // true
+```
+::exp Objetos
+Um **objeto** guarda informações com **nomes** (chaves):
+```js
+const jogador = {
+    nome: "Luna",
+    vida: 100,
+    nivel: 3
+};
+console.log(jogador.nome);
+console.log(jogador["vida"]);
+jogador.vida -= 20;
+jogador.arma = "espada";
+console.log(jogador);
+```
+::exp Objetos com funções (métodos)
+```js
+const cachorro = {
+    nome: "Rex",
+    latir() {
+        console.log(`${this.nome}: Au au! 🐶`);
+    }
+};
+cachorro.latir();
+```
+`this` é o próprio objeto.
+::quiz
+Com `const p = { x: 1 }`, o que faz `p.y = 2`?
+(x) Cria a chave y com valor 2
+( ) Dá erro por causa do const
+( ) Muda x
+?? Dá para mudar o conteúdo de um objeto const; só não dá para trocar o objeto inteiro.
+::ex Pokémon
+Crie `poke` com `nome: "Pikachu"`, `tipo: "elétrico"`, `nivel: 5`. Suba o nível para 6 e mostre:
+
+**Pikachu (elétrico) está no nível 6**
+::code
+
+::sol
+const poke = { nome: "Pikachu", tipo: "elétrico", nivel: 5 };
+poke.nivel++;
+console.log(`${poke.nome} (${poke.tipo}) está no nível ${poke.nivel}`);
+::out
+Pikachu (elétrico) está no nível 6
+::need \{[^}]*nome\s*: :: crie um objeto com `{ nome: ... }`.
+::need nivel\s*(\+\+|\+=|=) :: mude o nível depois de criar o objeto.
+
+::lesson js-objfor | Percorrendo objetos | Object.entries e contagem
+::note
+```js
+for (const [chave, valor] of Object.entries(obj)) { }
+Object.keys(obj); Object.values(obj);
+conta[x] = (conta[x] || 0) + 1;
+```
+::exp Passando por tudo
+```js
+const precos = { pão: 1.5, leite: 4, ovo: 0.8 };
+for (const [produto, preco] of Object.entries(precos)) {
+    console.log(`${produto}: R$ ${preco.toFixed(2)}`);
+}
+console.log(Object.keys(precos));
+```
+`toFixed(2)` mostra com 2 casas decimais.
+::exp Contando
+```js
+const votos = ["azul", "verde", "azul", "rosa", "azul"];
+const conta = {};
+for (const v of votos) {
+    conta[v] = (conta[v] || 0) + 1;
+}
+console.log(conta);
+```
+::ex Contador de letras
+Peça uma palavra e mostre `letra: quantidade` na ordem em que aparecem. Para `banana`: `b: 1`, `a: 3`, `n: 2`.
+::code
+const palavra = prompt("Palavra:");
+
+::sol
+const palavra = prompt("Palavra:");
+const conta = {};
+for (const letra of palavra) {
+    conta[letra] = (conta[letra] || 0) + 1;
+}
+for (const [letra, n] of Object.entries(conta)) {
+    console.log(`${letra}: ${n}`);
+}
+::test
+in: banana
+out:
+b: 1
+a: 3
+n: 2
+::test
+in: ovo
+out:
+o: 2
+v: 1
+
+::lesson js-arrobj | Listas de objetos | O formato de quase todo app
+::note
+```js
+const alunos = [
+    { nome: "Ana", nota: 8 },
+    { nome: "Leo", nota: 5 },
+];
+alunos.sort((a, b) => b.nota - a.nota);
+alunos.find(a => a.nome === "Leo");
+```
+::exp Juntando tudo
+Quase todo app guarda dados assim: uma **lista de objetos**. Pense numa lista de contatos, posts ou jogadores:
+```js
+const jogadores = [
+    { nome: "Ana", pontos: 30 },
+    { nome: "Leo", pontos: 85 },
+    { nome: "Bia", pontos: 60 }
+];
+jogadores.sort((a, b) => b.pontos - a.pontos);
+jogadores.forEach((j, i) => console.log(`${i + 1}º ${j.nome} - ${j.pontos}`));
+const leo = jogadores.find(j => j.nome === "Leo");
+console.log(leo);
+```
+*> Os dados que os apps recebem da internet (em JSON) quase sempre têm esse formato.
+::ex Ranking
+Mostre o ranking do maior para o menor, no formato `1º Bia (9.5)`.
+::code
+const alunos = [
+    { nome: "Ana", nota: 8 },
+    { nome: "Leo", nota: 5 },
+    { nome: "Bia", nota: 9.5 },
+];
+
+::sol
+const alunos = [
+    { nome: "Ana", nota: 8 },
+    { nome: "Leo", nota: 5 },
+    { nome: "Bia", nota: 9.5 },
+];
+alunos.sort((a, b) => b.nota - a.nota);
+alunos.forEach((a, i) => console.log(`${i + 1}º ${a.nome} (${a.nota})`));
+::out
+1º Bia (9.5)
+2º Ana (8)
+3º Leo (5)
+
+::lesson js-strm | Truques com textos | toUpperCase, split, replace...
+::note
+```js
+s.toUpperCase(); s.toLowerCase(); s.trim();
+s.replaceAll("a", "4"); s.includes("x");
+s.split(" "); arr.join("-");
+s.slice(0, 3); s[0]; n.toFixed(2);
+```
+::exp Métodos de texto
+```js
+const frase = "  JavaScript é Demais  ";
+console.log(frase.toUpperCase());
+console.log(frase.toLowerCase());
+console.log(frase.trim());
+console.log(frase.replaceAll("a", "4"));
+console.log(frase.includes("Demais"));
+console.log(frase.trim().split(" "));
+console.log("Programar".slice(0, 4));
+console.log((7.3333).toFixed(1));
+```
+::ex Nome de usuário
+Peça o nome completo e mostre em minúsculas, sem espaços nas pontas, trocando espaços por `_`: `daniel_loquetti`.
+::code
+
+::sol
+const nome = prompt("Nome completo:");
+console.log(nome.trim().toLowerCase().replaceAll(" ", "_"));
+::test
+in:   Daniel Loquetti
+out:
+daniel_loquetti
+::test
+in: Ana Clara Souza
+out:
+ana_clara_souza
+::ex Iniciais
+Peça um nome completo e mostre as iniciais maiúsculas: `MCS` para `maria clara souza`.
+::code
+
+::sol
+const nome = prompt("Nome:");
+let ini = "";
+for (const p of nome.split(" ")) {
+    if (p) ini += p[0].toUpperCase();
+}
+console.log(ini);
+::test
+in: maria clara souza
+out:
+MCS
+::test
+in: Daniel Loquetti
+out:
+DL
+
+::module 🚀 | JavaScript moderno | Avançado
+::lesson js-mfr | map, filter e reduce | Transformando listas
+::note
+```js
+nums.map(n => n * 2);           // transforma cada um
+nums.filter(n => n > 5);        // só os que passam
+nums.reduce((s, n) => s + n, 0); // junta tudo num valor
+```
+::exp As três mais famosas
+```js
+const nums = [1, 2, 3, 4, 5, 6];
+const dobros = nums.map(n => n * 2);
+const pares = nums.filter(n => n % 2 === 0);
+const soma = nums.reduce((total, n) => total + n, 0);
+console.log(dobros);
+console.log(pares);
+console.log(soma);
+```
+- `map`: cria uma lista nova **transformando** cada item.
+- `filter`: cria uma lista nova só com os itens que passam no teste.
+- `reduce`: **junta** tudo num valor só.
+Dá para encadear:
+```js
+const total = [10, 25, 3, 40]
+    .filter(p => p >= 10)
+    .map(p => p * 0.9)
+    .reduce((s, p) => s + p, 0);
+console.log(total);
+```
+::quiz
+O que dá `[1, 2, 3].map(x => x * 10)`?
+(x) [10, 20, 30]
+( ) 60
+( ) [1, 2, 3, 10]
+?? map aplica a função em cada item.
+::ex Aprovados
+Usando `filter` e `map`, mostre a lista com os **nomes** de quem tirou 7 ou mais, com `join(", ")`: `Ana, Bia, Caio`
+::code
+const alunos = [
+    { nome: "Ana", nota: 8 }, { nome: "Leo", nota: 5 },
+    { nome: "Bia", nota: 9.5 }, { nome: "Caio", nota: 7 }, { nome: "Duda", nota: 6 },
+];
+
+::sol
+const alunos = [
+    { nome: "Ana", nota: 8 }, { nome: "Leo", nota: 5 },
+    { nome: "Bia", nota: 9.5 }, { nome: "Caio", nota: 7 }, { nome: "Duda", nota: 6 },
+];
+const aprovados = alunos.filter(a => a.nota >= 7).map(a => a.nome);
+console.log(aprovados.join(", "));
+::out
+Ana, Bia, Caio
+::need filter :: use `filter`.
+::need map :: use `map`.
+::ex Soma com reduce
+Crie `somaDosQuadrados(lista)` que retorna a soma dos quadrados usando `reduce`. `[1, 2, 3]` → 1 + 4 + 9 = 14.
+::code
+
+::sol
+const somaDosQuadrados = lista => lista.reduce((s, n) => s + n * n, 0);
+::test
+add: console.log(somaDosQuadrados([1, 2, 3]), somaDosQuadrados([]))
+out:
+14 0
+::need reduce :: use `reduce`.
+
+::lesson js-try | Tratando erros | try, catch e throw
+::note
+```js
+try {
+    perigoso();
+} catch (erro) {
+    console.log("Deu ruim:", erro.message);
+}
+throw new Error("mensagem");
+```
+::exp try e catch
+```js
+try {
+    const dados = JSON.parse("{isso não é json}");
+    console.log(dados);
+} catch (erro) {
+    console.log("Ops! Não deu para ler:", erro.name);
+}
+console.log("O programa continua!");
+```
+O código no `try` é tentado. Se der erro, o `catch` roda em vez de quebrar tudo.
+::exp Criando seus erros: throw
+```js
+function sacar(saldo, valor) {
+    if (valor > saldo) {
+        throw new Error("Saldo insuficiente");
+    }
+    return saldo - valor;
+}
+try {
+    console.log(sacar(100, 30));
+    console.log(sacar(100, 500));
+} catch (e) {
+    console.log("Erro:", e.message);
+}
+```
+::ex Número seguro
+Crie `paraNumero(texto)` que retorna o número, ou **lança** um erro `"Não é número"` se `Number(texto)` der `NaN` (use `isNaN`).
+::code
+
+::sol
+function paraNumero(texto) {
+    const n = Number(texto);
+    if (isNaN(n)) throw new Error("Não é número");
+    return n;
+}
+::test
+add: console.log(paraNumero("42") + 1)
+out:
+43
+::test
+add: try { paraNumero("abc"); console.log("não lançou"); } catch (e) { console.log(e.message); }
+out:
+Não é número
+::need throw :: use `throw new Error(...)`.
+
+::lesson js-class | Classes | Moldes para objetos
+::note
+```js
+class Heroi {
+    constructor(nome, vida) {
+        this.nome = nome;
+        this.vida = vida;
+    }
+    levarDano(n) { this.vida -= n; }
+}
+const h = new Heroi("Luna", 100);
+class Mago extends Heroi { }
+```
+::exp Classe = molde
+```js
+class Cachorro {
+    constructor(nome, raca) {
+        this.nome = nome;
+        this.raca = raca;
+    }
+    latir() {
+        console.log(`${this.nome} diz: Au au! 🐶`);
+    }
+}
+const rex = new Cachorro("Rex", "vira-lata");
+const bob = new Cachorro("Bob", "poodle");
+rex.latir();
+bob.latir();
+console.log(bob.raca);
+```
+- `constructor` roda quando o objeto nasce (`new`).
+- `this` é o próprio objeto.
+::exp Herança: extends
+```js
+class Personagem {
+    constructor(nome, vida) { this.nome = nome; this.vida = vida; }
+    atacar() { return 10; }
+}
+class Mago extends Personagem {
+    atacar() { return 25; }
+}
+class Guerreiro extends Personagem {
+    constructor(nome) { super(nome, 150); }
+}
+const m = new Mago("Merlin", 80), g = new Guerreiro("Conan");
+console.log(m.nome, m.vida, m.atacar());
+console.log(g.nome, g.vida, g.atacar());
+```
+::ex Conta bancária 🏦
+Crie a classe `Conta` com `constructor(dono)` (saldo começa 0), `depositar(valor)` e `sacar(valor)` (retorna `true` se conseguiu, `false` se não tinha saldo).
+::code
+class Conta {
+
+}
+::sol
+class Conta {
+    constructor(dono) {
+        this.dono = dono;
+        this.saldo = 0;
+    }
+    depositar(valor) {
+        this.saldo += valor;
+    }
+    sacar(valor) {
+        if (valor > this.saldo) return false;
+        this.saldo -= valor;
+        return true;
+    }
+}
+::test
+add: const c = new Conta("Ana"); c.depositar(100); console.log(c.dono, c.saldo)
+out:
+Ana 100
+::test
+add: const c = new Conta("Leo"); c.depositar(50); console.log(c.sacar(20), c.saldo, c.sacar(99), c.saldo)
+out:
+true 30 false 30
+::ex Formas
+Crie `Forma` com `area()` retornando 0; `Retangulo extends Forma` com `(l, a)`; `Circulo extends Forma` com `(r)` e área `3.14 * r * r`.
+::code
+class Forma {
+    area() { return 0; }
+}
+
+::sol
+class Forma {
+    area() { return 0; }
+}
+class Retangulo extends Forma {
+    constructor(l, a) { super(); this.l = l; this.a = a; }
+    area() { return this.l * this.a; }
+}
+class Circulo extends Forma {
+    constructor(r) { super(); this.r = r; }
+    area() { return 3.14 * this.r * this.r; }
+}
+::test
+add: console.log(new Retangulo(3, 4).area(), new Forma().area(), Math.round(new Circulo(10).area()))
+out:
+12 0 314
+::test
+add: console.log(new Circulo(1) instanceof Forma)
+out:
+true
+::need extends Forma :: use `extends Forma`.
+::hint Em classes filhas com constructor, chame `super()` antes de usar `this`.
+
+::lesson js-async | Esperando: Promises e async | Coisas que demoram
+::note
+```js
+setTimeout(() => console.log("depois"), 1000);
+const espera = ms => new Promise(r => setTimeout(r, ms));
+async function main() {
+    await espera(500);
+    console.log("pronto");
+}
+```
+::exp Nem tudo é na hora
+Baixar uma foto, esperar um timer, buscar dados na internet... essas coisas **demoram**. O JavaScript não fica parado esperando: ele continua e avisa depois.
+```js
+console.log("1. Pedi a pizza 🍕");
+setTimeout(() => {
+    console.log("3. A pizza chegou!");
+}, 1000);
+console.log("2. Enquanto isso, arrumo a mesa");
+```
+`setTimeout(função, ms)` roda a função depois de um tempo (em milissegundos: 1000 = 1 segundo).
+::exp async e await
+Uma **Promise** é uma "promessa" de um valor que vai chegar. Com `await` você espera ela de um jeito fácil de ler:
+```js
+const espera = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function contagem() {
+    for (let i = 3; i > 0; i--) {
+        console.log(i);
+        await espera(300);
+    }
+    console.log("Já! 🏁");
+}
+contagem();
+```
+*> Apps de verdade usam `await fetch(url)` para buscar dados da internet: previsão do tempo, posts, mensagens...
+::quiz
+Em que ordem aparece?
+```js
+setTimeout(() => console.log("A"), 0);
+console.log("B");
+```
+( ) A, B
+(x) B, A
+( ) Só B
+?? Mesmo com 0 ms, o setTimeout roda só depois que o código atual termina.
+::ex Semáforo 🚦
+Crie a função `async function semaforo()` que mostra `Verde`, espera 200ms, `Amarelo`, espera 100ms, `Vermelho`. Depois chame `semaforo()`.
+::code
+const espera = ms => new Promise(r => setTimeout(r, ms));
+
+::sol
+const espera = ms => new Promise(r => setTimeout(r, ms));
+async function semaforo() {
+    console.log("Verde");
+    await espera(200);
+    console.log("Amarelo");
+    await espera(100);
+    console.log("Vermelho");
+}
+semaforo();
+::out
+Verde
+Amarelo
+Vermelho
+::need await :: use `await espera(...)`.
+
+::module 🧠 | Algoritmos | Avançado
+::lesson js-rec | Recursão | Função que chama ela mesma
+::note
+```js
+function fatorial(n) {
+    if (n <= 1) return 1;          // caso base
+    return n * fatorial(n - 1);
+}
+```
+::exp Recursão
+```js
+function fatorial(n) {
+    if (n <= 1) return 1;
+    return n * fatorial(n - 1);
+}
+console.log(fatorial(5), fatorial(10));
+```
+Precisa de:
+1. **Caso base**: quando parar.
+2. **Passo recursivo**: chamar com um problema menor.
+!> Sem caso base: "Maximum call stack size exceeded".
+::ex Fibonacci
+Crie `fib(n)` recursiva: `fib(0)` = 0, `fib(1)` = 1, `fib(n)` = `fib(n-1) + fib(n-2)`.
+::code
+
+::sol
+function fib(n) {
+    if (n < 2) return n;
+    return fib(n - 1) + fib(n - 2);
+}
+::test
+add: console.log(fib(0), fib(1), fib(2), fib(10), fib(20))
+out:
+0 1 1 55 6765
+::need fib\(n\s*-\s*1\) :: chame `fib(n - 1)` dentro da função.
+::ex Inverter texto
+Crie `inverte(s)` **recursiva**: se `s` for vazio retorna `""`; senão retorna `inverte(s.slice(1)) + s[0]`.
+::code
+
+::sol
+function inverte(s) {
+    if (s === "") return "";
+    return inverte(s.slice(1)) + s[0];
+}
+::test
+add: console.log(inverte("abc"), inverte("StudyCode"))
+out:
+cba edoCydutS
+::need inverte\(s\.slice :: chame `inverte(s.slice(1))`.
+
+::lesson js-busca | Busca binária | Achando rápido
+::note
+Busca binária: lista **ordenada**; olha o meio e descarta metade a cada passo.
+::exp Dividir para conquistar
+```js
+function buscaBinaria(lista, alvo) {
+    let ini = 0, fim = lista.length - 1;
+    while (ini <= fim) {
+        const meio = Math.floor((ini + fim) / 2);
+        if (lista[meio] === alvo) return meio;
+        if (lista[meio] < alvo) ini = meio + 1;
+        else fim = meio - 1;
+    }
+    return -1;
+}
+const nums = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91];
+console.log(buscaBinaria(nums, 23));
+console.log(buscaBinaria(nums, 7));
+```
+Com 1 milhão de itens, no máximo **20 passos**! 🚀
+::ex Passos
+Crie `passosBinaria(lista, alvo)` que retorna quantas vezes olhou o meio.
+::code
+
+::sol
+function passosBinaria(lista, alvo) {
+    let ini = 0, fim = lista.length - 1, passos = 0;
+    while (ini <= fim) {
+        const meio = Math.floor((ini + fim) / 2);
+        passos++;
+        if (lista[meio] === alvo) return passos;
+        if (lista[meio] < alvo) ini = meio + 1;
+        else fim = meio - 1;
+    }
+    return passos;
+}
+::test
+add: console.log(passosBinaria([1, 2, 3, 4, 5, 6, 7], 4), passosBinaria([1, 3, 5, 7], 2))
+out:
+1 2
+::test
+add: console.log(passosBinaria(Array.from({ length: 1000000 }, (_, i) => i), 999999))
+out:
+20
+
+::lesson js-sort | Ordenação | Bubble sort
+::note
+Bubble sort: compara vizinhos e troca. `[a, b] = [b, a]` troca valores.
+::exp Bubble sort
+```js
+const nums = [5, 1, 4, 2, 8];
+for (let i = 0; i < nums.length; i++) {
+    for (let j = 0; j < nums.length - 1 - i; j++) {
+        if (nums[j] > nums[j + 1]) {
+            [nums[j], nums[j + 1]] = [nums[j + 1], nums[j]];
+        }
+    }
+    console.log("Volta", i + 1, nums.join(" "));
+}
+```
+> `[a, b] = [b, a]` troca dois valores numa linha só.
+::ex Decrescente
+Crie `ordenaDesc(lista)` com bubble sort (sem `sort`!) que retorna uma lista nova do maior para o menor.
+::code
+function ordenaDesc(lista) {
+    const x = [...lista];
+
+}
+::sol
+function ordenaDesc(lista) {
+    const x = [...lista];
+    for (let i = 0; i < x.length; i++) {
+        for (let j = 0; j < x.length - 1 - i; j++) {
+            if (x[j] < x[j + 1]) {
+                [x[j], x[j + 1]] = [x[j + 1], x[j]];
+            }
+        }
+    }
+    return x;
+}
+::test
+add: console.log(ordenaDesc([3, 9, 1, 7]).join(" "))
+out:
+9 7 3 1
+::test
+add: console.log(ordenaDesc([5, 5, 2, 8, 0, -3]).join(" "), ordenaDesc([]).length)
+out:
+8 5 5 2 0 -3 0
+::ban \.sort\( :: não vale usar `.sort()`: faça a ordenação você mesmo!
+
+::module 🎨 | Desenhando e jogos | Avançado
+::lesson js-canvas | Desenhando na tela | O canvas
+::note
+```js
+const tela = document.getElementById("tela");
+const ctx = tela.getContext("2d");
+ctx.fillStyle = "red";
+ctx.fillRect(x, y, largura, altura);
+ctx.beginPath(); ctx.arc(x, y, raio, 0, Math.PI * 2); ctx.fill();
+```
+- (0, 0) é o canto **de cima** à esquerda. O y cresce **para baixo**.
+::exp Uma tela para desenhar 🎨
+Até agora tudo foi texto. Agora vamos **desenhar**! Nos exemplos desta parte existe uma tela (`canvas`) de 320 × 320 pixels.
+```web
+const tela = document.getElementById("tela");
+const ctx = tela.getContext("2d");
+
+ctx.fillStyle = "#22d3ee";
+ctx.fillRect(20, 20, 120, 80);
+
+ctx.fillStyle = "#facc15";
+ctx.beginPath();
+ctx.arc(220, 160, 50, 0, Math.PI * 2);
+ctx.fill();
+
+ctx.fillStyle = "white";
+ctx.font = "24px sans-serif";
+ctx.fillText("Olá, canvas!", 60, 280);
+```
+- `ctx` é o "pincel" (o contexto de desenho).
+- `fillStyle` escolhe a cor. `fillRect(x, y, largura, altura)` pinta um retângulo.
+- `arc(x, y, raio, ...)` faz um círculo.
+::exp As coordenadas
+A tela é como uma folha quadriculada:
+- **x** anda para a **direita**.
+- **y** anda para **baixo** (diferente da matemática da escola!).
+- O ponto `(0, 0)` é o **canto de cima à esquerda**.
+```web
+const ctx = document.getElementById("tela").getContext("2d");
+for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = `hsl(${i * 45}, 90%, 60%)`;
+    ctx.fillRect(i * 40, i * 40, 40, 40);
+}
+```
+> `hsl(cor, saturação, luz)` é um jeito fácil de fazer cores: a cor vai de 0 a 360, como um arco-íris.
+::ex Bandeira
+Desenhe na tela:
+1. Um retângulo verde (`"green"`) ocupando a tela toda: `fillRect(0, 0, 320, 320)`.
+2. Um círculo amarelo (`"yellow"`) no meio: `arc(160, 160, 80, 0, Math.PI * 2)`.
+::web
+::code
+const tela = document.getElementById("tela");
+const ctx = tela.getContext("2d");
+
+::sol
+const tela = document.getElementById("tela");
+const ctx = tela.getContext("2d");
+ctx.fillStyle = "green";
+ctx.fillRect(0, 0, 320, 320);
+ctx.fillStyle = "yellow";
+ctx.beginPath();
+ctx.arc(160, 160, 80, 0, Math.PI * 2);
+ctx.fill();
+::need fillRect\( :: use `fillRect` para o retângulo.
+::need arc\( :: use `arc` para o círculo.
+::need \.fill\(\) :: não esqueça `ctx.fill()` depois do `arc`.
+
+::lesson js-anim | Animação | Fazendo as coisas se mexerem
+::note
+```js
+function quadro() {
+    ctx.clearRect(0, 0, 320, 320); // limpa
+    x += 2;                         // muda
+    // desenha...
+    requestAnimationFrame(quadro);  // próximo quadro
+}
+quadro();
+```
+::exp O segredo da animação
+Animação é uma **ilusão**: o computador desenha uma imagem, apaga, desenha um pouco diferente... umas **60 vezes por segundo**!
+```web
+const ctx = document.getElementById("tela").getContext("2d");
+let x = 0;
+function quadro() {
+    ctx.fillStyle = "#111";
+    ctx.fillRect(0, 0, 320, 320);
+    ctx.fillStyle = "#facc15";
+    ctx.fillRect(x, 140, 40, 40);
+    x = x + 2;
+    if (x > 320) x = -40;
+    requestAnimationFrame(quadro);
+}
+quadro();
+```
+`requestAnimationFrame(quadro)` pede para o navegador chamar `quadro` de novo no próximo quadro.
+::exp Velocidade e quique
+Com uma **velocidade** em x e em y, e invertendo quando bate na parede:
+```web
+const ctx = document.getElementById("tela").getContext("2d");
+let x = 60, y = 40, vx = 3, vy = 2;
+function quadro() {
+    ctx.fillStyle = "rgba(17,17,17,0.3)";
+    ctx.fillRect(0, 0, 320, 320);
+    ctx.fillStyle = "#22d3ee";
+    ctx.beginPath();
+    ctx.arc(x, y, 14, 0, Math.PI * 2);
+    ctx.fill();
+    x += vx; y += vy;
+    if (x < 14 || x > 306) vx = -vx;
+    if (y < 14 || y > 306) vy = -vy;
+    requestAnimationFrame(quadro);
+}
+quadro();
+```
+*> O fundo meio transparente deixa um "rastro" bonito. Todo jogo 2D usa essas mesmas ideias!
+::ex Bolinha que cai
+Faça uma bolinha que **cai** do topo (`y` aumenta 3 por quadro) e, quando passar de 320, volta para cima (`y = 0`). Use `requestAnimationFrame`.
+::web
+::code
+const ctx = document.getElementById("tela").getContext("2d");
+let y = 0;
+
+function quadro() {
+
+}
+quadro();
+::sol
+const ctx = document.getElementById("tela").getContext("2d");
+let y = 0;
+
+function quadro() {
+    ctx.fillStyle = "#111";
+    ctx.fillRect(0, 0, 320, 320);
+    ctx.fillStyle = "orange";
+    ctx.beginPath();
+    ctx.arc(160, y, 15, 0, Math.PI * 2);
+    ctx.fill();
+    y += 3;
+    if (y > 320) y = 0;
+    requestAnimationFrame(quadro);
+}
+quadro();
+::need requestAnimationFrame\(\s*quadro\s*\) :: chame `requestAnimationFrame(quadro)` dentro da função.
+::need y\s*(\+=|=\s*y\s*\+) :: aumente o `y` a cada quadro.
+::need arc\( :: desenhe a bolinha com `arc`.
+
+::lesson js-eventos | Toques e eventos | O jogador controla!
+::note
+```js
+tela.addEventListener("pointerdown", e => {
+    console.log(e.offsetX, e.offsetY);
+});
+```
+- Eventos: `pointerdown` (tocou), `pointermove` (arrastou), `pointerup` (soltou).
+::exp Ouvindo o toque
+Um **evento** é algo que acontece: um toque, um clique, uma tecla. Com `addEventListener` você diz o que fazer quando acontecer:
+```web
+const tela = document.getElementById("tela");
+const ctx = tela.getContext("2d");
+ctx.fillStyle = "#111"; ctx.fillRect(0, 0, 320, 320);
+tela.addEventListener("pointerdown", e => {
+    ctx.fillStyle = `hsl(${Math.random() * 360}, 90%, 60%)`;
+    ctx.beginPath();
+    ctx.arc(e.offsetX, e.offsetY, 20, 0, Math.PI * 2);
+    ctx.fill();
+});
+```
+**Toque na tela** depois de rodar! `e.offsetX` e `e.offsetY` dizem onde foi o toque.
+::exp Seguindo o dedo
+```web
+const tela = document.getElementById("tela");
+const ctx = tela.getContext("2d");
+let alvoX = 160, x = 160;
+tela.addEventListener("pointermove", e => alvoX = e.offsetX);
+tela.addEventListener("pointerdown", e => alvoX = e.offsetX);
+function quadro() {
+    x += (alvoX - x) * 0.15;
+    ctx.fillStyle = "#111"; ctx.fillRect(0, 0, 320, 320);
+    ctx.fillStyle = "#8b5cf6"; ctx.fillRect(x - 40, 290, 80, 14);
+    requestAnimationFrame(quadro);
+}
+quadro();
+```
+Arraste o dedo na tela: a raquete segue suavemente!
+::ex Pintura com o dedo
+Faça um programa de pintura: quando o dedo **se mexer** na tela (`pointermove`) com o dedo pressionado (`e.buttons > 0`), desenhe um círculo pequeno no lugar.
+::web
+::code
+const tela = document.getElementById("tela");
+const ctx = tela.getContext("2d");
+ctx.fillStyle = "white";
+ctx.fillRect(0, 0, 320, 320);
+
+::sol
+const tela = document.getElementById("tela");
+const ctx = tela.getContext("2d");
+ctx.fillStyle = "white";
+ctx.fillRect(0, 0, 320, 320);
+tela.addEventListener("pointermove", e => {
+    if (e.buttons > 0) {
+        ctx.fillStyle = "#8b5cf6";
+        ctx.beginPath();
+        ctx.arc(e.offsetX, e.offsetY, 6, 0, Math.PI * 2);
+        ctx.fill();
+    }
+});
+::need addEventListener\(\s*["']pointermove["'] :: use `tela.addEventListener("pointermove", ...)`.
+::need offsetX :: use `e.offsetX` e `e.offsetY` para saber onde está o dedo.
+::after Agora abra no editor livre (aba 🌐 Página) e invente cores, tamanhos e uma borracha!
+
+::lesson js-final | Projeto final: Jogo de pegar | Um jogo completo! | proj
+::note
+Projeto final: jogo com raquete controlada pelo dedo, frutas caindo, pontos, vidas e game over.
+::exp O jogo 🎮
+Vamos juntar **tudo**: variáveis, if, loops, arrays, objetos, funções, animação e eventos.
+
+**O jogo:** frutas caem do céu e você move a cesta com o dedo para pegar. Cada fruta pega vale 1 ponto. Deixou cair 3? Game over!
+
+Estrutura de um jogo:
+1. **Estado**: tudo que o jogo precisa lembrar (posição da cesta, lista de frutas, pontos, vidas).
+2. **Atualizar**: mexer as coisas e checar colisões.
+3. **Desenhar**: pintar tudo na tela.
+4. Repetir com `requestAnimationFrame`.
+::ex Pegue as frutas 🍎
+Complete o jogo:
+- Na função `atualizar`, faça cada fruta descer (`f.y += f.v`).
+- Se a fruta encostar na cesta (`f.y > 290 && Math.abs(f.x - cesta) < 45`), remova e some 1 em `pontos`.
+- Se passar do chão (`f.y > 320`), remova e tire 1 de `vidas`.
+- Quando `vidas` chegar a 0, mostre `GAME OVER` (com `fillText`) e pare.
+::web
+::code
+const tela = document.getElementById("tela");
+const ctx = tela.getContext("2d");
+let cesta = 160, pontos = 0, vidas = 3, frutas = [], tempo = 0;
+tela.addEventListener("pointermove", e => cesta = e.offsetX);
+tela.addEventListener("pointerdown", e => cesta = e.offsetX);
+
+function atualizar() {
+    tempo++;
+    if (tempo % 40 === 0) frutas.push({ x: 20 + Math.random() * 280, y: 0, v: 2 + Math.random() * 2 });
+    // complete aqui: mover as frutas, pegar e perder
+
+}
+
+function desenhar() {
+    ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 320, 320);
+    ctx.font = "28px sans-serif";
+    for (const f of frutas) ctx.fillText("🍎", f.x - 14, f.y);
+    ctx.fillStyle = "#f59e0b"; ctx.fillRect(cesta - 40, 296, 80, 16);
+    ctx.fillStyle = "white"; ctx.font = "18px sans-serif";
+    ctx.fillText(`Pontos: ${pontos}   Vidas: ${"❤️".repeat(vidas)}`, 10, 24);
+}
+
+function quadro() {
+    atualizar();
+    desenhar();
+    requestAnimationFrame(quadro);
+}
+quadro();
+::sol
+const tela = document.getElementById("tela");
+const ctx = tela.getContext("2d");
+let cesta = 160, pontos = 0, vidas = 3, frutas = [], tempo = 0;
+tela.addEventListener("pointermove", e => cesta = e.offsetX);
+tela.addEventListener("pointerdown", e => cesta = e.offsetX);
+
+function atualizar() {
+    tempo++;
+    if (tempo % 40 === 0) frutas.push({ x: 20 + Math.random() * 280, y: 0, v: 2 + Math.random() * 2 });
+    for (const f of frutas) f.y += f.v;
+    for (let i = frutas.length - 1; i >= 0; i--) {
+        const f = frutas[i];
+        if (f.y > 290 && Math.abs(f.x - cesta) < 45) {
+            frutas.splice(i, 1);
+            pontos++;
+        } else if (f.y > 320) {
+            frutas.splice(i, 1);
+            vidas--;
+        }
+    }
+}
+
+function desenhar() {
+    ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 320, 320);
+    ctx.font = "28px sans-serif";
+    for (const f of frutas) ctx.fillText("🍎", f.x - 14, f.y);
+    ctx.fillStyle = "#f59e0b"; ctx.fillRect(cesta - 40, 296, 80, 16);
+    ctx.fillStyle = "white"; ctx.font = "18px sans-serif";
+    ctx.fillText(`Pontos: ${pontos}   Vidas: ${"❤️".repeat(vidas)}`, 10, 24);
+}
+
+function quadro() {
+    atualizar();
+    desenhar();
+    if (vidas <= 0) {
+        ctx.fillStyle = "white"; ctx.font = "40px sans-serif";
+        ctx.fillText("GAME OVER", 45, 170);
+        return;
+    }
+    requestAnimationFrame(quadro);
+}
+quadro();
+::need f\.y\s*\+=\s*f\.v :: mova cada fruta com `f.y += f.v`.
+::need pontos\s*(\+\+|\+=) :: some pontos quando pegar a fruta.
+::need vidas\s*(--|-=) :: tire uma vida quando a fruta cair.
+::need GAME OVER :: mostre `GAME OVER` quando as vidas acabarem.
+::hint Para remover itens de uma lista enquanto percorre, ande **de trás para frente**: `for (let i = frutas.length - 1; i >= 0; i--)` e use `frutas.splice(i, 1)`.
+::hint Para parar o jogo, no `quadro()` verifique `if (vidas <= 0)`, desenhe o texto e dê `return` antes do `requestAnimationFrame`.
+::after 🎓 Você fez um jogo de verdade e terminou o curso de JavaScript! Abra no editor livre e invente: frutas que valem mais, velocidade aumentando, recorde...

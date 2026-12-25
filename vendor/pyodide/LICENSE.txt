@@ -1,0 +1,3 @@
+Pyodide 314.0.8 — https://pyodide.org
+Licensed under the Mozilla Public License 2.0 (https://www.mozilla.org/MPL/2.0/).
+Python standard library: PSF License.
