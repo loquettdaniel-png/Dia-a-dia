@@ -1,7 +1,7 @@
 ::course lua | Lua | Lua
-::tag A linguagem do Roblox · simples e rápida
-::why A linguagem usada para criar jogos no Roblox Studio. Pequena e rápida.
-::desc Lua é uma linguagem pequena, rápida e criada no Brasil (na PUC-Rio)! É usada para criar jogos no Roblox (com a versão Luau), no Garry's Mod e em muitos outros jogos. No fim tem um módulo só sobre o Roblox Studio.
+::tag Simples, rápida e criada no Brasil
+::why Pequena, rápida e criada no Brasil. Muito usada em jogos.
+::desc Lua é uma linguagem pequena, rápida e criada no Brasil (na PUC-Rio)! É muito usada dentro de jogos e programas para controlar personagens, fases e regras.
 
 ::glossary
 `print()` :: Mostra algo na tela.
@@ -20,10 +20,6 @@ Função :: Um bloco de código com nome para reaproveitar.
 `pcall` :: Roda uma função "protegida": se der erro, não quebra o programa.
 Metatabela :: Tabela especial que muda o comportamento de outra. Usada para fazer classes.
 `self` :: O próprio objeto, nos métodos chamados com `:`.
-Luau :: A versão do Lua usada no Roblox, com alguns extras.
-Evento :: Algo que acontece no jogo (um toque, alguém entrar). Você conecta uma função com `:Connect()`.
-Part :: Um bloco/peça no mundo 3D do Roblox.
-Workspace :: Onde ficam todas as coisas visíveis do jogo no Roblox.
 
 ::cheat Básico
 print("Olá")
@@ -64,12 +60,6 @@ end
 local function minmax(a, b)
     return math.min(a, b), math.max(a, b)
 end
-::cheat Roblox
-local part = script.Parent
-part.Touched:Connect(function(hit)
-    local humanoid = hit.Parent:FindFirstChild("Humanoid")
-    if humanoid then humanoid.Health = 0 end
-end)
 
 ::module 🐣 | Primeiros passos | Básico
 ::lesson lua-oque | O que é programar? | Seu primeiro código Lua
@@ -82,7 +72,7 @@ print("Olá, mundo!")
 Um **programa** é uma lista de instruções que o computador segue **na ordem**, como uma receita.
 
 **Lua** (que quer dizer "lua" mesmo, em português!) foi criada em **1993 no Brasil**, na PUC do Rio de Janeiro. Hoje é usada no mundo todo, principalmente em **jogos**.
-*> O Roblox usa uma versão de Lua chamada **Luau**. Tudo o que você aprender aqui serve para criar jogos lá!
+*> Lua é usada dentro de muitos jogos e programas famosos para controlar o que acontece neles.
 ::exp Sua primeira instrução
 O `print` mostra coisas na tela. Aperte **▶ Rodar**:
 ```lua
@@ -112,7 +102,7 @@ print("Pronto! 🥪")
 ```lua
 print("Meu nome é Daniel")
 print("Eu estou aprendendo Lua")
-print("Um dia vou criar meu jogo no Roblox! 🎮")
+print("Um dia vou criar meu próprio jogo! 🎮")
 ```
 ::quiz
 O que o `print` faz?
@@ -312,7 +302,7 @@ pontos = pontos + 5
 print(pontos)
 ```
 Leia `pontos = pontos + 5` **da direita para a esquerda**: pega o que tem em pontos (0), soma 5 e guarda de volta. Agora vale **5**.
-!> No Lua **não existe** `+=` nem `++`. Sempre escreva `pontos = pontos + 5`. (No Roblox, o Luau aceita `+=`!)
+!> No Lua **não existe** `+=` nem `++`. Sempre escreva `pontos = pontos + 5`.
 > O `local` só aparece na **primeira vez**. Depois, para mudar, escreve só o nome.
 ::exp 🧪 Teste você mesmo
 ```lua
@@ -1196,7 +1186,7 @@ for n = 1, 10 do
     end
 end
 ```
-> No Roblox (Luau) existe `continue`! No Lua normal, há o `goto continue` com um rótulo `::continue::` no fim do loop.
+> Também dá para usar `goto continue` com um rótulo `::continue::` no fim do loop, mas o `if` é mais simples.
 ::exp 🧑‍🏫 O freio
 `break` sai do loop na hora, mesmo que faltem voltas. É útil quando você já achou o que procurava:
 ```lua
@@ -1362,7 +1352,7 @@ print(frutas[#frutas]) -- o último: uva
 ```
 | Gaveta | 1 | 2 | 3 |
 | Valor | "maçã" | "banana" | "uva" |
-!> No Lua a contagem começa no **1** (em JavaScript e Python é no 0). No Roblox também é no 1!
+!> No Lua a contagem começa no **1** (em JavaScript e Python é no 0).
 ::quiz
 Com `local c = {"azul", "verde", "rosa"}`, quanto vale `c[1]`?
 (x) azul
@@ -1664,7 +1654,7 @@ end
 print(aplicar(dobro, 5))
 print(aplicar(function(x) return x * x end, 9))
 ```
-*> No Roblox é assim que funcionam os eventos: você passa uma função para o jogo chamar quando algo acontecer!
+*> Em jogos, é assim que funcionam os eventos: você passa uma função para o jogo chamar quando algo acontecer!
 ::exp Closures
 Uma função criada dentro de outra **lembra** as variáveis de onde nasceu:
 ```lua
@@ -1680,14 +1670,6 @@ print(c1(), c1(), c1())
 local c2 = criarContador()
 print(c2())
 ```
-::exp 🧑‍🏫 Por que isso importa no Roblox
-Funções que são passadas como valor são **exatamente** o que você usa no Roblox:
-```roblox
-part.Touched:Connect(function(hit)
-    print("Tocou!")
-end)
-```
-Você **entrega** uma função para o Roblox, e ele a chama **quando** o evento acontecer.
 ::ex Multiplicador
 Crie `multiplicador(n)` que **retorna uma função** que multiplica qualquer número por `n`.
 ::code
@@ -1795,7 +1777,6 @@ print(jogador.vida, jogador.arma)
 print(jogador.escudo)        -- nil: não existe
 ```
 Lendo `jogador.vida`: **"a vida do jogador"**.
-> No Roblox, as propriedades funcionam igual: `part.Transparency`, `humanoid.Health`.
 ::ex Pokémon
 Crie `poke` com `nome = "Pikachu"`, `tipo = "elétrico"`, `nivel = 5`. Suba o nível para 6 e mostre: **Pikachu (elétrico) está no nível 6**
 ::code
@@ -1910,13 +1891,13 @@ for p in s:gmatch("%S+") do ... end  -- palavras
 ```
 ::exp Métodos de texto
 ```lua
-local frase = "Lua e Roblox"
+local frase = "Lua e Python"
 print(frase:upper())
 print(frase:lower())
 print(frase:sub(1, 3))
 print(frase:sub(-6))
 print((frase:gsub("o", "0")))
-print(frase:find("Roblox"))
+print(frase:find("Python"))
 ```
 `sub(i, j)` pega do caractere i até o j. Negativo conta do fim.
 ::exp Palavras com gmatch
@@ -2001,7 +1982,7 @@ ok, res = pcall(sacar, 100, 500)
 print(ok, res)
 ```
 `pcall` devolve `true` e o resultado, ou `false` e a mensagem de erro.
-*> No Roblox, `pcall` é muito usado para salvar dados dos jogadores (DataStore), porque a internet pode falhar.
+*> `pcall` é muito usado quando algo pode falhar, como ler um arquivo ou usar a internet.
 ::exp 🧑‍🏫 Rede de segurança
 `pcall` é uma **rede de segurança**: se a função der erro, o programa não quebra.
 ```lua
@@ -2050,7 +2031,7 @@ h:falar()
 ```
 - `:` passa o objeto como `self` automaticamente.
 ::exp Classes no Lua
-Lua não tem `class`, mas dá para fazer classes com **metatabelas**. Esse padrão é usado em **todo** jogo grande do Roblox:
+Lua não tem `class`, mas dá para fazer classes com **metatabelas**. Esse padrão é usado em quase todo projeto grande em Lua:
 ```lua
 local Cachorro = {}
 Cachorro.__index = Cachorro
@@ -2331,378 +2312,4 @@ add: print(table.concat(ordenaDesc({5, 5, 2, 8, 0, -3}), " "), #ordenaDesc({}))
 out:
 8 5 5 2 0 -3	0
 ::ban table\.sort :: não vale usar `table.sort`!
-
-::module 🎮 | Lua no Roblox Studio | Roblox
-::lesson rbx-intro | Conhecendo o Roblox Studio | Onde o código mora
-::note
-- **Explorer**: a árvore com tudo do jogo. **Properties**: as propriedades do item escolhido.
-- **Workspace**: o mundo 3D. **Part**: um bloco.
-- **Script** roda no servidor (vale para todos). **LocalScript** roda só no celular/PC de um jogador.
-- `script.Parent` é o objeto onde o script está.
-::exp Do Lua para o Roblox 🎮
-O Roblox usa **Luau**, uma versão do Lua com alguns extras. Tudo que você aprendeu (variáveis, `if`, loops, tabelas, funções) funciona igualzinho!
-!> O Roblox Studio só funciona no **computador** (Windows ou Mac), e é de graça. Aqui no celular você aprende e treina a lógica; os códigos com o selo **Lua · Roblox Studio** são para copiar e usar lá.
-O que muda é que no Roblox existem **objetos do jogo**: blocos, personagens, luzes, sons... e o código controla eles.
-::exp As janelas principais
-No Roblox Studio você vai usar muito:
-| Janela | Para que serve |
-| **Explorer** | Mostra tudo que existe no jogo, como uma árvore de pastas |
-| **Properties** | Mostra as propriedades do item escolhido (cor, tamanho, posição...) |
-| **Output** | Onde aparece o que você dá `print` e os erros |
-Dentro do Explorer:
-- **Workspace**: o mundo 3D, tudo que aparece no jogo.
-- **Players**: os jogadores conectados.
-- **ServerScriptService**: lugar seguro para scripts do servidor.
-- **StarterPlayer** / **StarterGui**: coisas de cada jogador e telas.
-::exp Script e LocalScript
-| | Script | LocalScript |
-| Roda onde? | No servidor (para todos) | No aparelho de um jogador |
-| Usado para | Regras do jogo, dano, pontos | Telas, câmera, controles |
-O seu primeiro script: no Explorer, clique no **+** ao lado de uma Part, escolha **Script**, e escreva:
-```roblox
-print("Olá do Roblox!")
-local bloco = script.Parent
-print("Eu estou dentro de: " .. bloco.Name)
-```
-`script.Parent` é o **objeto onde o script está** (aqui, a Part).
-::exp 🧑‍🏫 Como começar no Roblox Studio (passo a passo)
-1. No **computador**, baixe o **Roblox Studio** no site do Roblox e entre com sua conta.
-2. Clique em **New** e escolha **Baseplate** (um chão vazio).
-3. Em cima, clique em **Part** para criar um bloco.
-4. No **Explorer** (à direita), passe o mouse na **Part**, clique no **+** e escolha **Script**.
-5. Apague o que vier escrito e escreva seu código.
-6. Clique em **Play** (▶) para testar. O que você der `print` aparece na janela **Output** (abra em **View → Output**).
-> Tudo o que você aprendeu (variáveis, if, loops, tabelas, funções) funciona igualzinho lá dentro!
-::quiz
-Onde o `print` aparece no Roblox Studio?
-( ) Na tela do jogo
-(x) Na janela Output
-( ) No Explorer
-?? O Output mostra prints e erros dos scripts.
-::quiz
-Para mudar a tela (interface) de um jogador só, que tipo de script se usa?
-( ) Script
-(x) LocalScript
-( ) ModuleScript
-?? LocalScripts rodam no aparelho de cada jogador, ideal para telas e controles.
-
-::lesson rbx-parts | Mexendo em Parts | Propriedades por código
-::note
-```lua
-local part = script.Parent
-part.BrickColor = BrickColor.new("Really red")
-part.Transparency = 0.5
-part.Anchored = true
-part.Size = Vector3.new(4, 1, 4)
-part.Position = Vector3.new(0, 10, 0)
-local nova = Instance.new("Part")
-nova.Parent = workspace
-```
-::exp Propriedades
-Toda Part tem **propriedades**, como uma tabela do Lua! Você muda com ponto:
-```roblox
-local part = script.Parent
-part.BrickColor = BrickColor.new("Really red")  -- cor
-part.Material = Enum.Material.Neon               -- material
-part.Transparency = 0.5                          -- 0 = sólido, 1 = invisível
-part.Anchored = true                             -- não cai
-part.CanCollide = false                          -- dá para atravessar
-part.Size = Vector3.new(4, 1, 4)                 -- tamanho (x, y, z)
-part.Position = Vector3.new(0, 10, 0)            -- posição
-```
-`Vector3.new(x, y, z)` é um ponto ou tamanho em 3D. No Roblox, o **y** é a altura.
-::exp Criando coisas com código
-```roblox
-for i = 1, 10 do
-    local bloco = Instance.new("Part")
-    bloco.Size = Vector3.new(4, 1, 4)
-    bloco.Position = Vector3.new(i * 6, 5 + i * 2, 0)
-    bloco.Anchored = true
-    bloco.BrickColor = BrickColor.random()
-    bloco.Parent = workspace
-end
-```
-Esse código cria uma **escada** de 10 blocos coloridos! `Instance.new("Part")` cria, e `bloco.Parent = workspace` coloca no mundo.
-::exp Treinando a lógica aqui
-Aqui no StudyCode não tem o mundo 3D, mas a **lógica** é a mesma. Este exemplo calcula as posições da escada como tabelas:
-```lua
-local blocos = {}
-for i = 1, 5 do
-    table.insert(blocos, {x = i * 6, y = 5 + i * 2, z = 0})
-end
-for i, b in ipairs(blocos) do
-    print(string.format("Bloco %d em (%d, %d, %d)", i, b.x, b.y, b.z))
-end
-```
-::exp 🧑‍🏫 Propriedades = campos de uma tabela
-Uma Part é como uma **tabela** com vários campos. Mudar `part.Transparency = 0.5` é o mesmo que mudar `jogador.vida = 80` na aula de tabelas!
-| Propriedade | O que muda | Exemplo |
-| `Anchored` | se fica parada no ar | `true` |
-| `Transparency` | 0 = sólida, 1 = invisível | `0.5` |
-| `CanCollide` | se dá para atravessar | `false` |
-| `Size` | tamanho | `Vector3.new(4, 1, 4)` |
-| `Position` | lugar | `Vector3.new(0, 10, 0)` |
-!> Sem `Anchored = true`, a Part **cai** quando o jogo começa!
-::ex Escada em espiral
-Calcule as posições de 8 blocos de uma escada. O bloco `i` (de 1 a 8) fica em `x = i * 4`, `y = i * 2`. Mostre `Bloco 1: x=4 y=2` e assim por diante.
-::code
-
-::sol
-for i = 1, 8 do
-    print("Bloco " .. i .. ": x=" .. i * 4 .. " y=" .. i * 2)
-end
-::out
-Bloco 1: x=4 y=2
-Bloco 2: x=8 y=4
-Bloco 3: x=12 y=6
-Bloco 4: x=16 y=8
-Bloco 5: x=20 y=10
-Bloco 6: x=24 y=12
-Bloco 7: x=28 y=14
-Bloco 8: x=32 y=16
-::after No Roblox, troque o print por um `Instance.new("Part")` com `Position = Vector3.new(i * 4, i * 2, 0)` e veja a escada aparecer!
-
-::lesson rbx-eventos | Eventos: Touched e Connect | Quando algo acontece...
-::note
-```lua
-part.Touched:Connect(function(hit)
-    local humanoid = hit.Parent:FindFirstChild("Humanoid")
-    if humanoid then
-        humanoid.Health = 0   -- bloco mortal!
-    end
-end)
-```
-::exp Eventos
-No jogo, as coisas **acontecem**: alguém toca num bloco, entra no jogo, clica num botão. Isso são **eventos**. Você **conecta** uma função a um evento, e o Roblox chama ela quando acontecer:
-```roblox
-local part = script.Parent
-part.Touched:Connect(function(hit)
-    print("Alguém tocou: " .. hit.Name)
-end)
-```
-- `part.Touched` é o evento "tocou nesta part".
-- `:Connect(função)` liga sua função ao evento.
-- `hit` é a parte que encostou (por exemplo, o pé do personagem).
-::exp O famoso bloco mortal ☠️
-O "kill brick" (bloco que mata) dos jogos de obby é assim:
-```roblox
-local part = script.Parent
-part.Touched:Connect(function(hit)
-    local personagem = hit.Parent
-    local humanoid = personagem:FindFirstChild("Humanoid")
-    if humanoid then
-        humanoid.Health = 0
-    end
-end)
-```
-O `hit` é uma parte do corpo; o **pai** dela (`hit.Parent`) é o personagem; e dentro do personagem tem o **Humanoid**, que guarda a vida (`Health`).
-> `FindFirstChild` procura um filho pelo nome e devolve `nil` se não achar. Por isso o `if humanoid then`: se uma bola tocar no bloco, não tem Humanoid, e o código não quebra.
-::exp Simulando eventos aqui
-Para treinar, este exemplo cria um **mini sistema de eventos** igual ao do Roblox, usando só tabelas e funções:
-```lua
-local function criarEvento()
-    local evento = {funcoes = {}}
-    function evento:Connect(f) table.insert(self.funcoes, f) end
-    function evento:Fire(...) for _, f in ipairs(self.funcoes) do f(...) end end
-    return evento
-end
-
-local Touched = criarEvento()
-Touched:Connect(function(quem) print(quem .. " tocou no bloco!") end)
-Touched:Fire("Daniel")
-Touched:Fire("Ana")
-```
-::exp 🗣️ Lendo o bloco mortal em português
-```roblox
-part.Touched:Connect(function(hit)
-    local humanoid = hit.Parent:FindFirstChild("Humanoid")
-    if humanoid then
-        humanoid.Health = 0
-    end
-end)
-```
-1. **Quando** alguém tocar na part (`Touched`), rode esta função (`Connect`).
-2. `hit` é o pedaço que encostou, por exemplo o pé.
-3. O **pai** do pé (`hit.Parent`) é o personagem inteiro.
-4. Procure o **Humanoid** dentro dele (é quem guarda a vida).
-5. **Se** achou, zere a vida.
-::ex Bloco de dano
-Usando o mini sistema de eventos (já pronto no código), conecte uma função em `bloco.Touched` que recebe `personagem` e, **se** ele tiver `Humanoid`, tira **25** de `Health` e mostra `Nome levou dano! Vida: X`.
-::code
-local function criarEvento()
-    local e = {funcoes = {}}
-    function e:Connect(f) table.insert(self.funcoes, f) end
-    function e:Fire(...) for _, f in ipairs(self.funcoes) do f(...) end end
-    return e
-end
-local bloco = {Touched = criarEvento()}
-
--- conecte sua função aqui
-
-
--- o jogo simula alguns toques:
-local daniel = {Name = "Daniel", Humanoid = {Health = 100}}
-local bola = {Name = "Bola"}
-bloco.Touched:Fire(daniel)
-bloco.Touched:Fire(bola)
-bloco.Touched:Fire(daniel)
-::sol
-local function criarEvento()
-    local e = {funcoes = {}}
-    function e:Connect(f) table.insert(self.funcoes, f) end
-    function e:Fire(...) for _, f in ipairs(self.funcoes) do f(...) end end
-    return e
-end
-local bloco = {Touched = criarEvento()}
-
-bloco.Touched:Connect(function(personagem)
-    local humanoid = personagem.Humanoid
-    if humanoid then
-        humanoid.Health = humanoid.Health - 25
-        print(personagem.Name .. " levou dano! Vida: " .. humanoid.Health)
-    end
-end)
-
-local daniel = {Name = "Daniel", Humanoid = {Health = 100}}
-local bola = {Name = "Bola"}
-bloco.Touched:Fire(daniel)
-bloco.Touched:Fire(bola)
-bloco.Touched:Fire(daniel)
-::out
-Daniel levou dano! Vida: 75
-Daniel levou dano! Vida: 50
-::need Touched:Connect :: conecte com `bloco.Touched:Connect(function(personagem) ... end)`.
-::hint Dentro da função: `local humanoid = personagem.Humanoid` e depois `if humanoid then ... end`.
-::after No Roblox de verdade é igual, só que com `hit.Parent:FindFirstChild("Humanoid")`. Você já sabe fazer um obby com blocos que machucam!
-
-::lesson rbx-leader | Placar e moedas | leaderstats
-::note
-```lua
-game.Players.PlayerAdded:Connect(function(player)
-    local stats = Instance.new("Folder")
-    stats.Name = "leaderstats"
-    stats.Parent = player
-    local moedas = Instance.new("IntValue")
-    moedas.Name = "Moedas"
-    moedas.Parent = stats
-end)
-```
-::exp O placar do Roblox
-Aquele placar no canto da tela (com moedas, pontos, nível) se chama **leaderstats**. Coloque este Script em **ServerScriptService**:
-```roblox
-game.Players.PlayerAdded:Connect(function(player)
-    local leaderstats = Instance.new("Folder")
-    leaderstats.Name = "leaderstats"
-    leaderstats.Parent = player
-
-    local moedas = Instance.new("IntValue")
-    moedas.Name = "Moedas"
-    moedas.Value = 0
-    moedas.Parent = leaderstats
-end)
-```
-O evento `PlayerAdded` acontece quando alguém **entra** no jogo.
-::exp Moeda que dá pontos 🪙
-Um Script dentro de uma Part em forma de moeda:
-```roblox
-local moeda = script.Parent
-local pegou = false
-moeda.Touched:Connect(function(hit)
-    if pegou then return end
-    local player = game.Players:GetPlayerFromCharacter(hit.Parent)
-    if player then
-        pegou = true
-        player.leaderstats.Moedas.Value += 1
-        moeda:Destroy()
-    end
-end)
-```
-> O `pegou` evita contar a mesma moeda várias vezes, porque o `Touched` dispara muitas vezes seguidas enquanto o personagem encosta.
-::exp 🧑‍🏫 Por que o nome tem que ser "leaderstats"?
-O Roblox procura uma pasta com o nome **exatamente** `leaderstats` (tudo minúsculo) dentro de cada jogador. Tudo o que estiver dentro dela (`IntValue`, `NumberValue`) aparece no placar do canto da tela.
-!> Se escrever `LeaderStats` ou `leaderStats`, o placar **não aparece**.
-::ex Sistema de moedas
-Crie a função `pegarMoeda(placar, jogador, valor)` que soma `valor` nas moedas do jogador (que pode ainda não existir no `placar`: comece do 0) e retorna o novo total.
-::code
-
-::sol
-function pegarMoeda(placar, jogador, valor)
-    placar[jogador] = (placar[jogador] or 0) + valor
-    return placar[jogador]
-end
-::test
-add: local p = {}; print(pegarMoeda(p, "Daniel", 1), pegarMoeda(p, "Daniel", 5), pegarMoeda(p, "Ana", 10), p.Daniel)
-out:
-1	6	10	6
-::need or 0 :: use `(placar[jogador] or 0)` para começar do zero.
-
-::lesson rbx-obby | Projeto final: Obby com checkpoints | Lógica de um jogo de verdade | proj
-::note
-Projeto final: lógica de obby com checkpoints, mortes, moedas e vitória, usando tabelas, funções e "classes".
-::exp O projeto 🏁
-Vamos montar a **lógica** de um **obby** (jogo de obstáculos), do jeito que seria no Roblox:
-- Cada jogador tem `checkpoint` (começa no 1), `moedas` e `mortes`.
-- Ao tocar num checkpoint **maior** que o atual, salva ele.
-- Ao morrer, soma 1 em mortes e volta para o checkpoint salvo.
-- No checkpoint final (o 10), mostra que venceu.
-::exp 🧑‍🏫 Do StudyCode para o Roblox
-A lógica que você vai escrever aqui é a mesma de um obby de verdade. No Roblox:
-- Cada checkpoint seria uma **Part** com um número.
-- O `Touched` chamaria `jogador:tocarCheckpoint(numero)`.
-- Quando o Humanoid morrer (`Died`), você chamaria `jogador:morrer()` e mandaria o personagem para o checkpoint salvo.
-::ex Obby
-Crie a "classe" `Jogador` com:
-- `Jogador.new(nome)`: `checkpoint = 1`, `moedas = 0`, `mortes = 0`.
-- `Jogador:tocarCheckpoint(n)`: se `n` for maior que o atual, salva e mostra `Nome: checkpoint n!`. Se `n` for 10, mostra também `Nome venceu o obby! 🏆`.
-- `Jogador:morrer()`: soma 1 em mortes e mostra `Nome morreu e voltou para o checkpoint X`.
-::code
-Jogador = {}
-Jogador.__index = Jogador
-
-::sol
-Jogador = {}
-Jogador.__index = Jogador
-
-function Jogador.new(nome)
-    local self = setmetatable({}, Jogador)
-    self.nome = nome
-    self.checkpoint = 1
-    self.moedas = 0
-    self.mortes = 0
-    return self
-end
-
-function Jogador:tocarCheckpoint(n)
-    if n > self.checkpoint then
-        self.checkpoint = n
-        print(self.nome .. ": checkpoint " .. n .. "!")
-        if n == 10 then
-            print(self.nome .. " venceu o obby! 🏆")
-        end
-    end
-end
-
-function Jogador:morrer()
-    self.mortes = self.mortes + 1
-    print(self.nome .. " morreu e voltou para o checkpoint " .. self.checkpoint)
-end
-::test
-add: local d = Jogador.new("Daniel"); print(d.checkpoint, d.moedas, d.mortes)
-out:
-1	0	0
-::test
-add: local d = Jogador.new("Daniel"); d:tocarCheckpoint(2); d:tocarCheckpoint(2); d:morrer(); d:tocarCheckpoint(1); d:tocarCheckpoint(5); d:morrer(); print(d.mortes)
-out:
-Daniel: checkpoint 2!
-Daniel morreu e voltou para o checkpoint 2
-Daniel: checkpoint 5!
-Daniel morreu e voltou para o checkpoint 5
-2
-::test
-add: local a = Jogador.new("Ana"); a:tocarCheckpoint(10)
-out:
-Ana: checkpoint 10!
-Ana venceu o obby! 🏆
-::need setmetatable :: use `setmetatable` no `Jogador.new`.
-::hint Siga o modelo da aula de classes: `local self = setmetatable({}, Jogador)`.
-::after 🎓 Você terminou o curso de Lua! Agora, no Roblox Studio, você já entende como scripts de obby, moedas e placares funcionam. Bora criar seu jogo!
+::after 🎓 Você terminou o curso de Lua! Agora você sabe variáveis, decisões, loops, tabelas, funções, classes e algoritmos. Bora criar seus próprios programas!

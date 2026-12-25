@@ -1,4 +1,4 @@
-const V = 'studycode-v4';
+const V = 'studycode-v5';
 const SHELL = ['./', 'index.html', 'app.css', 'manifest.webmanifest', 'js/editor.js', 'js/run.js', 'js/core.js', 'js/app.js', 'content/py.txt', 'content/js.txt', 'content/lua.txt', 'workers/js.js', 'workers/py.js', 'workers/lua.js', 'vendor/lua/fengari-web.js', 'icons/logo.svg', 'icons/js.svg', 'icons/py.svg', 'icons/lua.svg', 'icons/icon-192.png', 'fonts/plus-jakarta-sans-latin-400-normal.woff2', 'fonts/plus-jakarta-sans-latin-600-normal.woff2', 'fonts/plus-jakarta-sans-latin-700-normal.woff2', 'fonts/plus-jakarta-sans-latin-800-normal.woff2', 'fonts/jetbrains-mono-latin-400-normal.woff2', 'fonts/jetbrains-mono-latin-700-normal.woff2'];
 const PY = 'studycode-python-314.0.8';
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

@@ -1,6 +1,6 @@
 # StudyCode
 
-Aprenda a programar do zero ao avançado: **Python**, **JavaScript** e **Lua** (com um módulo sobre o Roblox Studio).
+Aprenda a programar do zero ao avançado: **Python**, **JavaScript** e **Lua**.
 
 - Aulas curtas com explicações, perguntas e exercícios corrigidos na hora.
 - Professor que explica os erros em português.
