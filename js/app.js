@@ -113,7 +113,7 @@
     } else {
       const s = S(); s.name = tmp.name; s.av = tmp.av; s.first = tmp.first; s.last = tmp.first; SC.save();
       $('#tabs').hidden = false; SC.confetti(); SC.sound('done');
-      V.innerHTML = `<div class="onb step"><div style="font-size:84px">${tmp.av}</div><h1>Tudo pronto, ${esc(tmp.name)}!</h1><p>Sua primeira aula de <b>${course(tmp.first).name}</b> leva uns 4 minutos. Bora?</p><button class="btn pri block" id="o4">Fazer a primeira aula</button><button class="btn ghost block" id="o5" style="margin-top:10px">Ver o app primeiro</button></div>`;
+      V.innerHTML = `<div class="onb step"><div style="font-size:84px">${tmp.av}</div><h1>Tudo pronto, ${esc(tmp.name)}!</h1><p>Sua primeira aula de <b>${course(tmp.first).name}</b> explica tudo com calma, passo a passo. Bora?</p><button class="btn pri block" id="o4">Fazer a primeira aula</button><button class="btn ghost block" id="o5" style="margin-top:10px">Ver o app primeiro</button></div>`;
       $('#o4').onclick = () => { go('home'); openLesson(course(tmp.first).all[0]); };
       $('#o5').onclick = () => go('home');
     }
@@ -148,7 +148,7 @@
   function lessonSheet(l) {
     const st = status(l), nEx = l.steps.filter(s => s.ex).length, nQ = l.steps.filter(s => s.quiz).length;
     sheet(`<div data-course="${l.course}"><div class="kicker">${course(l.course).name} · Módulo ${l.mi + 1}</div><h2>${esc(l.t)}</h2><p class="mu" style="margin:6px 0 14px">${esc(l.d || l.mod.t)}</p>
-      <div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:18px"><span class="pill">⏱️ ${l.min || Math.max(3, l.steps.length)} min</span><span class="pill">📖 ${l.steps.length - nEx - nQ} explicações</span>${nQ ? `<span class="pill">🤔 ${nQ} perguntas</span>` : ''}${nEx ? `<span class="pill">💻 ${nEx} exercícios</span>` : ''}${st === 'done' ? '<span class="pill" style="color:var(--ok)">✓ Feita</span>' : ''}</div>
+      <div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:18px"><span class="pill">📖 ${l.steps.length - nEx - nQ} explicações</span>${nQ ? `<span class="pill">🤔 ${nQ} perguntas</span>` : ''}${nEx ? `<span class="pill">💻 ${nEx} exercícios</span>` : ''}${st === 'done' ? '<span class="pill" style="color:var(--ok)">✓ Feita</span>' : ''}</div>
       ${st === 'lock' ? `<p class="small mu" style="margin:-6px 0 14px">🔒 Essa aula vem depois. Recomendo seguir a ordem, mas você pode pular se já sabe o assunto.</p>` : ''}
       <button class="btn ${st === 'lock' ? 'ghost' : 'pri'} block" id="lsGo">${st === 'done' ? '🔁 Refazer aula' : st === 'lock' ? 'Pular para esta aula' : '▶ Começar aula'}</button></div>`, sh => { $('#lsGo', sh).onclick = () => { closeSheet(true); history.replaceState({ sc: 'root' }, ''); openLesson(l); }; });
   }

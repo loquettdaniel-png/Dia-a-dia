@@ -185,7 +185,7 @@
       }
       if (/^### /.test(l)) { h += `<h3>${inline(l.slice(4))}</h3>`; i++; continue; }
       if (/^\|/.test(l)) {
-        const rows = []; while (i < lines.length && /^\|/.test(lines[i])) { if (!/^\|[\s:-]+\|/.test(lines[i]) || /[a-z0-9]/i.test(lines[i])) rows.push(lines[i].replace(/^\||\|$/g, '').split('|').map(c => c.trim())); i++; }
+        const rows = []; while (i < lines.length && /^\|/.test(lines[i])) { if (!/^\|[\s:-]+\|/.test(lines[i]) || /[a-z0-9]/i.test(lines[i])) rows.push(lines[i].replace(/\\\|/g, '\u0001').replace(/^\||\|$/g, '').split('|').map(c => c.trim().replace(/\u0001/g, '|'))); i++; }
         h += '<table>' + rows.map((r, ri) => '<tr>' + r.map(c => ri ? `<td>${inline(c)}</td>` : `<th>${inline(c)}</th>`).join('') + '</tr>').join('') + '</table>'; continue;
       }
       if (/^- /.test(l)) { h += '<ul>'; while (i < lines.length && /^- /.test(lines[i])) h += `<li>${inline(lines[i++].slice(2))}</li>`; h += '</ul>'; continue; }

@@ -92,6 +92,28 @@ print("Olá, mundo!")
 - Os **parênteses** `( )` guardam o que vai aparecer.
 - As **aspas** dizem que é um **texto**.
 > No Lua não precisa de `;` no fim da linha.
+::exp 🧑‍🏫 Como o computador pensa
+O computador é muito rápido, mas **não pensa sozinho**: ele faz **exatamente** o que você escreve.
+
+Programar é quebrar uma tarefa em **passos pequenos e claros**, na ordem certa, como ensinar um robô a fazer um sanduíche passo a passo:
+```lua
+print("Passo 1: pegar o pão")
+print("Passo 2: passar manteiga")
+print("Passo 3: colocar o queijo")
+print("Pronto! 🥪")
+```
+::exp ⚠️ Erros mais comuns de quem está começando
+| Errado ❌ | Por quê | Certo ✅ |
+| `Print("oi")` | Lua diferencia **maiúscula** de minúscula | `print("oi")` |
+| `print(oi)` | sem aspas, ele acha que `oi` é uma variável (e mostra `nil`) | `print("oi")` |
+| `print("oi)` | esqueceu de fechar as aspas | `print("oi")` |
+> Repare: no Lua, `print(oi)` **não dá erro**, mostra `nil` (nada). Isso engana muita gente!
+::exp 🧪 Teste você mesmo
+```lua
+print("Meu nome é Daniel")
+print("Eu estou aprendendo Lua")
+print("Um dia vou criar meu jogo no Roblox! 🎮")
+```
 ::quiz
 O que o `print` faz?
 (x) Mostra algo na tela
@@ -141,6 +163,21 @@ Também dá para usar vírgula, mas aí o Lua coloca um espaço grande (tab) ent
 print("Eu tenho", 12, "anos")
 ```
 !> Repare no espaço dentro das aspas: `"Eu tenho "`. O `..` não coloca espaço sozinho!
+::exp 🧑‍🏫 Texto x número
+- `"5"` (com aspas) é **texto**.
+- `5` (sem aspas) é **número**.
+```lua
+print(5 + 5)       -- 10
+print("5 + 5")     -- só o texto
+print("5" .. "5")  -- 55: o .. cola os textos
+```
+> No Lua, o `+` é **só** para contas. Para **juntar textos**, use `..` (dois pontos).
+::exp 🗣️ .. x vírgula
+```lua
+print("Vidas: " .. 3)        -- junta: Vidas: 3
+print("Vidas:", 3)           -- separa com um espaço grande (tab)
+```
+!> O `..` não coloca espaço sozinho. Por isso escrevemos `"Vidas: "` com espaço antes de fechar as aspas.
 ::quiz
 O que mostra `print("A" .. "B")`?
 (x) AB
@@ -192,6 +229,23 @@ prin("Ops")
 ```
 O Lua diz `attempt to call a nil value (global 'prin')`: tentou chamar `prin`, mas isso não existe (é `nil`).
 !> No Lua, quase todo erro de nome errado aparece como **nil**. Quando ver `nil`, desconfie de nome escrito errado!
+::exp 🧑‍🏫 Para que servem os comentários?
+Comentários (`--`) são **anotações** para pessoas, e o Lua pula. Servem para explicar o código, **desligar** uma linha sem apagar e deixar lembretes.
+```lua
+-- Mostra a mensagem de boas-vindas
+print("Bem-vindo ao jogo!")
+-- print("Esta linha está desligada")
+--[[ comentário
+de várias linhas ]]
+print("Fim")
+```
+::exp 🐛 O famoso "nil"
+`nil` quer dizer **"nada"**. Quase todo erro de iniciante no Lua aparece com `nil`:
+| Mensagem | Quer dizer |
+| `attempt to call a nil value (global 'prin')` | tentou usar o comando `prin`, que não existe (escrito errado) |
+| `attempt to perform arithmetic on a nil value` | fez conta com uma variável vazia |
+| `attempt to concatenate a nil value` | usou `..` com uma variável vazia |
+> Viu `nil` no erro? Confira se o nome está **escrito certo** e se a variável **foi criada** antes.
 ::ex Conserte 🔧
 Conserte para mostrar:
 ```txt
@@ -241,6 +295,35 @@ print(x)
 print(naoExiste)
 ```
 !> `nil` com contas ou `..` dá erro. Se o erro falar de `nil`, confira se a variável foi criada e se o nome está certo.
+::exp 🧑‍🏫 Explicando devagar: a caixinha com etiqueta
+```lua
+local pontos = 0
+print(pontos)
+```
+| Pedaço | Quer dizer |
+| `local` | "crie uma caixinha (que vale só aqui)" |
+| `pontos` | o nome na etiqueta |
+| `=` | "guarde" (não é "igual"!) |
+| `0` | o que fica guardado |
+::exp ➕ Mudando o valor
+```lua
+local pontos = 0
+pontos = pontos + 5
+print(pontos)
+```
+Leia `pontos = pontos + 5` **da direita para a esquerda**: pega o que tem em pontos (0), soma 5 e guarda de volta. Agora vale **5**.
+!> No Lua **não existe** `+=` nem `++`. Sempre escreva `pontos = pontos + 5`. (No Roblox, o Luau aceita `+=`!)
+> O `local` só aparece na **primeira vez**. Depois, para mudar, escreve só o nome.
+::exp 🧪 Teste você mesmo
+```lua
+local vidas = 3
+print(vidas)
+vidas = vidas - 1    -- perdeu uma vida
+print(vidas)
+local jogador = "Daniel"
+print(jogador .. " tem " .. vidas .. " vidas")
+```
+?> Desafio: crie `local moedas = 0`, some 10 duas vezes e mostre (tem que dar **20**).
 ::quiz
 O que mostra?
 ```lua
@@ -304,6 +387,21 @@ print(math.sqrt(81))
 print(math.abs(-5))
 print(math.pi)
 ```
+::exp 🧑‍🏫 Os sinais das contas
+| Na escola | No Lua | Resultado |
+| 7 × 2 | `7 * 2` | 14 |
+| 7 ÷ 2 | `7 / 2` | 3.5 |
+| 10 ÷ 2 | `10 / 2` | 5.0 (a `/` sempre dá "com ponto") |
+| sem vírgula | `7 // 2` | 3 |
+| resto | `7 % 2` | 1 |
+| 2³ | `2 ^ 3` | 8.0 |
+::exp 🍕 // e % com balas
+**17 balas** para **5 amigos**: `17 // 5` = **3** para cada um, `17 % 5` = **2** sobram.
+```lua
+print(17 // 5)
+print(17 % 5)
+print(10 % 2 == 0)   -- true: 10 é par
+```
 ::quiz
 Quanto dá `print(17 % 5)`?
 ( ) 3
@@ -366,6 +464,18 @@ print(string.format("Preço: R$ %.2f", 19.9))
 | `%s` | texto (ou qualquer coisa) |
 | `%d` | número inteiro |
 | `%.2f` | número com 2 casas |
+::exp 🧑‍🏫 Juntando: .. x string.format
+```lua
+local nome = "Ana"
+local idade = 13
+print("A " .. nome .. " tem " .. idade .. " anos.")
+print(string.format("A %s tem %d anos.", nome, idade))
+```
+No `string.format`, cada `%s` ou `%d` é um **buraco** que é preenchido, na ordem, pelos valores depois da vírgula.
+| Buraco | Coloca |
+| `%s` | texto |
+| `%d` | número inteiro |
+| `%.2f` | número com 2 casas |
 ::quiz
 O que mostra `print(#"lua lua")`?
 ( ) 6
@@ -409,6 +519,16 @@ local idade = tonumber(io.read())
 print("Ano que vem: " .. idade + 1)
 ```
 `tonumber("12")` vira o número 12. Se não for número, devolve `nil`.
+::exp 🧑‍🏫 io.write e io.read
+- `io.write("...")` mostra a pergunta **sem pular linha**.
+- `io.read()` **espera** a pessoa digitar e devolve o que foi digitado, **como texto**.
+```lua in=12
+io.write("Sua idade? ")
+local idade = tonumber(io.read())
+print("Em meses: " .. idade * 12)
+```
+`tonumber` é o **tradutor** que transforma o texto `"12"` no número `12`.
+> Se a pessoa digitar letras, `tonumber` devolve `nil`.
 ::ex Dobro
 Leia um número e mostre `O dobro é 14` (para 7).
 ::code
@@ -459,6 +579,15 @@ print(type(print))
 print(math.type(3), math.type(3.0))
 ```
 Lua tem poucos tipos, e a **tabela** (`table`) serve para quase tudo, como você vai ver.
+::exp 🧑‍🏫 Os poucos tipos do Lua
+| Tipo | Exemplo | Quer dizer |
+| `number` | `7`, `3.5` | número |
+| `string` | `"oi"` | texto |
+| `boolean` | `true`, `false` | verdadeiro/falso |
+| `nil` | `nil` | nada |
+| `table` | `{1, 2}` | tabela: lista **ou** dicionário |
+| `function` | `print` | função |
+> A **tabela** é a grande estrela do Lua: ela serve para quase tudo.
 ::ex Preço com desconto
 Leia um preço e mostre com 10% de desconto usando `string.format("%.2f", ...)`: `Com desconto: 45.00` (para 50).
 ::code
@@ -492,6 +621,16 @@ print(10 ~= 10)
 print("gato" == "Gato")
 ```
 !> No Lua, **diferente** é `~=` (til e igual), não `!=`.
+::exp 🧑‍🏫 = x == e o ~=
+| Sinal | Quer dizer |
+| `=` | **guarde** |
+| `==` | **é igual?** |
+| `~=` | **é diferente?** (em outras linguagens é `!=`) |
+```lua
+local idade = 12
+print(idade == 12)   -- true
+print(idade ~= 12)   -- false
+```
 ::quiz
 Como se escreve "diferente" em Lua?
 ( ) `!=`
@@ -537,6 +676,28 @@ print("Fim")
 - `if condição then` abre.
 - `else` é o "senão".
 - `end` **fecha** o bloco. Não esqueça!
+::exp 🗣️ Lendo o if em português
+```lua
+local idade = 15
+if idade >= 18 then
+    print("Pode dirigir")
+else
+    print("Ainda não pode")
+end
+```
+| Pedaço | Quer dizer |
+| `if` | "se" |
+| `idade >= 18` | a pergunta |
+| `then` | "então" |
+| `else` | "senão" |
+| `end` | **fim** do if |
+::exp ⚠️ Erros mais comuns
+| Errado ❌ | Problema |
+| `if x > 5` sem `then` | faltou o `then` |
+| esquecer o `end` | erro "'end' expected" |
+| `if x = 5 then` | `=` guarda; para comparar é `==` |
+| `else if` separado | no Lua é `elseif`, tudo junto |
+> Todo `if`, `for`, `while` e `function` termina com `end`. Conte: cada bloco aberto precisa de um `end`.
 ::quiz
 O que falta?
 ```lua
@@ -610,6 +771,17 @@ else
 end
 ```
 Só o primeiro verdadeiro roda. Repare: `elseif` é **uma palavra só**, e tem **um único** `end` no fim.
+::exp ⚠️ A ordem importa!
+O `elseif` testa de cima para baixo e **para na primeira** pergunta verdadeira. Se a mais "fácil" vier primeiro, ela pega tudo:
+```lua
+local nota = 10
+if nota >= 5 then
+    print("Recuperação")   -- 😱 nota 10 caiu aqui!
+elseif nota >= 9 then
+    print("Excelente")
+end
+```
+> Nas faixas, comece **do maior para o menor**.
 ::ex Faixa etária
 `Criança` (< 13), `Adolescente` (13 a 17), `Adulto` (18 a 59), `Idoso` (60+).
 ::code
@@ -671,6 +843,16 @@ print(apelido or "Sem apelido")
 print(0 and "zero é verdadeiro no Lua!")
 ```
 !> Diferente de outras linguagens, no Lua o número `0` e o texto vazio `""` contam como **verdadeiros**!
+::exp 🧑‍🏫 E, OU, NÃO
+| Palavra | É true quando... |
+| `and` | **as duas** são verdade |
+| `or` | **pelo menos uma** é verdade |
+| `not` | inverte |
+```lua
+local idade, altura = 13, 1.35
+print(idade >= 12 and altura >= 1.40)   -- false
+print(not false)                        -- true
+```
 ::ex Cinema 🎬
 Leia a idade e se está acompanhado (`s`/`n`). `Pode entrar` se 14+ **ou** acompanhado; senão `Não pode entrar`.
 ::code
@@ -704,6 +886,13 @@ Não pode entrar
 Projeto: calculadora com `io.read`, `tonumber` e `if`/`elseif`.
 ::exp Projeto 🛠️
 Leia o primeiro número, a operação (`+ - * /`) e o segundo número. Mostre o resultado.
+::exp 🧑‍🏫 Pense antes de escrever
+1. Ler o primeiro número com `tonumber(io.read())`.
+2. Ler a operação.
+3. Ler o segundo número.
+4. **Se** for `+`, somar; **senão, se** for `-`...
+5. Na divisão, **se** o segundo for 0, avisar.
+6. Se nenhuma operação, avisar que é inválida.
 ::ex Calculadora
 Mostre `Resultado: X`. Operação desconhecida: `Operação inválida`. Divisão por zero: `Não dá para dividir por zero`.
 ::code
@@ -780,6 +969,20 @@ repeat
 until n == 0
 print("Fim!")
 ```
+::exp 🔍 Passo a passo do while
+```lua
+local n = 1
+while n <= 3 do
+    print(n)
+    n = n + 1
+end
+```
+| Volta | n | `n <= 3`? | Faz |
+| 1ª | 1 | true | mostra 1, n vira 2 |
+| 2ª | 2 | true | mostra 2, n vira 3 |
+| 3ª | 3 | true | mostra 3, n vira 4 |
+| — | 4 | **false** | sai |
+!> Esquecer o `n = n + 1` cria um **loop infinito**.
 ::ex Pares até 20
 Use `while` para mostrar os pares de 2 a 20.
 ::code
@@ -844,6 +1047,18 @@ for i = 10, 0, -5 do
 end
 ```
 O terceiro número é o passo.
+::exp 🧑‍🏫 for i = início, fim, passo
+```lua
+for i = 1, 3 do
+    print("Volta " .. i)
+end
+```
+Lendo: **"para i de 1 até 3, faça... fim"**.
+| Código | Números |
+| `for i = 1, 5` | 1, 2, 3, 4, 5 (o 5 **entra**!) |
+| `for i = 0, 10, 2` | 0, 2, 4, 6, 8, 10 |
+| `for i = 5, 1, -1` | 5, 4, 3, 2, 1 |
+> Diferente do Python, no Lua o último número **entra** na contagem.
 ::quiz
 Quantas vezes roda `for i = 1, 4 do ... end`?
 ( ) 3
@@ -918,6 +1133,15 @@ for n = 1, 20 do
 end
 print(pares .. " pares")
 ```
+::exp 🧑‍🏫 Contador x acumulador
+| | Faz | Começa com |
+| **Contador** | conta quantas vezes | `0` |
+| **Acumulador** | soma valores | `0` |
+| Volta | n | soma depois |
+| 1ª | 1 | 1 |
+| 2ª | 2 | 3 |
+| 3ª | 3 | 6 |
+> Crie a caixinha da soma **antes** do loop, senão ela volta a 0 em toda volta.
 ::ex Média
 Leia 4 notas com `for` e mostre `Média: 7.5`.
 ::code
@@ -973,6 +1197,18 @@ for n = 1, 10 do
 end
 ```
 > No Roblox (Luau) existe `continue`! No Lua normal, há o `goto continue` com um rótulo `::continue::` no fim do loop.
+::exp 🧑‍🏫 O freio
+`break` sai do loop na hora, mesmo que faltem voltas. É útil quando você já achou o que procurava:
+```lua
+local itens = {"pedra", "galho", "tesouro", "folha"}
+for i, item in ipairs(itens) do
+    if item == "tesouro" then
+        print("Achei o tesouro na posição " .. i .. "!")
+        break
+    end
+    print("Só achei " .. item)
+end
+```
 ::ex Somar até zero
 Leia números até vir `0` e mostre `Soma: X`.
 ::code
@@ -1013,6 +1249,16 @@ for i = 1, 5 do
     print(string.rep("⭐", i))
 end
 ```
+::exp 🧑‍🏫 Um relógio dentro do outro
+O loop de dentro dá a volta inteira para **cada** passo do de fora:
+```lua
+for hora = 1, 2 do
+    for minuto = 1, 3 do
+        print("hora " .. hora .. ", minuto " .. minuto)
+    end
+end
+```
+2 × 3 = **6** linhas. Repare nos **dois** `end`: um para cada `for`.
 ::ex Escadinha
 Leia `n` e desenhe a escada de `#`.
 ::code
@@ -1047,6 +1293,12 @@ print(math.random(1, 6))
 ```
 `math.random(a, b)` sorteia um inteiro entre a e b.
 > No exercício o número secreto é 42, para eu conseguir corrigir.
+::exp 🧑‍🏫 Planejando o jogo
+1. O número secreto.
+2. **Repita** (`while true do`): leia um chute.
+3. Conte a tentativa.
+4. Maior? "Menor!". Menor? "Maior!".
+5. Acertou? Mostre as tentativas e `break`.
 ::ex Adivinhe
 Secreto = 42. Leia chutes até acertar: `Menor!`, `Maior!` e `Acertou em X tentativas!`.
 ::code
@@ -1101,6 +1353,16 @@ print(frutas[2])
 print(frutas[10])
 ```
 !> No Lua o índice começa no **1**, não no 0! E pedir uma posição que não existe dá `nil` (sem erro).
+::exp 🧑‍🏫 A tabela como estante de gavetas
+```lua
+local frutas = {"maçã", "banana", "uva"}
+print(frutas[1])       -- maçã
+print(#frutas)         -- 3
+print(frutas[#frutas]) -- o último: uva
+```
+| Gaveta | 1 | 2 | 3 |
+| Valor | "maçã" | "banana" | "uva" |
+!> No Lua a contagem começa no **1** (em JavaScript e Python é no 0). No Roblox também é no 1!
 ::quiz
 Com `local c = {"azul", "verde", "rosa"}`, quanto vale `c[1]`?
 (x) azul
@@ -1157,6 +1419,14 @@ print(table.concat(nums, " "))
 table.sort(nums, function(a, b) return a > b end)
 print(table.concat(nums, " "))
 ```
+::exp 🧑‍🏫 Colocando e tirando
+| Comando | Faz |
+| `table.insert(t, x)` | coloca x no **fim** |
+| `table.insert(t, 1, x)` | coloca x no **começo** |
+| `table.remove(t)` | tira o **último** e devolve |
+| `table.remove(t, 1)` | tira o **primeiro** e devolve |
+| `table.concat(t, ", ")` | junta tudo num texto |
+| `table.sort(t)` | ordena |
 ::ex Compras
 Comece com `local compras = {}`, leia 3 itens, adicione com `table.insert` e mostre com `table.concat(compras, ", ")`.
 ::code
@@ -1199,6 +1469,14 @@ for _, p in ipairs(pontos) do
 end
 print("Soma: " .. soma .. "  Maior: " .. maior)
 ```
+::exp 🧑‍🏫 ipairs: para cada item
+```lua
+local notas = {8, 6, 9}
+for i, nota in ipairs(notas) do
+    print(i .. "ª nota: " .. nota)
+end
+```
+Lendo: **"para cada posição `i` e valor `nota` da lista notas, faça..."**. Se não precisar da posição, use `_` no lugar do `i`.
 ::ex Aprovadas
 Mostre só as notas ≥ 7 (uma por linha) e depois `Aprovadas: 3`.
 ::code
@@ -1256,6 +1534,17 @@ placar()
 - `local function nome() ... end` cria.
 - `nome()` chama.
 !> Crie a função **antes** de chamar, senão dá "attempt to call a nil value".
+::exp 🧑‍🏫 Função: uma receita com nome
+```lua
+local function parabens()
+    print("Parabéns pra você 🎂")
+end
+parabens()
+parabens()
+```
+| Parte | Código | Faz |
+| **Criar** | `local function parabens() ... end` | ensina a receita |
+| **Chamar** | `parabens()` | roda |
 ::ex Menu
 Crie `menu()` que mostra `1 - Jogar`, `2 - Opções`, `3 - Sair` e chame 2 vezes.
 ::code
@@ -1310,6 +1599,18 @@ end
 local q, r = dividir(17, 5)
 print("Quociente: " .. q .. ", resto: " .. r)
 ```
+::exp ⚠️ print x return
+| | `print` | `return` |
+| Faz | **mostra** | **devolve** o valor |
+| Guarda numa variável? | ❌ | ✅ |
+```lua
+local function dobro(n)
+    return n * 2
+end
+local x = dobro(5)
+print(x, dobro(3) + 1)
+```
+Pense numa **máquina de suco**: entra o parâmetro (laranja), sai o `return` (suco).
 ::ex Maior
 Crie a função **global** `maior(a, b)` (sem `local`, para eu conseguir testar) que retorna o maior, sem usar `math.max`.
 ::code
@@ -1379,6 +1680,14 @@ print(c1(), c1(), c1())
 local c2 = criarContador()
 print(c2())
 ```
+::exp 🧑‍🏫 Por que isso importa no Roblox
+Funções que são passadas como valor são **exatamente** o que você usa no Roblox:
+```roblox
+part.Touched:Connect(function(hit)
+    print("Tocou!")
+end)
+```
+Você **entrega** uma função para o Roblox, e ele a chama **quando** o evento acontecer.
 ::ex Multiplicador
 Crie `multiplicador(n)` que **retorna uma função** que multiplica qualquer número por `n`.
 ::code
@@ -1404,6 +1713,8 @@ out:
 Projeto: funções pequenas (subtotal, desconto, frete) trabalhando juntas.
 ::exp Projeto
 Crie o caixa: `subtotal(precos)`, `desconto(valor)` (10% se ≥ 100) e `frete(valor)` (grátis a partir de 150, senão 15).
+::exp 🧑‍🏫 Dividir para conquistar
+Programas grandes são feitos de **funções pequenas**, cada uma com **um trabalho**. Teste uma de cada vez!
 ::ex Caixa 🛒
 Crie as 3 funções **globais**.
 ::code
@@ -1474,6 +1785,17 @@ jogador.arma = nil
 print(jogador.arma)
 ```
 > Para apagar uma chave, coloque `nil` nela.
+::exp 🧑‍🏫 Tabela como ficha de cadastro
+```lua
+local jogador = {nome = "Luna", vida = 100}
+print(jogador.nome)          -- Luna
+jogador.vida = jogador.vida - 20
+jogador.arma = "arco"        -- adiciona
+print(jogador.vida, jogador.arma)
+print(jogador.escudo)        -- nil: não existe
+```
+Lendo `jogador.vida`: **"a vida do jogador"**.
+> No Roblox, as propriedades funcionam igual: `part.Transparency`, `humanoid.Health`.
 ::ex Pokémon
 Crie `poke` com `nome = "Pikachu"`, `tipo = "elétrico"`, `nivel = 5`. Suba o nível para 6 e mostre: **Pikachu (elétrico) está no nível 6**
 ::code
@@ -1520,6 +1842,10 @@ for i, j in ipairs(jogadores) do
     print(i .. "º " .. j.nome .. " - " .. j.pontos)
 end
 ```
+::exp 🧑‍🏫 ipairs x pairs
+| | Para | Ordem |
+| `ipairs` | **listas** (1, 2, 3...) | sempre em ordem |
+| `pairs` | **dicionários** (chave = valor) | sem ordem garantida |
 ::ex Ranking
 Ordene do maior para o menor e mostre `1º Bia (9.5)`.
 ::code
@@ -1603,6 +1929,14 @@ for palavra in frase:gmatch("%S+") do
     print(n, palavra)
 end
 ```
+::exp 🧑‍🏫 O atalho dos dois-pontos
+`texto:upper()` é o mesmo que `string.upper(texto)`. O `:` passa o próprio texto para a função.
+| Comando | Exemplo | Resultado |
+| `upper()` | `("oi"):upper()` | `"OI"` |
+| `sub(i, j)` | `("Daniel"):sub(1, 3)` | `"Dan"` |
+| `gsub(a, b)` | `("a-b"):gsub("-", " ")` | `"a b"` |
+| `find(x)` | `("banana"):find("nan")` | `3` |
+| `rep(n)` | `("ha"):rep(3)` | `"hahaha"` |
 ::ex Nome de usuário
 Leia o nome e mostre em minúsculas com `_` no lugar dos espaços: `daniel_loquetti`.
 ::code
@@ -1668,6 +2002,16 @@ print(ok, res)
 ```
 `pcall` devolve `true` e o resultado, ou `false` e a mensagem de erro.
 *> No Roblox, `pcall` é muito usado para salvar dados dos jogadores (DataStore), porque a internet pode falhar.
+::exp 🧑‍🏫 Rede de segurança
+`pcall` é uma **rede de segurança**: se a função der erro, o programa não quebra.
+```lua
+local ok, erro = pcall(function()
+    error("deu ruim!", 0)
+end)
+print(ok, erro)
+print("O programa continua normal 😎")
+```
+Ele devolve **duas coisas**: `true/false` (deu certo?) e o resultado ou a mensagem do erro.
 ::ex Conversão segura
 Crie `paraNumero(texto)` que retorna o número, ou dá `error("Não é número", 0)` se `tonumber` der `nil`.
 ::code
@@ -1733,6 +2077,14 @@ bob:latir()
 - `function Cachorro:latir()` com **dois-pontos** recebe o objeto como `self` sozinho.
 - `rex:latir()` é o mesmo que `rex.latir(rex)`.
 !> Confundir `.` com `:` é o erro mais comum! Métodos que usam `self` são chamados com `:`.
+::exp 🧑‍🏫 Classe: a forma de biscoito
+Uma "classe" é uma **forma de biscoito**: com ela você cria vários objetos (biscoitos) parecidos.
+| Parte | Para que serve |
+| `local Cachorro = {}` | a forma (guarda os métodos) |
+| `Cachorro.__index = Cachorro` | "o que faltar no biscoito, procure na forma" |
+| `Cachorro.new(...)` | cria um biscoito novo |
+| `function Cachorro:latir()` | um método; o `:` dá o `self` |
+| `self` | "este objeto aqui" |
 ::quiz
 Qual é o jeito certo de chamar o método `atacar` do objeto `heroi`?
 ( ) `heroi.atacar()`
@@ -1808,6 +2160,8 @@ print(p.nome, p.vida, p:atacar())
 print(m.nome, m.vida, m:atacar())
 ```
 O `Mago` procura primeiro nele mesmo; se não achar, procura em `Personagem`.
+::exp 🧑‍🏫 Filho puxa ao pai
+A classe filha (`Mago`) procura primeiro **nela mesma**. Se não achar, procura na classe mãe (`Personagem`). Assim ela herda tudo e só muda o que quiser, como o ataque.
 ::ex Formas
 `Forma` já está pronta. Crie `Retangulo` que herda de `Forma`, com `Retangulo.new(l, a)` e `Retangulo:area()` = l × a.
 ::code
@@ -1865,6 +2219,13 @@ print(fatorial(5), fatorial(10))
 1. **Caso base**: quando parar.
 2. **Passo recursivo**: chamar com algo menor.
 !> Sem caso base: "stack overflow".
+::exp 🧑‍🏫 Recursão: bonecas russas
+Como bonecas russas 🪆: a função chama ela mesma com um problema **menor**, até o **caso base**.
+| Chamada | Vira |
+| `fatorial(3)` | 3 × `fatorial(2)` |
+| `fatorial(2)` | 2 × `fatorial(1)` |
+| `fatorial(1)` | **1** (caso base) |
+Volta: 2 × 1 = 2, 3 × 2 = **6**.
 ::ex Fibonacci
 Crie `fib(n)` recursiva: `fib(0)` = 0, `fib(1)` = 1, `fib(n)` = `fib(n-1) + fib(n-2)`.
 ::code
@@ -1899,6 +2260,9 @@ local nums = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91}
 print(busca(nums, 23))
 print(busca(nums, 7))
 ```
+::exp 🧑‍🏫 O jogo de adivinhar
+Chute sempre **o meio**: a cada chute, metade das opções some. Com 1 milhão de itens, bastam **20** passos!
+!> Só funciona com a lista **em ordem**.
 ::ex Passos
 Crie `passos(lista, alvo)` que retorna quantas vezes olhou o meio.
 ::code
@@ -1940,6 +2304,8 @@ for i = 1, n do
     print("Volta " .. i .. ": " .. table.concat(nums, " "))
 end
 ```
+::exp 🧑‍🏫 Como o bubble sort pensa
+Compare **dois vizinhos**; se estiverem fora de ordem, **troque**. A cada passada, o maior "borbulha" até o fim. No Lua dá para trocar dois valores numa linha: `a, b = b, a`.
 ::ex Decrescente
 Crie `ordenaDesc(lista)` com bubble sort (sem `table.sort`!) que ordena do maior para o menor e retorna a lista.
 ::code
@@ -1999,6 +2365,14 @@ local bloco = script.Parent
 print("Eu estou dentro de: " .. bloco.Name)
 ```
 `script.Parent` é o **objeto onde o script está** (aqui, a Part).
+::exp 🧑‍🏫 Como começar no Roblox Studio (passo a passo)
+1. No **computador**, baixe o **Roblox Studio** no site do Roblox e entre com sua conta.
+2. Clique em **New** e escolha **Baseplate** (um chão vazio).
+3. Em cima, clique em **Part** para criar um bloco.
+4. No **Explorer** (à direita), passe o mouse na **Part**, clique no **+** e escolha **Script**.
+5. Apague o que vier escrito e escreva seu código.
+6. Clique em **Play** (▶) para testar. O que você der `print` aparece na janela **Output** (abra em **View → Output**).
+> Tudo o que você aprendeu (variáveis, if, loops, tabelas, funções) funciona igualzinho lá dentro!
 ::quiz
 Onde o `print` aparece no Roblox Studio?
 ( ) Na tela do jogo
@@ -2060,6 +2434,15 @@ for i, b in ipairs(blocos) do
     print(string.format("Bloco %d em (%d, %d, %d)", i, b.x, b.y, b.z))
 end
 ```
+::exp 🧑‍🏫 Propriedades = campos de uma tabela
+Uma Part é como uma **tabela** com vários campos. Mudar `part.Transparency = 0.5` é o mesmo que mudar `jogador.vida = 80` na aula de tabelas!
+| Propriedade | O que muda | Exemplo |
+| `Anchored` | se fica parada no ar | `true` |
+| `Transparency` | 0 = sólida, 1 = invisível | `0.5` |
+| `CanCollide` | se dá para atravessar | `false` |
+| `Size` | tamanho | `Vector3.new(4, 1, 4)` |
+| `Position` | lugar | `Vector3.new(0, 10, 0)` |
+!> Sem `Anchored = true`, a Part **cai** quando o jogo começa!
 ::ex Escada em espiral
 Calcule as posições de 8 blocos de uma escada. O bloco `i` (de 1 a 8) fica em `x = i * 4`, `y = i * 2`. Mostre `Bloco 1: x=4 y=2` e assim por diante.
 ::code
@@ -2129,6 +2512,20 @@ Touched:Connect(function(quem) print(quem .. " tocou no bloco!") end)
 Touched:Fire("Daniel")
 Touched:Fire("Ana")
 ```
+::exp 🗣️ Lendo o bloco mortal em português
+```roblox
+part.Touched:Connect(function(hit)
+    local humanoid = hit.Parent:FindFirstChild("Humanoid")
+    if humanoid then
+        humanoid.Health = 0
+    end
+end)
+```
+1. **Quando** alguém tocar na part (`Touched`), rode esta função (`Connect`).
+2. `hit` é o pedaço que encostou, por exemplo o pé.
+3. O **pai** do pé (`hit.Parent`) é o personagem inteiro.
+4. Procure o **Humanoid** dentro dele (é quem guarda a vida).
+5. **Se** achou, zere a vida.
 ::ex Bloco de dano
 Usando o mini sistema de eventos (já pronto no código), conecte uma função em `bloco.Touched` que recebe `personagem` e, **se** ele tiver `Humanoid`, tira **25** de `Health` e mostra `Nome levou dano! Vida: X`.
 ::code
@@ -2221,6 +2618,9 @@ moeda.Touched:Connect(function(hit)
 end)
 ```
 > O `pegou` evita contar a mesma moeda várias vezes, porque o `Touched` dispara muitas vezes seguidas enquanto o personagem encosta.
+::exp 🧑‍🏫 Por que o nome tem que ser "leaderstats"?
+O Roblox procura uma pasta com o nome **exatamente** `leaderstats` (tudo minúsculo) dentro de cada jogador. Tudo o que estiver dentro dela (`IntValue`, `NumberValue`) aparece no placar do canto da tela.
+!> Se escrever `LeaderStats` ou `leaderStats`, o placar **não aparece**.
 ::ex Sistema de moedas
 Crie a função `pegarMoeda(placar, jogador, valor)` que soma `valor` nas moedas do jogador (que pode ainda não existir no `placar`: comece do 0) e retorna o novo total.
 ::code
@@ -2245,6 +2645,11 @@ Vamos montar a **lógica** de um **obby** (jogo de obstáculos), do jeito que se
 - Ao tocar num checkpoint **maior** que o atual, salva ele.
 - Ao morrer, soma 1 em mortes e volta para o checkpoint salvo.
 - No checkpoint final (o 10), mostra que venceu.
+::exp 🧑‍🏫 Do StudyCode para o Roblox
+A lógica que você vai escrever aqui é a mesma de um obby de verdade. No Roblox:
+- Cada checkpoint seria uma **Part** com um número.
+- O `Touched` chamaria `jogador:tocarCheckpoint(numero)`.
+- Quando o Humanoid morrer (`Died`), você chamaria `jogador:morrer()` e mandaria o personagem para o checkpoint salvo.
 ::ex Obby
 Crie a "classe" `Jogador` com:
 - `Jogador.new(nome)`: `checkpoint = 1`, `moedas = 0`, `mortes = 0`.
