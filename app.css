@@ -37,7 +37,7 @@ body { min-height: 100dvh; overflow-x: hidden; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; padding: 0; }
 a { color: var(--c2); }
-code, pre, textarea.code { font-family: JBM, ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; }
+code, pre, textarea.code { font-family: JBM, ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; }
 :focus-visible { outline: 2px solid var(--pri2); outline-offset: 2px; }
 svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 [hidden] { display: none !important; }
@@ -379,3 +379,6 @@ body.lesson #view { padding-top: calc(var(--top) + 76px); padding-bottom: calc(v
 
 @media (min-width: 700px) { .courses { grid-template-columns: 1fr 1fr 1fr; } .course { flex-direction: column; text-align: center; } .course .pc { margin: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* mostra >= e !== do jeito que se digita (sem juntar em ≥ ≢) */
+code, pre, textarea, #keybar button { font-variant-ligatures: none !important; font-feature-settings: 'liga' 0, 'calt' 0 !important; }
