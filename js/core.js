@@ -5,6 +5,8 @@
   const DEF = () => ({ v: 1, name: '', av: '🦊', first: 'py', started: today(), xp: 0, days: {}, done: {}, ex: {}, mistakes: {}, cfg: { theme: 'dark', fs: 16, cfs: 14, autoClose: true, sound: true, vib: true }, snippets: [], pg: { lang: 'py', code: {}, input: {} }, badges: {}, last: '', daily: {}, dailyN: 0, runs: 0, fixed: 0, perfectRun: 0, certs: {} });
   let S;
   try { S = Object.assign(DEF(), JSON.parse(localStorage.getItem(KEY) || '{}')); S.cfg = Object.assign(DEF().cfg, S.cfg); } catch (e) { S = DEF(); }
+  // uma vez: tira os emojis do código guardado dos exercícios (os exercícios não usam mais emojis)
+  if (!S.noEmo) { const E = /[ \t]?[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u{FE0F}\u{200D}\u{20E3}]+/gu; for (const k in S.ex) if (S.ex[k] && typeof S.ex[k].code === 'string') S.ex[k].code = S.ex[k].code.replace(E, ''); S.noEmo = 1; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   let saveT = 0;
   const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('⚠️ Sem espaço para salvar'); } }, 120); };
   const saveNow = () => { clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };

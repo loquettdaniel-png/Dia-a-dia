@@ -498,7 +498,7 @@ Crie uma página completa com:
 ::check document.querySelectorAll('h2').length >= 2 :: Coloque pelo menos **dois** `<h2>`.
 ::check [...document.querySelectorAll('ul')].some(u => u.querySelectorAll('li').length >= 3) :: Faltou uma lista `<ul>` com pelo menos **3** `<li>`.
 ::check [...document.querySelectorAll('a')].some(a => (a.getAttribute('href') || '').startsWith('http')) :: Faltou um link: `<a href="https://...">texto</a>`.
-::after 🎉 Você fez sua primeira página completa! No próximo módulo ela vai ficar linda com CSS.
+::after Você fez sua primeira página completa! No próximo módulo ela vai ficar linda com CSS.
 
 ::module 🎨 | CSS: deixando bonito | Básico
 ::lesson site-css | Primeiros passos no CSS | style, seletor, cor e fundo
@@ -1150,7 +1150,6 @@ Crie uma página com:
 </head>
 <body>
     <div class="cartao">
-        <div style="font-size: 60px">🐲</div>
         <h1>Daniel</h1>
         <p>Futuro criador de jogos!</p>
     </div>
@@ -1161,7 +1160,7 @@ Crie uma página com:
 ::check parseFloat(getComputedStyle(document.querySelector('.cartao')).paddingTop) > 0 :: Coloque `padding` no `.cartao`.
 ::check parseFloat(getComputedStyle(document.querySelector('.cartao')).borderTopLeftRadius) > 0 :: Arredonde o `.cartao` com `border-radius`.
 ::check getComputedStyle(document.body).display === 'flex' :: Use `display: flex;` no `body` para centralizar.
-::after 🎨 Lindo! Agora seu site tem esqueleto e roupa. Falta o cérebro: o JavaScript!
+::after Lindo! Agora seu site tem esqueleto e roupa. Falta o cérebro: o JavaScript!
 
 ::module ⚡ | JavaScript na página | Intermediário
 ::lesson site-dom | Mudando a página com JavaScript | script, querySelector, textContent
@@ -1312,14 +1311,14 @@ Por que `let pontos = 0` fica **fora** do `addEventListener`?
 Faça o botão `#curtir` somar **1** curtida a cada toque e mostrar o total no `<span id="total">`.
 ::html
 ::code
-<button id="curtir">❤️ Curtir</button>
+<button id="curtir">Curtir</button>
 <p>Curtidas: <span id="total">0</span></p>
 
 <script>
 
 </script>
 ::sol
-<button id="curtir">❤️ Curtir</button>
+<button id="curtir">Curtir</button>
 <p>Curtidas: <span id="total">0</span></p>
 
 <script>
@@ -1578,10 +1577,10 @@ Quando tocar no botão `#interruptor`, ligue/desligue a classe `acesa` na `#lamp
 ::html
 ::code
 <style>
-    #lampada { font-size: 80px; filter: grayscale(1); transition: 0.3s; }
-    #lampada.acesa { filter: none; }
+    #lampada { width: 80px; height: 80px; border-radius: 50%; background: #555; transition: 0.3s; }
+    #lampada.acesa { background: yellow; box-shadow: 0 0 30px yellow; }
 </style>
-<div id="lampada">💡</div>
+<div id="lampada"></div>
 <button id="interruptor">Ligar / desligar</button>
 
 <script>
@@ -1589,10 +1588,10 @@ Quando tocar no botão `#interruptor`, ligue/desligue a classe `acesa` na `#lamp
 </script>
 ::sol
 <style>
-    #lampada { font-size: 80px; filter: grayscale(1); transition: 0.3s; }
-    #lampada.acesa { filter: none; }
+    #lampada { width: 80px; height: 80px; border-radius: 50%; background: #555; transition: 0.3s; }
+    #lampada.acesa { background: yellow; box-shadow: 0 0 30px yellow; }
 </style>
-<div id="lampada">💡</div>
+<div id="lampada"></div>
 <button id="interruptor">Ligar / desligar</button>
 
 <script>
@@ -1663,7 +1662,7 @@ Faça o app funcionar:
     </style>
 </head>
 <body>
-    <h1>✅ Tarefas</h1>
+    <h1> Tarefas</h1>
     <input id="tarefa" placeholder="Nova tarefa">
     <button id="add">Adicionar</button>
     <ul id="lista"></ul>
@@ -1687,7 +1686,7 @@ Faça o app funcionar:
     </style>
 </head>
 <body>
-    <h1>✅ Tarefas</h1>
+    <h1> Tarefas</h1>
     <input id="tarefa" placeholder="Nova tarefa">
     <button id="add">Adicionar</button>
     <ul id="lista"></ul>
@@ -1710,7 +1709,7 @@ Faça o app funcionar:
 ::check document.querySelector('#tarefa').value === '' :: Limpe o campo depois de adicionar.
 ::check (() => { const c = document.querySelector('#tarefa'); c.value = '   '; document.querySelector('#add').click(); return document.querySelectorAll('#lista li').length === 1; })() :: Com o campo vazio, não pode adicionar nada. Use `if (campo.value.trim() === "") return;`.
 ::check (() => { const li = document.querySelector('#lista li'); li.click(); const a = li.classList.contains('feita'); li.click(); return a && !li.classList.contains('feita'); })() :: Ao tocar numa tarefa, ligue/desligue a classe `feita` com `classList.toggle`.
-::after 🏆 Você fez um app de verdade! No próximo módulo ele vai lembrar das tarefas mesmo depois de fechar.
+::after Você fez um app de verdade! No próximo módulo ele vai lembrar das tarefas mesmo depois de fechar.
 
 ::module 💾 | Apps de verdade | Avançado
 ::lesson site-storage | Lembrando das coisas | localStorage e JSON
@@ -1964,12 +1963,12 @@ Faça o jogo funcionar:
     <title>Toque rápido</title>
     <style>
         body { font-family: sans-serif; text-align: center; background: #ecfccb; }
-        #alvo { font-size: 60px; border: 0; background: none; }
+        #alvo { width: 80px; height: 80px; border-radius: 50%; border: 8px solid red; background: white; }
     </style>
 </head>
 <body>
     <p>Pontos: <strong id="pontos">0</strong> · Recorde: <strong id="recorde">0</strong></p>
-    <button id="alvo">🎯</button>
+    <button id="alvo"></button>
 
     <script>
         let pontos = 0;
@@ -1988,12 +1987,12 @@ Faça o jogo funcionar:
     <title>Toque rápido</title>
     <style>
         body { font-family: sans-serif; text-align: center; background: #ecfccb; }
-        #alvo { font-size: 60px; border: 0; background: none; }
+        #alvo { width: 80px; height: 80px; border-radius: 50%; border: 8px solid red; background: white; }
     </style>
 </head>
 <body>
     <p>Pontos: <strong id="pontos">0</strong> · Recorde: <strong id="recorde">0</strong></p>
-    <button id="alvo">🎯</button>
+    <button id="alvo"></button>
 
     <script>
         let pontos = 0;
@@ -2015,7 +2014,7 @@ Faça o jogo funcionar:
 ::check (() => { const a = document.querySelector('#alvo'); for (let i = 0; i < 4; i++) a.click(); return document.querySelector('#pontos').textContent.trim() === '4'; })() :: Toquei 4 vezes no alvo e os pontos não mostraram `4`.
 ::check Number(localStorage.getItem('recorde')) >= 4 :: O recorde não foi guardado. Quando `pontos > recorde`, faça `localStorage.setItem("recorde", recorde)`.
 ::check Number(document.querySelector('#recorde').textContent) >= 4 :: Mostre o recorde novo no `#recorde`.
-::after 🎮 Você fez um jogo com recorde salvo! Rode de novo: o recorde continua lá.
+::after Você fez um jogo com recorde salvo! Rode de novo: o recorde continua lá.
 
 ::lesson site-app | Projeto: App de tarefas que lembra | O app completo | proj
 ::note
@@ -2115,7 +2114,7 @@ Complete o app:
 ::need JSON\.stringify :: no `salvar()`, use `JSON.stringify(tarefas)`.
 ::check (() => { const v = 'tarefa' + Math.floor(Math.random() * 1000); document.querySelector('#campo').value = v; document.querySelector('#add').click(); const lis = [...document.querySelectorAll('#lista li')].map(l => l.textContent); window.__v = v; return lis.some(t => t.includes(v)); })() :: Adicionei uma tarefa, mas ela não apareceu na `#lista`. Confira o `mostrar()`.
 ::check (() => { try { const a = JSON.parse(localStorage.getItem('tarefas')); return Array.isArray(a) && a.some(t => String(typeof t === 'object' ? JSON.stringify(t) : t).includes(window.__v)); } catch (e) { return false; } })() :: A tarefa não foi salva. No `salvar()`: `localStorage.setItem("tarefas", JSON.stringify(tarefas));` e chame `salvar()` depois do `push`.
-::after 💾 Seu app agora lembra de tudo! Aperte Testar de novo e veja as tarefas continuarem lá.
+::after Seu app agora lembra de tudo! Aperte Testar de novo e veja as tarefas continuarem lá.
 
 ::lesson site-publicar | Colocando seu site no ar | GitHub Pages, de graça
 ::note
@@ -2233,19 +2232,19 @@ Projeto livre: crie **qualquer** app que você quiser! Ele precisa ter:
     <title>Copos de água</title>
     <style>
         body { font-family: sans-serif; text-align: center; background: #e0f2fe; padding: 20px; }
-        #copos { font-size: 40px; min-height: 50px; }
+        #copos { font-size: 40px; font-weight: bold; }
         button { font-size: 20px; padding: 12px 22px; border: 0; border-radius: 14px; background: #0284c7; color: white; }
     </style>
 </head>
 <body>
-    <h1>💧 Copos de água</h1>
+    <h1> Copos de água</h1>
     <div id="copos"></div>
     <button id="beber">Bebi um copo</button>
 
     <script>
         let copos = Number(localStorage.getItem("copos")) || 0;
         function mostrar() {
-            document.querySelector("#copos").textContent = "🥛".repeat(copos);
+            document.querySelector("#copos").textContent = copos + " copos";
         }
         document.querySelector("#beber").addEventListener("click", () => {
             copos++;
@@ -2261,4 +2260,4 @@ Projeto livre: crie **qualquer** app que você quiser! Ele precisa ter:
 ::need localStorage\.setItem\( :: guarde algo com `localStorage.setItem(...)`.
 ::check document.querySelector('h1') && document.querySelector('h1').textContent.trim() :: Coloque um `<h1>` com o nome do seu app.
 ::check document.querySelector('button') :: Seu app precisa de pelo menos um `<button>`.
-::after 🎓 Você concluiu o curso Criando sites! Agora você sabe criar, deixar bonito, fazer funcionar e publicar seus próprios sites e apps. O limite é a sua imaginação! 🚀
+::after Você concluiu o curso Criando sites! Agora você sabe criar, deixar bonito, fazer funcionar e publicar seus próprios sites e apps. O limite é a sua imaginação!

@@ -188,7 +188,7 @@ print("Olá, mundo!")
 Olá, mundo!
 ::hint Use `print(...)` com o texto entre aspas.
 ::hint Fica assim: `print("Olá, mundo!")`. Cuidado com a vírgula e a exclamação!
-::after Você escreveu seu primeiro programa! 🎉 Todo programador do mundo começou exatamente assim.
+::after Você escreveu seu primeiro programa! Todo programador do mundo começou exatamente assim.
 
 ::lesson py-print | Mostrando várias coisas | Vários prints, números e vírgulas
 ::note
@@ -349,7 +349,7 @@ O que o Python faz com esta linha?
 ( ) Mostra # print("Olá")
 ( ) Dá erro
 ?? Com `#` na frente, a linha inteira vira comentário e é ignorada.
-::ex Conserte o código 🔧
+::ex Conserte o código
 Este código tem **3 erros**. Rode para ver, conserte e faça mostrar:
 ```txt
 Eu gosto de programar
@@ -585,7 +585,7 @@ Quanto dá `print(10 / 4)`?
 (x) 2.5
 ( ) 3
 ?? A barra simples `/` faz a divisão completa, com vírgula (ponto, no Python): 2.5.
-::ex Pizza dividida 🍕
+::ex Pizza dividida
 Uma pizza tem **8 fatias** e **3 amigos** vão dividir igualmente. Usando as variáveis, mostre:
 ```txt
 Cada um come: 2
@@ -1077,23 +1077,23 @@ Par
 ::hint A condição é `n % 2 == 0`.
 ::hint Não esqueça os `:` no fim do `if` e do `else`, e os 4 espaços nas linhas de dentro.
 ::ex Senha secreta
-Peça uma senha. Se for exatamente `dragao123`, mostre `Acesso liberado 🔓`; senão, mostre `Senha errada 🔒`.
+Peça uma senha. Se for exatamente `dragao123`, mostre `Acesso liberado`; senão, mostre `Senha errada`.
 ::code
 
 ::sol
 senha = input("Senha: ")
 if senha == "dragao123":
-    print("Acesso liberado 🔓")
+    print("Acesso liberado")
 else:
-    print("Senha errada 🔒")
+    print("Senha errada")
 ::test
 in: dragao123
 out:
-Acesso liberado 🔓
+Acesso liberado
 ::test
 in: 123
 out:
-Senha errada 🔒
+Senha errada
 ::hint Compare textos com `==` e aspas: `if senha == "dragao123":`
 
 ::lesson py-elif | Várias opções com elif | Quando tem mais de 2 caminhos
@@ -1255,7 +1255,7 @@ Quanto dá `False or True`?
 (x) True
 ( ) False
 ?? Com `or`, basta um lado ser verdadeiro.
-::ex Entrada no cinema 🎬
+::ex Entrada no cinema
 Peça a **idade** e se a pessoa está **acompanhada** de um adulto (`s` ou `n`).
 
 Pode entrar (`Pode entrar`) se tiver **14 anos ou mais**, **ou** se estiver acompanhada (`s`). Senão: `Não pode entrar`.
@@ -1594,13 +1594,13 @@ out:
 ::hint `for i in range(1, 11):`
 ::hint Dentro: `print(f"{n} x {i} = {n * i}")`
 ::ex Contagem regressiva
-Use `for` com `range` de passo negativo para mostrar 10, 9, 8... até 1, e depois `Decolar! 🚀`.
+Use `for` com `range` de passo negativo para mostrar 10, 9, 8... até 1, e depois `Decolar!`.
 ::code
 
 ::sol
 for i in range(10, 0, -1):
     print(i)
-print("Decolar! 🚀")
+print("Decolar!")
 ::out
 10
 9
@@ -1612,7 +1612,7 @@ print("Decolar! 🚀")
 3
 2
 1
-Decolar! 🚀
+Decolar!
 ::need range\(\s*10\s*,\s*0\s*,\s*-1\s*\) :: use `range(10, 0, -1)`.
 
 ::lesson py-acum | Contadores e acumuladores | Somando dentro do loop
@@ -2216,7 +2216,7 @@ Quanto é `"PYTHON"[1:3]`?
 ( ) YTH
 ( ) PY
 ?? Posições 1 e 2: Y e T. A posição 3 não entra.
-::ex Pódio 🏆
+::ex Pódio
 Com a lista de pontos, ordene do **maior para o menor** e mostre só os **3 primeiros** (o pódio).
 ::code
 pontos = [45, 90, 12, 77, 63, 88]
@@ -2558,7 +2558,7 @@ Vamos montar o caixa de uma loja:
 - `frete(valor)`: grátis a partir de 150; senão custa 15.
 ::exp 🧑‍🏫 Dividir para conquistar
 Programas grandes são feitos de **funções pequenas**, cada uma com **um trabalho**. Teste **uma de cada vez**: se cada pecinha funciona, o conjunto funciona.
-::ex Caixa da loja 🛒
+::ex Caixa da loja
 Crie as 3 funções descritas acima. Os testes chamam cada uma.
 
 - `subtotal([20, 30])` → `50`
@@ -3221,7 +3221,7 @@ O que é `self` dentro de uma classe?
 ( ) O nome da classe
 ( ) Um tipo de loop
 ?? `self` aponta para o objeto, por isso `self.nome` é o nome daquele objeto específico.
-::ex Conta bancária 🏦
+::ex Conta bancária
 Crie a classe `Conta` com:
 - `__init__(self, dono)`: guarda o `dono` e começa com `saldo` 0.
 - `depositar(self, valor)`: soma no saldo.
@@ -3773,4 +3773,4 @@ Leo: 4.00 - Reprovado
 ::hint `media`: se a lista estiver vazia (`if not self.notas:`) retorne 0; senão `sum / len`.
 ::hint No relatório use `sorted(alunos, key=lambda a: a.media(), reverse=True)`.
 ::hint Para mostrar com 2 casas: `f"{a.nome}: {a.media():.2f} - {a.situacao()}"`.
-::after 🎓 Você terminou o curso de Python! Agora você sabe o que muitos programadores profissionais usam todos os dias. Continue criando projetos no editor livre!
+::after Você terminou o curso de Python! Agora você sabe o que muitos programadores profissionais usam todos os dias. Continue criando projetos no editor livre!

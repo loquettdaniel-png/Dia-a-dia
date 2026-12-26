@@ -167,7 +167,7 @@ console.log("Olá, mundo!");
 Olá, mundo!
 ::hint Use `console.log("...")`.
 ::hint `console.log("Olá, mundo!");`
-::after Seu primeiro programa em JavaScript! 🎉
+::after Seu primeiro programa em JavaScript!
 
 ::lesson js-log | Mostrando várias coisas | Vários logs, números e vírgulas
 ::note
@@ -327,7 +327,7 @@ O que acontece com `// console.log("A");`?
 (x) Nada, é comentário
 ( ) Dá erro
 ?? Com `//` na frente, a linha é ignorada.
-::ex Conserte o código 🔧
+::ex Conserte o código
 Conserte os erros para mostrar:
 ```txt
 Eu gosto de programar
@@ -557,7 +557,7 @@ Quanto dá `console.log(20 % 6);`?
 (x) 2
 ( ) 3.33
 ?? 20 dividido por 6 dá 3 e sobram 2.
-::ex Pizza dividida 🍕
+::ex Pizza dividida
 São **8 fatias** e **3 amigos**. Mostre quantas cada um come (inteiro, use `Math.floor`) e quantas sobram (use `%`):
 ```txt
 Cada um come: 2
@@ -1025,24 +1025,24 @@ out:
 ::need if\s*\( :: use um `if`.
 ::hint A condição é `n % 2 === 0`.
 ::ex Senha secreta
-Se a senha digitada for `dragao123`, mostre `Acesso liberado 🔓`; senão, `Senha errada 🔒`.
+Se a senha digitada for `dragao123`, mostre `Acesso liberado`; senão, `Senha errada`.
 ::code
 
 ::sol
 const senha = prompt("Senha:");
 if (senha === "dragao123") {
-    console.log("Acesso liberado 🔓");
+    console.log("Acesso liberado");
 } else {
-    console.log("Senha errada 🔒");
+    console.log("Senha errada");
 }
 ::test
 in: dragao123
 out:
-Acesso liberado 🔓
+Acesso liberado
 ::test
 in: abc
 out:
-Senha errada 🔒
+Senha errada
 
 ::lesson js-elseif | else if e switch | Vários caminhos
 ::note
@@ -1243,7 +1243,7 @@ Quanto dá `true && false`?
 ( ) true
 (x) false
 ?? Com `&&` os dois precisam ser verdadeiros.
-::ex Cinema 🎬
+::ex Cinema
 Peça a idade e se está acompanhado (`s` ou `n`). Mostre `Pode entrar` se tiver 14+ **ou** estiver acompanhado; senão `Não pode entrar`.
 ::code
 const idade = Number(prompt("Idade:"));
@@ -1535,14 +1535,14 @@ out:
 3 x 10 = 30
 ::need for\s*\( :: use `for`.
 ::ex Contagem regressiva
-Mostre 10, 9, ... 1 com `for` e depois `Decolar! 🚀`.
+Mostre 10, 9, ... 1 com `for` e depois `Decolar!`.
 ::code
 
 ::sol
 for (let i = 10; i >= 1; i--) {
     console.log(i);
 }
-console.log("Decolar! 🚀");
+console.log("Decolar!");
 ::out
 10
 9
@@ -1554,7 +1554,7 @@ console.log("Decolar! 🚀");
 3
 2
 1
-Decolar! 🚀
+Decolar!
 ::need for\s*\( :: use `for`.
 
 ::lesson js-acum | Contadores e acumuladores | Somando no loop
@@ -2107,7 +2107,7 @@ O que dá `[1, 2, 3].join("+")`?
 (x) "1+2+3"
 ( ) [1+2+3]
 ?? join junta os itens num texto, usando o separador.
-::ex Pódio 🏆
+::ex Pódio
 Ordene do maior para o menor e mostre os 3 primeiros com `join(", ")`: `90, 88, 77`
 ::code
 const pontos = [45, 90, 12, 77, 63, 88];
@@ -2404,7 +2404,7 @@ Depois, juntar fica fácil:
 const total = frete(...) + desconto(subtotal(precos));
 ```
 > Teste **uma função de cada vez**. Se cada pecinha funciona, o conjunto funciona.
-::ex Caixa 🛒
+::ex Caixa
 Crie as 3 funções.
 ::code
 function subtotal(precos) {
@@ -2974,7 +2974,7 @@ bob.latir();
 - `this` quer dizer **"este objeto aqui"**. `this.nome = nome` lê: **"o nome DESTE cachorro recebe o nome que me mandaram"**.
 
 Quando o Rex late, `this` é o Rex. Quando o Bob late, `this` é o Bob.
-::ex Conta bancária 🏦
+::ex Conta bancária
 Crie a classe `Conta` com `constructor(dono)` (saldo começa 0), `depositar(valor)` e `sacar(valor)` (retorna `true` se conseguiu, `false` se não tinha saldo).
 ::code
 class Conta {
@@ -3102,7 +3102,7 @@ console.log("B");
 (x) B, A
 ( ) Só B
 ?? Mesmo com 0 ms, o setTimeout roda só depois que o código atual termina.
-::ex Semáforo 🚦
+::ex Semáforo
 Crie a função `async function semaforo()` que mostra `Verde`, espera 200ms, `Amarelo`, espera 100ms, `Vermelho`. Depois chame `semaforo()`.
 ::code
 const espera = ms => new Promise(r => setTimeout(r, ms));
@@ -3557,7 +3557,7 @@ tela.addEventListener("pointermove", e => {
 });
 ::need addEventListener\(\s*["']pointermove["'] :: use `tela.addEventListener("pointermove", ...)`.
 ::need offsetX :: use `e.offsetX` e `e.offsetY` para saber onde está o dedo.
-::after Agora abra no editor livre (aba 🌐 Página) e invente cores, tamanhos e uma borracha!
+::after Agora abra no editor livre (aba Código → Tela) e invente cores, tamanhos e uma borracha!
 
 ::lesson js-final | Projeto final: Jogo de pegar | Um jogo completo! | proj
 ::note
@@ -3581,7 +3581,7 @@ Quase todo jogo, do mais simples ao mais famoso, tem as mesmas partes:
 5. **Loop:** `requestAnimationFrame` chama tudo de novo, 60 vezes por segundo.
 
 Se você entender essas 5 partes, consegue fazer qualquer jogo 2D!
-::ex Pegue as frutas 🍎
+::ex Pegue as frutas
 Complete o jogo:
 - Na função `atualizar`, faça cada fruta descer (`f.y += f.v`).
 - Se a fruta encostar na cesta (`f.y > 290 && Math.abs(f.x - cesta) < 45`), remova e some 1 em `pontos`.
@@ -3605,10 +3605,11 @@ function atualizar() {
 function desenhar() {
     ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 320, 320);
     ctx.font = "28px sans-serif";
-    for (const f of frutas) ctx.fillText("🍎", f.x - 14, f.y);
+    ctx.fillStyle = "red";
+    for (const f of frutas) { ctx.beginPath(); ctx.arc(f.x, f.y - 10, 12, 0, Math.PI * 2); ctx.fill(); }
     ctx.fillStyle = "#f59e0b"; ctx.fillRect(cesta - 40, 296, 80, 16);
     ctx.fillStyle = "white"; ctx.font = "18px sans-serif";
-    ctx.fillText(`Pontos: ${pontos}   Vidas: ${"❤️".repeat(vidas)}`, 10, 24);
+    ctx.fillText(`Pontos: ${pontos}   Vidas: ${vidas}`, 10, 24);
 }
 
 function quadro() {
@@ -3643,10 +3644,11 @@ function atualizar() {
 function desenhar() {
     ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 320, 320);
     ctx.font = "28px sans-serif";
-    for (const f of frutas) ctx.fillText("🍎", f.x - 14, f.y);
+    ctx.fillStyle = "red";
+    for (const f of frutas) { ctx.beginPath(); ctx.arc(f.x, f.y - 10, 12, 0, Math.PI * 2); ctx.fill(); }
     ctx.fillStyle = "#f59e0b"; ctx.fillRect(cesta - 40, 296, 80, 16);
     ctx.fillStyle = "white"; ctx.font = "18px sans-serif";
-    ctx.fillText(`Pontos: ${pontos}   Vidas: ${"❤️".repeat(vidas)}`, 10, 24);
+    ctx.fillText(`Pontos: ${pontos}   Vidas: ${vidas}`, 10, 24);
 }
 
 function quadro() {
@@ -3666,4 +3668,4 @@ quadro();
 ::need GAME OVER :: mostre `GAME OVER` quando as vidas acabarem.
 ::hint Para remover itens de uma lista enquanto percorre, ande **de trás para frente**: `for (let i = frutas.length - 1; i >= 0; i--)` e use `frutas.splice(i, 1)`.
 ::hint Para parar o jogo, no `quadro()` verifique `if (vidas <= 0)`, desenhe o texto e dê `return` antes do `requestAnimationFrame`.
-::after 🎓 Você fez um jogo de verdade e terminou o curso de JavaScript! Abra no editor livre e invente: frutas que valem mais, velocidade aumentando, recorde...
+::after Você fez um jogo de verdade e terminou o curso de JavaScript! Abra no editor livre e invente: frutas que valem mais, velocidade aumentando, recorde...
