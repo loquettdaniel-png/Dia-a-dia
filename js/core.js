@@ -66,6 +66,8 @@
         case 'hint': (step.hint = step.hint || []).push(rest); break;
         case 'need': case 'ban': { const i = rest.indexOf(' :: '); (step[d] = step[d] || []).push([rest.slice(0, i).trim(), rest.slice(i + 4).trim()]); break; }
         case 'web': step.web = true; break;
+        case 'html': step.html = true; break;
+        case 'check': { const i = rest.lastIndexOf(' :: '); (step.checks = step.checks || []).push([rest.slice(0, i).trim(), rest.slice(i + 4).trim()]); break; }
         case 'free': step.free = true; break;
         case 'after': step.after = rest; break;
         case 'why': step.solWhy = rest; break;
@@ -76,7 +78,7 @@
     if (!C.tests) C.modules.forEach(mo => mo.lessons.forEach(l => l.steps.forEach(st => { if (st.ex != null && st.out != null && st.tests) st.tests.unshift({ in: st.in || [], out: st.out }); })));
     return C;
   }
-  const ready = Promise.all(['py', 'js', 'lua'].map(id => fetch(`content/${id}.txt`).then(r => r.text()))).then(ts => ts.forEach(t => course(parseCourse(t))));
+  const ready = Promise.all(['py', 'js', 'lua', 'site'].map(id => fetch(`content/${id}.txt`).then(r => r.text()))).then(ts => ts.forEach(t => course(parseCourse(t))));
 
   /* --- XP, nível, sequência --- */
   const lvlOf = xp => Math.floor(Math.sqrt(xp / 60)) + 1;
@@ -172,7 +174,7 @@
         while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]); i++;
         const code = buf.join('\n'), id = 'b' + (++blockId); BLOCKS[id] = { code, lang: bl, input: (flags.find(f => f.startsWith('in=')) || '').slice(3).split('|').filter(Boolean) };
         const can = ['js', 'py', 'lua', 'web', 'html'].includes(bl) && !flags.includes('norun');
-        const name = { js: 'JavaScript', py: 'Python', lua: 'Lua', web: 'JavaScript (página)', html: 'HTML', txt: 'Saída', roblox: 'Lua · Roblox Studio' }[bl] || bl;
+        const name = { js: 'JavaScript', py: 'Python', lua: 'Lua', web: 'JavaScript (página)', html: 'Página (HTML · CSS · JS)', txt: 'Saída', roblox: 'Lua · Roblox Studio' }[bl] || bl;
         h += `<div class="cblock" data-b="${id}"><div class="ch"><span class="dot"></span>${name}<span class="sp"></span>${can ? `<button class="cp" data-cb="try">✏️ Editar</button><button class="run" data-cb="run">▶ Rodar</button>` : `<button class="cp" data-cb="copy">Copiar</button>`}</div><pre>${bl === 'txt' ? esc(code) : CodeEd.hl(code, bl === 'web' ? 'js' : bl === 'roblox' ? 'lua' : bl)}</pre><div class="outw" hidden></div></div>`;
         continue;
       }

@@ -155,9 +155,23 @@
   }
 
   /* --- página web (HTML/JS com tela) --- */
-  function webDoc(code, isHtml) {
-    const pre = `<meta name=viewport content="width=device-width,initial-scale=1"><style>html,body{margin:0;font-family:system-ui,sans-serif;background:#fff;color:#111}#tela{display:block;margin:0 auto;background:#111;touch-action:none;max-width:100%}#saida{padding:8px 12px;font:14px/1.5 monospace;white-space:pre-wrap}</style><script>(function(){const P=(t,s)=>parent.postMessage({sc:1,t,s},'*');const f=a=>a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ');console.log=(...a)=>P('o',f(a));console.error=(...a)=>P('e',f(a));window.onerror=(m,u,l)=>{P('err',JSON.stringify({msg:String(m).replace(/^Uncaught \\w+: /,''),line:l}));};window.alert=m=>P('o',String(m));})();<\/script>`;
-    if (isHtml) return pre + code;
+  // guarda o localStorage das páginas (a página roda isolada e não pode usar o de verdade)
+  const LSK = 'studycode-sites';
+  addEventListener('message', e => { const d = e.data; if (d && d.sc && d.t === 'ls') { try { localStorage.setItem(LSK, d.s); } catch (er) {} } });
+  function webDoc(code, isHtml, checks) {
+    let lsd = '{}'; try { lsd = localStorage.getItem(LSK) || '{}'; } catch (e) {}
+    const shim = `const D=${lsd.replace(/</g, '\\u003c')};const ls={getItem:k=>Object.prototype.hasOwnProperty.call(D,k)?D[k]:null,setItem:(k,v)=>{D[k]=String(v);P('ls',JSON.stringify(D));},removeItem:k=>{delete D[k];P('ls',JSON.stringify(D));},clear:()=>{for(const k in D)delete D[k];P('ls','{}');},key:i=>Object.keys(D)[i]??null,get length(){return Object.keys(D).length;}};try{Object.defineProperty(window,'localStorage',{value:ls,configurable:true});}catch(e){}`;
+    const chk = checks && checks.length ? `addEventListener('load',()=>setTimeout(()=>{const C=${JSON.stringify(checks.map(c => c[0])).replace(/</g, '\\u003c')};const r=[];for(const c of C){let v=false;try{v=!!(0,eval)(c);}catch(e){v=false;}r.push(v);}P('chk',JSON.stringify(r));},350));` : '';
+    const base = isHtml ? '' : `html,body{margin:0;font-family:system-ui,sans-serif;background:#fff;color:#111}#tela{display:block;margin:0 auto;background:#111;touch-action:none;max-width:100%}#saida{padding:8px 12px;font:14px/1.5 monospace;white-space:pre-wrap}`;
+    const pre = `<meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><style>${base}</style><script>(function(){const P=(t,s)=>parent.postMessage({sc:1,t,s},'*');${shim}${chk}const f=a=>a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ');console.log=(...a)=>P('o',f(a));console.error=(...a)=>P('e',f(a));window.onerror=(m,u,l)=>{P('err',JSON.stringify({msg:String(m).replace(/^Uncaught \\w+: /,''),line:l}));};window.alert=m=>P('o',String(m));})();<\/script>`;
+    if (isHtml) {
+      // coloca o "ajudante" dentro do <head>, para a página continuar no modo certo (com <!DOCTYPE html>)
+      let m = code.match(/<head\b[^>]*>/i) || code.match(/<html\b[^>]*>/i);
+      if (m) return code.slice(0, m.index + m[0].length) + pre + code.slice(m.index + m[0].length);
+      m = code.match(/<!DOCTYPE[^>]*>/i);
+      if (m) return code.slice(0, m.index + m[0].length) + pre + code.slice(m.index + m[0].length);
+      return '<!DOCTYPE html>' + pre + code;
+    }
     return pre + `<canvas id="tela" width="320" height="320"></canvas><div id="saida"></div><script>${code.replace(/<\/script/gi, '<\\/script')}<\/script>`;
   }
 

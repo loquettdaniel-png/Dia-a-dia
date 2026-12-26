@@ -4,7 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const V = $('#view'), LAYER = $('#layer');
   const S = () => SC.S;
-  const LOGO = { js: 'icons/js.svg', py: 'icons/py.svg', lua: 'icons/lua.svg' };
+  const LOGO = { js: 'icons/js.svg', py: 'icons/py.svg', lua: 'icons/lua.svg', site: 'icons/site.svg' };
   let tab = 'home', trCourse = null, pgEd = null, lessonState = null;
   SC.applyCfg();
 
@@ -208,9 +208,9 @@
   }
 
   /* --- exercício --- */
-  const stripCom = (code, lang) => lang === 'py' ? code.replace(/#.*$/gm, '') : lang === 'lua' ? code.replace(/--\[\[[\s\S]*?\]\]|--.*$/gm, '') : code.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+  const stripCom = (code, lang) => lang === 'html' ? code.replace(/<!--[\s\S]*?-->/g, '') : lang === 'py' ? code.replace(/#.*$/gm, '') : lang === 'lua' ? code.replace(/--\[\[[\s\S]*?\]\]|--.*$/gm, '') : code.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
   function renderEx(s) {
-    const L = lessonState, lang = s.web ? 'web' : L.l.course, edLang = s.web ? 'js' : lang;
+    const L = lessonState, lang = s.html ? 'html' : s.web ? 'web' : L.l.course, edLang = s.web ? 'js' : lang;
     const saved = S().ex[s.key] && S().ex[s.key].code;
     const tests = s.tests || [{ in: s.in || [], out: s.out }];
     const ins = tests[0].in || [];
@@ -218,7 +218,7 @@
       <div id="edh"></div>
       <div class="exbtns"><button class="btn sm ghost" id="eHint">💡 Dica${s.hint ? ` (${s.hint.length})` : ''}</button><button class="btn sm ghost" id="eRun">▶ Testar</button><button class="btn sm ghost" id="eSol" hidden>👀 Ver solução</button><button class="btn sm ghost" id="eReset" title="Voltar ao código inicial">↺</button></div>
       <div id="eHints"></div><div id="eOut"></div>`, `<button class="btn c" id="lC">✅ Verificar</button>`);
-    const ed = new CodeEd.Editor($('#edh'), { lang: edLang, code: saved != null && !L.daily ? saved : (s.code || ''), label: s.web ? 'JavaScript (com tela)' : undefined, minLines: Math.max(4, (s.code || '').split('\n').length + 2), onChange: v => { (S().ex[s.key] = S().ex[s.key] || {}).code = v; SC.save(); }, onRun: () => verify(), runLabel: '✅ Verificar' });
+    const ed = new CodeEd.Editor($('#edh'), { lang: edLang, code: saved != null && !L.daily ? saved : (s.code || ''), label: s.web ? 'JavaScript (com tela)' : undefined, minLines: Math.max(s.html ? 8 : 4, (s.code || '').split('\n').length + 2), onChange: v => { (S().ex[s.key] = S().ex[s.key] || {}).code = v; SC.save(); }, onRun: () => verify(), runLabel: '✅ Verificar' });
     let hintN = 0, fails = 0, usedSol = false, solved = false, sawErr = false;
     $('#eHint').onclick = () => {
       const hs = s.hint || ['Releia o enunciado com calma e compare com o exemplo da explicação.'];
@@ -237,7 +237,7 @@
 
     async function runOnce() {
       const code = ed.value; $('#eOut').innerHTML = outCard('Rodando…', true);
-      if (s.web) return runWeb(code, false);
+      if (s.web || s.html) return runWeb(code, false);
       const r = await Runner.run(lang, code, ins.slice(), null);
       showRun(r, code, ins);
     }
@@ -247,13 +247,14 @@
     }
     function runWeb(code, checking) {
       return new Promise(res => {
-        const errs = [], outs = [];
-        $('#eOut').innerHTML = `<div class="outcard"><div class="oh">🖥️ Tela</div><iframe class="webframe" sandbox="allow-scripts" title="Resultado"></iframe><div class="out" id="wOut"></div></div>`;
+        const errs = [], outs = []; let chk = null, done = false;
+        $('#eOut').innerHTML = `<div class="outcard"><div class="oh">🖥️ ${s.html ? 'Seu site' : 'Tela'}</div><iframe class="webframe${s.html ? ' page' : ''}" sandbox="allow-scripts" title="Resultado"></iframe><div class="out" id="wOut"></div></div>`;
         const fr = $('#eOut iframe');
-        const h = e => { if (e.source !== fr.contentWindow || !e.data || !e.data.sc) return; if (e.data.t === 'err') errs.push(JSON.parse(e.data.s)); else outs.push([e.data.t, e.data.s]); $('#wOut').innerHTML = outs.map(([t, x]) => `<div class="${t}">${esc(x)}</div>`).join(''); };
+        const fin = () => { if (done) return; done = true; removeEventListener('message', h); if (errs.length) { const e = Runner.explain('js', { kind: 'Error', msg: errs[0].msg, line: 0 }, code.replace(/^[\s\S]*<script[^>]*>/i, '')); $('#eOut').insertAdjacentHTML('beforeend', teach(e)); } res({ ok: !errs.length, errs, outs, chk }); };
+        const h = e => { if (e.source !== fr.contentWindow || !e.data || !e.data.sc) return; if (e.data.t === 'err') errs.push(JSON.parse(e.data.s)); else if (e.data.t === 'chk') { chk = JSON.parse(e.data.s); if (checking) setTimeout(fin, 50); return; } else if (e.data.t === 'ls') return; else outs.push([e.data.t, e.data.s]); const w = $('#wOut'); if (w) w.innerHTML = outs.map(([t, x]) => `<div class="${t}">${esc(x)}</div>`).join(''); };
         addEventListener('message', h);
-        fr.srcdoc = Runner.webDoc(code);
-        setTimeout(() => { removeEventListener('message', h); if (errs.length) { const e = Runner.explain('js', { kind: 'Error', msg: errs[0].msg, line: 0 }, code); $('#eOut').insertAdjacentHTML('beforeend', teach(e)); } res({ ok: !errs.length, errs, outs }); }, checking ? 1400 : 1200);
+        fr.srcdoc = Runner.webDoc(code, !!s.html, checking && s.html ? (s.checks || []) : null);
+        setTimeout(fin, checking ? (s.html && s.checks ? 3000 : 1400) : 1200);
         // continua ouvindo saídas para animações, sem corrigir
       });
     }
@@ -261,13 +262,17 @@
       if (solved) return;
       const code = ed.value; CodeEd.hideKeybar(); ed.ta.blur();
       const c = stripCom(code, s.web ? 'js' : lang);
+      if (s.html && !/<[a-z]/i.test(c)) { setFoot('bad', `<div class="e">✍️</div><div>Escreva o código do seu site no editor primeiro.</div>`); return; }
       if (!c.trim()) { setFoot('bad', `<div class="e">✍️</div><div>Escreva seu código no editor primeiro.</div>`); return; }
       for (const [re, msg] of (s.need || [])) if (!new RegExp(re, 'm').test(c)) return fail(`<div class="e">🧑‍🏫</div><div>Quase! ${SC.inline(msg)}</div>`, null);
       for (const [re, msg] of (s.ban || [])) if (new RegExp(re, 'm').test(c)) return fail(`<div class="e">🧑‍🏫</div><div>Opa! ${SC.inline(msg)}</div>`, null);
       $('#lC').disabled = true; $('#lC').innerHTML = '<span class="spin"></span> Corrigindo…';
       if (lang === 'py' && Runner.pyState !== 'ready') $('#eOut').innerHTML = outCard('🐍 Preparando o Python (só demora na primeira vez)…', true);
       let ok = true, info = '';
-      if (s.web) {
+      if (s.html) {
+        const r = await runWeb(code, true); ok = r.ok; if (!ok) info = 'Deu erro no JavaScript da página. Veja a explicação abaixo.';
+        if (ok && s.checks) { if (!r.chk) { ok = false; info = 'A página demorou demais para abrir. Confira se não tem um loop infinito.'; } else { const i = r.chk.indexOf(false); if (i >= 0) { ok = false; info = SC.inline(s.checks[i][1]); } } }
+      } else if (s.web) {
         const r = await runWeb(code, true); ok = r.ok; if (!ok) info = 'Deu erro na página. Veja a explicação abaixo.';
         if (ok && s.webOut) { const got = r.outs.filter(o => o[0] === 'o').map(o => o[1]).join('\n'); const cm = Runner.compare(got, s.webOut); if (!cm.ok) { ok = false; info = 'A saída não ficou igual à esperada.'; } }
       } else {
@@ -303,7 +308,8 @@
       SC.sound('ok'); SC.save();
       setFoot('good', `<div class="e">${firstTry ? '💎' : '🎉'}</div><div>${firstTry ? 'De primeira! Incrível!' : usedSol ? 'Agora você conhece uma solução.' : 'Conseguiu! Muito bem!'}${g ? ` +${g} XP` : ''}${s.after ? `<div class="why">${SC.inline(s.after)}</div>` : ''}</div>`, `<button class="btn ok" id="lC">Continuar</button>`);
       $('#lC').onclick = () => nextStep();
-      if (!s.web) { const okHtml = `<div class="teach good"><div class="av">✅</div><div class="tx"><div class="tt">Todos os testes passaram</div><p>${tests.length > 1 ? `Testei ${tests.length} vezes com valores diferentes e deu certo em todas.` : 'O resultado ficou igualzinho ao esperado.'}</p></div></div>`; $('#eOut').insertAdjacentHTML('afterbegin', okHtml); }
+      if (s.html) $('#eOut').insertAdjacentHTML('afterbegin', `<div class="teach good"><div class="av">✅</div><div class="tx"><div class="tt">Seu site passou na correção</div><p>Conferi tudo o que o exercício pedia. Mexa à vontade na página aqui embaixo!</p></div></div>`);
+      if (!s.web && !s.html) { const okHtml = `<div class="teach good"><div class="av">✅</div><div class="tx"><div class="tt">Todos os testes passaram</div><p>${tests.length > 1 ? `Testei ${tests.length} vezes com valores diferentes e deu certo em todas.` : 'O resultado ficou igualzinho ao esperado.'}</p></div></div>`; $('#eOut').insertAdjacentHTML('afterbegin', okHtml); }
     }
     function fail(html) {
       fails++; L.wrong++; SC.sound('bad'); S().mistakes[s.key] = (S().mistakes[s.key] || 0) + 1; SC.save();
@@ -328,7 +334,7 @@
         if (k === 'copy') { navigator.clipboard && navigator.clipboard.writeText(B.code); SC.toast('📋 Copiado'); return; }
         if (k === 'try') { openPlay(B.lang === 'web' ? 'web' : B.lang, B.code, B.input); return; }
         const ow = cb.querySelector('.outw'); ow.hidden = false;
-        if (B.lang === 'web' || B.lang === 'html') { ow.innerHTML = `<iframe class="webframe" sandbox="allow-scripts" title="Resultado"></iframe>`; ow.firstChild.srcdoc = Runner.webDoc(B.code, B.lang === 'html'); return; }
+        if (B.lang === 'web' || B.lang === 'html') { ow.innerHTML = `<iframe class="webframe${B.lang === 'html' ? ' page' : ''}" sandbox="allow-scripts allow-modals" title="Resultado"></iframe>`; ow.firstChild.srcdoc = Runner.webDoc(B.code, B.lang === 'html'); return; }
         ow.innerHTML = `<div class="out"><span class="spin"></span>${B.lang === 'py' && Runner.pyState !== 'ready' ? ' <span class="mu">Preparando o Python…</span>' : ''}</div>`;
         const r = await Runner.run(B.lang, B.code, B.input.slice());
         ow.innerHTML = `<div class="out">${r.out.map(([t, x]) => `<div class="${t}">${esc(x) || '&nbsp;'}</div>`).join('') || '<div class="empty">(sem saída)</div>'}</div>` + (r.ok ? '' : teach(Runner.explain(B.lang, r.err, B.code)));
@@ -342,7 +348,7 @@
       const ed = new CodeEd.Editor($('#ppEd', sh), { lang: L, code, minLines: 4, label: lang === 'web' ? 'JavaScript (com tela)' : undefined, onRun: () => go2() });
       const go2 = async () => {
         CodeEd.hideKeybar();
-        if (lang === 'web') { $('#ppOut', sh).innerHTML = `<div class="outcard"><iframe class="webframe" sandbox="allow-scripts"></iframe></div>`; $('#ppOut iframe', sh).srcdoc = Runner.webDoc(ed.value); return; }
+        if (lang === 'web' || lang === 'html') { $('#ppOut', sh).innerHTML = `<div class="outcard"><iframe class="webframe${lang === 'html' ? ' page' : ''}" sandbox="allow-scripts allow-modals"></iframe></div>`; $('#ppOut iframe', sh).srcdoc = Runner.webDoc(ed.value, lang === 'html'); return; }
         $('#ppOut', sh).innerHTML = outCard('Rodando…', true);
         const inp = ($('#ppInT', sh).value || '').split('\n').filter((x, i, a) => x !== '' || i < a.length - 1);
         const r = await Runner.run(L, ed.value, inp);
@@ -350,7 +356,7 @@
         if (!r.ok) ed.markError(r.err.line); if (!r.ok && r.err.kind === 'SemEntrada') $('#ppIn', sh).hidden = false;
       };
       $('#ppRun', sh).onclick = go2;
-      $('#ppOpen', sh).onclick = () => { const s = S(); s.pg.lang = lang; s.pg.code[lang] = ed.value; SC.save(); closeSheet(true); if (lessonState) { SC.toast('Salvei no editor livre. Abra depois na aba Código.'); } else go('code'); };
+      $('#ppOpen', sh).onclick = () => { const s = S(); if (lang === 'html') lang = 'site'; s.pg.lang = lang; s.pg.code[lang] = ed.value; SC.save(); closeSheet(true); if (lessonState) { SC.toast('Salvei no editor livre. Abra depois na aba Código.'); } else go('code'); };
     });
   }
 
@@ -377,7 +383,7 @@
   /* --- desafio do dia --- */
   function daily() {
     const s = S();
-    const pool = []; SC.ORDER.forEach(c => course(c).all.forEach(l => { if (s.done[l.id]) l.steps.forEach(st => { if ((st.ex != null && !st.web && !st.proj) || st.quiz != null) pool.push(st); }); }));
+    const pool = []; SC.ORDER.forEach(c => course(c).all.forEach(l => { if (s.done[l.id]) l.steps.forEach(st => { if ((st.ex != null && !st.web && !st.html && !st.proj) || st.quiz != null) pool.push(st); }); }));
     if (!pool.length) { const c = course(s.last || s.first); c.all[0].steps.forEach(st => { if (st.quiz != null || st.ex != null) pool.push(st); }); }
     if (!pool.length) return;
     let seed = [...SC.today()].reduce((a, ch) => a * 31 + ch.charCodeAt(0) >>> 0, 7);
@@ -390,28 +396,34 @@
 
   /* ================= CÓDIGO (editor livre) ================= */
   const EXAMPLES = {
+    site: [["Página em branco", "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Meu site</title>\n    <style>\n        body {\n            font-family: sans-serif;\n            background: #f4f4f8;\n            color: #222;\n            padding: 20px;\n        }\n        h1 {\n            color: #7c3aed;\n        }\n    </style>\n</head>\n<body>\n    <h1>Meu primeiro site 🚀</h1>\n    <p>Mude este texto e aperte Rodar!</p>\n\n    <script>\n        console.log(\"O site abriu!\");\n    </script>\n</body>\n</html>"], ["Cartão de perfil", "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Meu perfil</title>\n    <style>\n        body {\n            font-family: sans-serif;\n            background: linear-gradient(135deg, #7c3aed, #ec4899);\n            min-height: 100vh;\n            margin: 0;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n        }\n        .cartao {\n            background: white;\n            padding: 24px;\n            border-radius: 20px;\n            text-align: center;\n            width: 260px;\n            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);\n        }\n        .foto {\n            font-size: 64px;\n        }\n        .tag {\n            display: inline-block;\n            background: #ede9fe;\n            color: #6d28d9;\n            padding: 4px 10px;\n            border-radius: 99px;\n            margin: 3px;\n            font-size: 14px;\n        }\n    </style>\n</head>\n<body>\n    <div class=\"cartao\">\n        <div class=\"foto\">🐲</div>\n        <h1>Daniel</h1>\n        <p>Estou aprendendo a programar!</p>\n        <span class=\"tag\">JavaScript</span>\n        <span class=\"tag\">Python</span>\n        <span class=\"tag\">Jogos</span>\n    </div>\n</body>\n</html>"], ["Contador com botões", "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Contador</title>\n    <style>\n        body { font-family: sans-serif; text-align: center; padding: 30px; }\n        #numero { font-size: 80px; font-weight: bold; color: #7c3aed; }\n        button { font-size: 24px; padding: 12px 24px; border: 0; border-radius: 14px; margin: 6px; color: white; }\n        #mais { background: #22c55e; }\n        #menos { background: #ef4444; }\n    </style>\n</head>\n<body>\n    <h1>Contador</h1>\n    <div id=\"numero\">0</div>\n    <button id=\"menos\">− 1</button>\n    <button id=\"mais\">+ 1</button>\n\n    <script>\n        let total = 0;\n        const numero = document.querySelector(\"#numero\");\n        document.querySelector(\"#mais\").addEventListener(\"click\", () => {\n            total++;\n            numero.textContent = total;\n        });\n        document.querySelector(\"#menos\").addEventListener(\"click\", () => {\n            total--;\n            numero.textContent = total;\n        });\n    </script>\n</body>\n</html>"], ["Lista de tarefas (salva sozinha)", "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Minhas tarefas</title>\n    <style>\n        body { font-family: sans-serif; background: #0f172a; color: white; padding: 20px; }\n        .linha { display: flex; gap: 8px; }\n        input { flex: 1; font-size: 18px; padding: 10px; border-radius: 10px; border: 0; }\n        button { font-size: 18px; padding: 10px 16px; border: 0; border-radius: 10px; background: #8b5cf6; color: white; }\n        li { background: #1e293b; margin: 8px 0; padding: 12px; border-radius: 10px; list-style: none; }\n        li.feita { text-decoration: line-through; opacity: 0.5; }\n        ul { padding: 0; }\n    </style>\n</head>\n<body>\n    <h1>✅ Minhas tarefas</h1>\n    <div class=\"linha\">\n        <input id=\"texto\" placeholder=\"Nova tarefa...\">\n        <button id=\"add\">Adicionar</button>\n    </div>\n    <ul id=\"lista\"></ul>\n\n    <script>\n        let tarefas = JSON.parse(localStorage.getItem(\"minhas-tarefas\")) || [];\n        const lista = document.querySelector(\"#lista\");\n        const texto = document.querySelector(\"#texto\");\n\n        function salvar() {\n            localStorage.setItem(\"minhas-tarefas\", JSON.stringify(tarefas));\n        }\n\n        function mostrar() {\n            lista.innerHTML = \"\";\n            tarefas.forEach((t, i) => {\n                const li = document.createElement(\"li\");\n                li.textContent = t.nome;\n                if (t.feita) li.classList.add(\"feita\");\n                li.addEventListener(\"click\", () => {\n                    tarefas[i].feita = !tarefas[i].feita;\n                    salvar();\n                    mostrar();\n                });\n                lista.append(li);\n            });\n        }\n\n        document.querySelector(\"#add\").addEventListener(\"click\", () => {\n            if (texto.value.trim() === \"\") return;\n            tarefas.push({ nome: texto.value, feita: false });\n            texto.value = \"\";\n            salvar();\n            mostrar();\n        });\n\n        mostrar();\n    </script>\n</body>\n</html>"]],
     py: [['Olá, mundo', 'print("Olá, mundo! 🌎")'], ['Tabuada', 'n = 7\nfor i in range(1, 11):\n    print(f"{n} x {i} = {n * i}")'], ['Adivinhe o número', 'import random\n\nsecreto = random.randint(1, 10)\ntentativa = int(input("Chute um número de 1 a 10: "))\n\nif tentativa == secreto:\n    print("Acertou! 🎉")\nelse:\n    print("Errou! Era", secreto)', ['5']], ['Desenho com texto', 'for i in range(1, 6):\n    print(" " * (5 - i) + "*" * (2 * i - 1))'], ['Calculadora de média', 'notas = [7.5, 8, 6.5, 9]\nmedia = sum(notas) / len(notas)\nprint(f"Média: {media:.1f}")\nprint("Aprovado! ✅" if media >= 6 else "Recuperação 📚")']],
     js: [['Olá, mundo', 'console.log("Olá, mundo! 🌎");'], ['Tabuada', 'const n = 7;\nfor (let i = 1; i <= 10; i++) {\n    console.log(`${n} x ${i} = ${n * i}`);\n}'], ['Adivinhe o número', 'const secreto = Math.floor(Math.random() * 10) + 1;\nconst chute = Number(prompt("Chute de 1 a 10:"));\n\nif (chute === secreto) {\n    console.log("Acertou! 🎉");\n} else {\n    console.log("Errou! Era " + secreto);\n}', ['5']], ['Lista de compras', 'const lista = ["arroz", "feijão", "ovo"];\nlista.push("banana");\nlista.forEach((item, i) => console.log(`${i + 1}. ${item}`));']],
     lua: [['Olá, mundo', 'print("Olá, mundo! 🌎")'], ['Tabuada', 'local n = 7\nfor i = 1, 10 do\n    print(n .. " x " .. i .. " = " .. n * i)\nend'], ['Placar de pontos', 'local placar = {}\n\nlocal function darPontos(jogador, qtd)\n    placar[jogador] = (placar[jogador] or 0) + qtd\n    print(jogador .. " ganhou " .. qtd .. " pontos! Total: " .. placar[jogador])\nend\n\ndarPontos("Daniel", 10)\ndarPontos("Ana", 5)\ndarPontos("Daniel", 15)'], ['Adivinhe o número', 'math.randomseed(os.time())\nlocal secreto = math.random(1, 10)\nio.write("Chute de 1 a 10: ")\nlocal chute = tonumber(io.read())\nif chute == secreto then\n    print("Acertou! 🎉")\nelse\n    print("Errou! Era " .. secreto)\nend', ['5']]],
     web: [['Bolinha quicando', 'const tela = document.getElementById("tela");\nconst ctx = tela.getContext("2d");\nlet x = 50, y = 50, vx = 3, vy = 2;\n\nfunction desenhar() {\n    ctx.fillStyle = "#111";\n    ctx.fillRect(0, 0, 320, 320);\n    ctx.fillStyle = "#facc15";\n    ctx.beginPath();\n    ctx.arc(x, y, 15, 0, Math.PI * 2);\n    ctx.fill();\n    x += vx; y += vy;\n    if (x < 15 || x > 305) vx = -vx;\n    if (y < 15 || y > 305) vy = -vy;\n    requestAnimationFrame(desenhar);\n}\ndesenhar();'], ['Desenhe com o dedo', 'const tela = document.getElementById("tela");\nconst ctx = tela.getContext("2d");\nctx.fillStyle = "#111"; ctx.fillRect(0, 0, 320, 320);\nctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 6; ctx.lineCap = "round";\nlet desenhando = false;\ntela.addEventListener("pointerdown", e => { desenhando = true; ctx.beginPath(); ctx.moveTo(e.offsetX, e.offsetY); });\ntela.addEventListener("pointermove", e => { if (desenhando) { ctx.lineTo(e.offsetX, e.offsetY); ctx.stroke(); } });\ntela.addEventListener("pointerup", () => desenhando = false);'], ['Botão contador', 'const saida = document.getElementById("saida");\nconst botao = document.createElement("button");\nbotao.textContent = "Clique em mim!";\nbotao.style.fontSize = "20px";\nlet cliques = 0;\nbotao.onclick = () => {\n    cliques++;\n    saida.textContent = "Cliques: " + cliques;\n};\ndocument.body.prepend(botao);']]
   };
-  const PGL = { py: ['Python', 'py'], js: ['JS', 'js'], lua: ['Lua', 'lua'], web: ['Web', 'js'] };
+  const PGL = { site: ['Site', 'html'], py: ['Python', 'py'], js: ['JS', 'js'], lua: ['Lua', 'lua'], web: ['Tela', 'js'] };
   function code() {
-    const s = S(); const lang = s.pg.lang in PGL ? s.pg.lang : 'py';
+    const s = S(); const lang = s.pg.lang in PGL ? s.pg.lang : 'site';
     document.body.dataset.course = lang === 'web' ? 'js' : lang;
+    const isSite = lang === 'site';
     const cur = s.pg.code[lang] != null ? s.pg.code[lang] : EXAMPLES[lang][0][1];
     V.innerHTML = `<div class="pgh"><h1>Editor livre</h1><span class="sp"></span><button class="ib" id="pgEx" aria-label="Exemplos">✨</button><button class="ib" id="pgMy" aria-label="Meus códigos">📂</button></div>
-      <div class="ltabs">${Object.entries(PGL).map(([k, [n]]) => `<button data-pl="${k}" data-course="${k === 'web' ? 'js' : k}" aria-pressed="${k === lang}">${k === 'web' ? '🌐' : `<img src="${LOGO[k]}" alt="">`}${n}</button>`).join('')}</div>
+      <div class="ltabs">${Object.entries(PGL).map(([k, [n]]) => `<button data-pl="${k}" data-course="${k === 'web' ? 'js' : k}" aria-pressed="${k === lang}">${k === 'web' ? '🎨' : `<img src="${LOGO[k]}" alt="">`}${n}</button>`).join('')}</div>
       <div id="pgEd"></div>
-      <div class="inbox" id="pgIn" ${lang === 'web' ? 'hidden' : ''}><label>⌨️ Entradas <span class="mu" style="font-weight:500">(o que o usuário digitaria, uma por linha)</span></label><textarea id="pgInT" placeholder="Ex.: Daniel&#10;12">${esc(s.pg.input[lang] || '')}</textarea></div>
-      <div class="pgbtns"><button class="btn ok" id="pgRun">▶ Rodar</button><button class="btn ghost" id="pgSave">💾 Salvar</button><button class="btn ghost" id="pgShare" aria-label="Compartilhar">📤</button></div>
+      <div class="inbox" id="pgIn" ${lang === 'web' || isSite ? 'hidden' : ''}><label>⌨️ Entradas <span class="mu" style="font-weight:500">(o que o usuário digitaria, uma por linha)</span></label><textarea id="pgInT" placeholder="Ex.: Daniel&#10;12">${esc(s.pg.input[lang] || '')}</textarea></div>
+      <div class="pgbtns"><button class="btn ok" id="pgRun">▶ Rodar</button><button class="btn ghost" id="pgSave">💾 Salvar</button><button class="btn ghost" id="pgShare" aria-label="Compartilhar">📤</button></div>${isSite ? `<div class="pgbtns"><button class="btn ghost" id="pgFull">⛶ Tela cheia</button><button class="btn ghost" id="pgDown">⬇️ Baixar index.html</button></div>` : ''}
       <div id="pgOut"></div><div id="pyst" class="small mu" style="margin-top:10px"></div>`;
-    pgEd = new CodeEd.Editor($('#pgEd'), { lang: PGL[lang][1], code: cur, minLines: 10, label: lang === 'web' ? 'JavaScript · com tela (#tela) e #saida' : undefined, onChange: v => { s.pg.code[lang] = v; SC.save(); }, onRun: () => run() });
+    pgEd = new CodeEd.Editor($('#pgEd'), { lang: PGL[lang][1], code: cur, minLines: 10, label: lang === 'web' ? 'JavaScript · com tela (#tela) e #saida' : isSite ? 'Meu site · HTML + CSS + JS' : undefined, onChange: v => { s.pg.code[lang] = v; SC.save(); }, onRun: () => run() });
     $('#pgInT') && ($('#pgInT').oninput = e => { s.pg.input[lang] = e.target.value; SC.save(); });
     $$('[data-pl]').forEach(b => b.onclick = () => { s.pg.lang = b.dataset.pl; SC.save(); go('code'); });
     $('#pgRun').onclick = () => run();
     $('#pgEx').onclick = () => sheet(`<h2>✨ Exemplos de ${PGL[lang][0]}</h2><p class="mu small" style="margin:4px 0 12px">Abra, rode e mude para ver o que acontece.</p><div class="list">${EXAMPLES[lang].map((e, i) => `<button class="li" data-ex="${i}"><span class="e">📄</span><span class="t">${e[0]}</span><span class="x">›</span></button>`).join('')}</div>`, sh => $$('[data-ex]', sh).forEach(b => b.onclick = () => { const e = EXAMPLES[lang][+b.dataset.ex]; if (pgEd.value.trim() && pgEd.value !== e[1] && !confirm('Trocar o código atual pelo exemplo?')) return; s.pg.code[lang] = e[1]; if (e[2]) s.pg.input[lang] = e[2].join('\n'); SC.save(); closeSheet(); go('code'); }));
     $('#pgMy').onclick = () => mySnips(lang);
+    if (isSite) {
+      $('#pgFull').onclick = () => { CodeEd.hideKeybar(); const d = document.createElement('div'); d.className = 'fullsite'; d.innerHTML = `<iframe sandbox="allow-scripts allow-modals" title="Seu site"></iframe><button class="fsx" aria-label="Fechar">✕ Fechar</button>`; document.body.appendChild(d); d.querySelector('iframe').srcdoc = Runner.webDoc(pgEd.value, true); d.querySelector('.fsx').onclick = () => d.remove(); };
+      $('#pgDown').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([pgEd.value], { type: 'text/html' })); a.download = 'index.html'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); SC.toast('⬇️ Baixei o index.html (veja em Downloads)'); };
+    }
     $('#pgSave').onclick = () => {
       const n = prompt('Nome do código:', s.pg.name || ''); if (!n) return;
       const ex = s.snippets.find(x => x.name === n && x.lang === lang);
@@ -424,7 +436,7 @@
     if (lang === 'py') Runner.bootPy().catch(() => {});
     async function run() {
       CodeEd.hideKeybar(); pgEd.ta.blur(); s.runs++; SC.save(); SC.checkBadges();
-      if (lang === 'web') { $('#pgOut').innerHTML = `<div class="outcard"><div class="oh">🖥️ Tela</div><iframe class="webframe" sandbox="allow-scripts allow-modals" title="Resultado"></iframe><div class="out" id="wOut"></div></div>`; const fr = $('#pgOut iframe'), outs = []; const h = e => { if (e.source !== fr.contentWindow || !e.data || !e.data.sc) return; if (e.data.t === 'err') { const er = JSON.parse(e.data.s); $('#pgOut').insertAdjacentHTML('beforeend', teach(Runner.explain('js', { kind: 'Error', msg: er.msg, line: 0 }, pgEd.value))); } else { outs.push([e.data.t, e.data.s]); const w = $('#wOut'); if (w) w.innerHTML = outs.slice(-200).map(([t, x]) => `<div class="${t}">${esc(x)}</div>`).join(''); } }; addEventListener('message', h); fr.srcdoc = Runner.webDoc(pgEd.value); setTimeout(() => fr.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 100); return; }
+      if (lang === 'web' || isSite) { $('#pgOut').innerHTML = `<div class="outcard"><div class="oh">🖥️ ${isSite ? 'Seu site' : 'Tela'}</div><iframe class="webframe${isSite ? ' page' : ''}" sandbox="allow-scripts allow-modals" title="Resultado"></iframe><div class="out" id="wOut"></div></div>`; const fr = $('#pgOut iframe'), outs = []; const h = e => { if (e.source !== fr.contentWindow || !e.data || !e.data.sc) return; if (e.data.t === 'ls' || e.data.t === 'chk') return; if (e.data.t === 'err') { const er = JSON.parse(e.data.s); $('#pgOut').insertAdjacentHTML('beforeend', teach(Runner.explain('js', { kind: 'Error', msg: er.msg, line: 0 }, pgEd.value))); } else { outs.push([e.data.t, e.data.s]); const w = $('#wOut'); if (w) w.innerHTML = outs.slice(-200).map(([t, x]) => `<div class="${t}">${esc(x)}</div>`).join(''); } }; addEventListener('message', h); fr.srcdoc = Runner.webDoc(pgEd.value, isSite); setTimeout(() => fr.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 100); return; }
       $('#pgOut').innerHTML = outCard('Rodando…', true);
       const inp = ($('#pgInT').value || '').split('\n'); while (inp.length && inp[inp.length - 1] === '') inp.pop();
       const r = await Runner.run(PGL[lang][1], pgEd.value, inp);

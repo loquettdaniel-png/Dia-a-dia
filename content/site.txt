@@ -1,0 +1,2264 @@
+::course site | Criando sites | Sites
+::tag HTML, CSS e JavaScript · faça seus sites e apps
+::why Junte tudo e crie sites e apps de verdade. Ótimo junto ou depois do JavaScript.
+::desc Aqui você aprende a fazer sites e apps de verdade, como os que você usa todo dia: HTML monta a página, CSS deixa bonita e JavaScript faz funcionar. Pode fazer junto com o curso de JavaScript ou depois dele. No fim, você vai saber criar e publicar o site ou app que quiser!
+
+::glossary
+HTML :: A linguagem que monta a página: títulos, textos, botões, imagens. É o "esqueleto".
+CSS :: A linguagem que deixa a página bonita: cores, tamanhos, posições. É a "roupa".
+Tag :: Uma "etiqueta" do HTML, entre `< >`. Ex.: `<h1>`, `<p>`, `<button>`.
+Elemento :: Uma tag com o que tem dentro: `<p>Oi</p>`.
+Atributo :: Uma informação extra dentro da tag: `<img src="foto.png">`. O `src` é o atributo.
+`<head>` :: A "cabeça" da página: coisas que não aparecem, como o título da aba e o CSS.
+`<body>` :: O "corpo" da página: tudo o que aparece na tela.
+Seletor :: No CSS, diz QUEM vai receber o estilo: `h1`, `.cartao`, `#titulo`.
+Propriedade :: No CSS, O QUE muda: `color`, `font-size`, `background`.
+Classe :: Um "apelido" que você dá para elementos, para estilizar vários de uma vez: `class="cartao"`.
+id :: Um nome único de um elemento: `id="placar"`. Só um elemento pode ter cada id.
+Flexbox :: Jeito de organizar elementos lado a lado ou um embaixo do outro: `display: flex`.
+Responsivo :: Site que fica bom em qualquer tela, do celular ao computador.
+DOM :: A "árvore" de elementos da página que o JavaScript consegue ler e mudar.
+`querySelector` :: Comando do JavaScript que acha um elemento da página.
+Evento :: Algo que acontece na página: um toque, uma tecla, uma mudança.
+`addEventListener` :: Manda o JavaScript "ficar de olho" em um evento.
+`localStorage` :: Uma gaveta do navegador onde o site guarda dados, mesmo depois de fechar.
+JSON :: Um jeito de transformar listas e objetos em texto para guardar.
+GitHub Pages :: Um serviço de graça que coloca seu site na internet com um link.
+
+::cheat Página básica
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meu site</title>
+    <style> /* CSS aqui */ </style>
+</head>
+<body>
+    <h1>Título</h1>
+    <script> // JavaScript aqui </script>
+</body>
+</html>
+::cheat Tags mais usadas
+<h1>Título</h1> <h2>Subtítulo</h2>
+<p>Parágrafo</p>
+<strong>negrito</strong> <em>itálico</em>
+<a href="https://...">link</a>
+<img src="foto.png" alt="descrição">
+<ul><li>item</li></ul>
+<button>Botão</button>
+<input placeholder="Digite...">
+<div class="caixa">...</div>
+::cheat CSS
+seletor { propriedade: valor; }
+h1 { color: red; font-size: 32px; }
+.caixa { background: #eee; padding: 16px; border-radius: 12px; }
+#placar { font-weight: bold; }
+.linha { display: flex; gap: 8px; justify-content: center; }
+button:hover { opacity: 0.8; }
+::cheat JavaScript na página
+const el = document.querySelector("#placar");
+el.textContent = "10 pontos";
+el.style.color = "red";
+el.classList.toggle("ativo");
+botao.addEventListener("click", () => { });
+const texto = campo.value;
+const li = document.createElement("li");
+lista.append(li);
+::cheat Guardar dados
+localStorage.setItem("nome", "Daniel");
+localStorage.getItem("nome");
+localStorage.setItem("lista", JSON.stringify(lista));
+JSON.parse(localStorage.getItem("lista")) || [];
+
+::module 🧱 | HTML: montando a página | Básico
+::lesson site-oque | Como um site funciona | HTML, CSS e JavaScript
+::note
+- **HTML** monta a página (o esqueleto). **CSS** deixa bonita (a roupa). **JavaScript** faz funcionar (o cérebro).
+- Tudo o que está na tela é feito de **tags**: `<h1>Oi</h1>`.
+- A tag abre `<h1>` e fecha `</h1>` (com a barra).
+::exp 🧑‍🏫 As 3 linguagens de todo site
+Todo site e app que você usa no navegador (YouTube, Instagram, o próprio StudyCode) é feito com **3 linguagens trabalhando juntas**. Pense em um **boneco**:
+| Linguagem | No boneco é... | O que faz |
+| **HTML** | o **esqueleto** 🦴 | diz O QUE tem na página: título, texto, botão, imagem |
+| **CSS** | a **roupa** 👕 | diz COMO fica: cor, tamanho, posição, cantos redondos |
+| **JavaScript** | o **cérebro** 🧠 | faz as coisas **acontecerem**: contar pontos, abrir menu, salvar |
+Um site só com HTML funciona, mas é feio e parado. Com CSS fica bonito. Com JavaScript ganha vida!
+*> O StudyCode, o Pastas Online e o Arcade do Dragão foram feitos exatamente com essas 3 linguagens.
+::exp 🏷️ O que é uma tag
+O HTML é feito de **tags**: palavras entre `<` e `>`. Elas funcionam como **etiquetas** que dizem ao navegador o que cada pedaço é.
+```html
+<h1>Meu primeiro site</h1>
+<p>Olá! Este é um parágrafo.</p>
+```
+Aperte **▶ Rodar** e veja a página!
+| Pedaço | O que é |
+| `<h1>` | tag que **abre**: "aqui começa um título" |
+| `Meu primeiro site` | o **conteúdo**, o que aparece na tela |
+| `</h1>` | tag que **fecha**: "aqui acaba o título" (repare na barra `/`) |
+Lendo em português: **"um título grande escrito Meu primeiro site"** e depois **"um parágrafo escrito Olá!..."**.
+> `h1` vem de *heading 1*, "título nível 1" (o maior). `p` vem de *paragraph*, parágrafo.
+::exp ⚠️ Erros mais comuns
+| Errado ❌ | Problema | Certo ✅ |
+| `<h1>Oi<h1>` | a segunda tag não tem a barra, então não fecha | `<h1>Oi</h1>` |
+| `<h1>Oi</p>` | abriu um tipo e fechou outro | `<h1>Oi</h1>` |
+| `h1>Oi</h1>` | faltou o `<` | `<h1>Oi</h1>` |
+| `<h 1>Oi</h 1>` | espaço no nome da tag | `<h1>Oi</h1>` |
+> O navegador é bonzinho: quando você erra no HTML, ele **não mostra erro**, só tenta adivinhar. Por isso a página pode ficar esquisita sem avisar nada. Confira sempre se cada tag abriu e fechou!
+*> No editor do StudyCode, quando você digita `<h1>`, ele já escreve o `</h1>` sozinho para você.
+::exp 🧪 Teste você mesmo
+Aperte **✏️ Editar**, troque os textos e rode:
+```html
+<h1>Daniel 🐲</h1>
+<p>Eu tenho 12 anos.</p>
+<p>Estou aprendendo a criar sites!</p>
+```
+?> Adicione mais um parágrafo com sua comida favorita.
+::quiz
+Qual das três faz a página ficar **bonita** (cores, tamanhos)?
+( ) HTML
+(x) CSS
+( ) JavaScript
+?? HTML é o esqueleto, CSS é a roupa (o visual) e JavaScript é o cérebro.
+::quiz
+Qual linha está **certa**?
+( ) `<p>Oi<p>`
+(x) `<p>Oi</p>`
+( ) `<p>Oi</h1>`
+?? A tag que fecha tem a barra `/` e o mesmo nome da que abriu.
+::ex Minha primeira página
+Crie uma página com:
+1. Um título `<h1>` com o seu nome.
+2. Um parágrafo `<p>` falando algo sobre você.
+::html
+::code
+<!-- escreva seu título e seu parágrafo aqui embaixo -->
+
+::sol
+<h1>Daniel</h1>
+<p>Eu gosto de jogos e estou aprendendo a programar.</p>
+::check document.querySelector('h1') :: Faltou o título: escreva `<h1>Seu nome</h1>`.
+::check document.querySelector('h1').textContent.trim().length > 0 :: O `<h1>` está vazio. Escreva seu nome entre `<h1>` e `</h1>`.
+::check document.querySelector('p') && document.querySelector('p').textContent.trim().length > 2 :: Faltou o parágrafo: escreva `<p>algo sobre você</p>`.
+::hint O título fica assim: `<h1>Seu nome</h1>`.
+::hint Embaixo, o parágrafo: `<p>Eu gosto de...</p>`.
+
+::lesson site-tags | Títulos e textos | h1 a h6, p, strong, em
+::note
+- Títulos: `<h1>` (maior) até `<h6>` (menor).
+- `<p>` parágrafo · `<strong>` **negrito** · `<em>` _itálico_ · `<br>` pula linha.
+- Tags podem ficar **uma dentro da outra**: `<p>Eu <strong>amo</strong> jogos</p>`.
+::exp 🧑‍🏫 Títulos do maior ao menor
+Existem 6 tamanhos de título, como os títulos de um livro:
+```html
+<h1>Título h1: o maior</h1>
+<h2>Título h2</h2>
+<h3>Título h3</h3>
+<h4>Título h4</h4>
+<h5>Título h5</h5>
+<h6>Título h6: o menor</h6>
+```
+| Tag | Para que usar |
+| `<h1>` | o título principal da página (normalmente só um) |
+| `<h2>` | os capítulos / seções |
+| `<h3>` | as partes dentro de cada seção |
+> Pense numa redação: o `h1` é o título da redação, os `h2` são os assuntos, e os `p` são os parágrafos.
+::exp 💪 Negrito, itálico e pular linha
+```html
+<p>Eu <strong>adoro</strong> programar.</p>
+<p>Isso é <em>muito</em> legal!</p>
+<p>Primeira linha<br>Segunda linha</p>
+```
+| Tag | Faz | Vem de |
+| `<strong>` | **negrito** (deixa forte) | "forte" em inglês |
+| `<em>` | _itálico_ (dá ênfase) | *emphasis*, ênfase |
+| `<br>` | pula para a linha de baixo | *break*, quebrar |
+!> O `<br>` é uma tag **sozinha**: ela não tem conteúdo, então **não precisa fechar**.
+::exp 🪆 Uma tag dentro da outra
+Repare que o `<strong>` fica **dentro** do `<p>`. Isso é muito comum no HTML: as tags funcionam como **caixas dentro de caixas**.
+```html
+<p>Meu jogo favorito é <strong>Minecraft</strong> e eu jogo <em>todo dia</em>.</p>
+```
+A regra de ouro: **a última que abriu é a primeira que fecha**.
+| Errado ❌ | Certo ✅ |
+| `<p><strong>Oi</p></strong>` | `<p><strong>Oi</strong></p>` |
+> É como fechar caixas: se você colocou uma caixinha dentro de uma caixa, fecha primeiro a caixinha, depois a caixa.
+::exp ⚠️ Espaços e Enter não funcionam no HTML
+No HTML, apertar **Enter** ou dar vários **espaços** no código **não muda nada** na tela!
+```html
+<p>Eu     dei     vários espaços
+e apertei Enter aqui</p>
+```
+Tudo aparece numa linha só, com um espaço entre as palavras. Para pular linha use `<br>`, e para um novo bloco use outro `<p>`.
+::quiz
+Qual tag deixa o texto em **negrito**?
+( ) `<em>`
+(x) `<strong>`
+( ) `<br>`
+?? `strong` quer dizer "forte". O `em` é itálico e o `br` pula linha.
+::quiz
+Qual está certo?
+( ) `<p><em>oi</p></em>`
+(x) `<p><em>oi</em></p>`
+( ) `<p><em>oi</p>`
+?? A última que abriu (`em`) é a primeira que fecha.
+::ex Ficha do jogador
+Monte uma página com:
+1. Um `<h1>` com o nome de um personagem.
+2. Um `<h2>` escrito `Poderes`.
+3. Um `<p>` com pelo menos uma palavra em `<strong>`.
+::html
+::code
+<!-- monte a ficha aqui -->
+
+::sol
+<h1>Dragão Azul</h1>
+<h2>Poderes</h2>
+<p>Ele solta <strong>fogo azul</strong> e voa muito rápido.</p>
+::check document.querySelector('h1') :: Faltou o `<h1>` com o nome do personagem.
+::check [...document.querySelectorAll('h2')].some(h => h.textContent.trim() === 'Poderes') :: Faltou um `<h2>` escrito `Poderes`.
+::check document.querySelector('p strong') :: Coloque uma palavra em `<strong>` **dentro** do `<p>`: `<p>Ele solta <strong>fogo</strong></p>`.
+::hint O negrito fica dentro do parágrafo: `<p>Ele é <strong>forte</strong></p>`.
+
+::lesson site-listas | Listas | ul, ol e li
+::note
+- `<ul>` lista com bolinhas · `<ol>` lista numerada.
+- Cada item é um `<li>`, **dentro** da lista.
+::exp 🧑‍🏫 Dois tipos de lista
+```html
+<h2>Lista de compras</h2>
+<ul>
+    <li>Arroz</li>
+    <li>Feijão</li>
+    <li>Banana</li>
+</ul>
+
+<h2>Como fazer miojo</h2>
+<ol>
+    <li>Ferva a água</li>
+    <li>Coloque o macarrão</li>
+    <li>Espere 3 minutos</li>
+</ol>
+```
+| Tag | Quer dizer | Aparece com |
+| `<ul>` | *unordered list*, lista **sem ordem** | bolinhas • |
+| `<ol>` | *ordered list*, lista **em ordem** | números 1, 2, 3 |
+| `<li>` | *list item*, **item** da lista | — |
+> Use `<ol>` quando a **ordem importa** (passos de uma receita, ranking). Use `<ul>` quando não importa (lista de compras).
+::exp 📐 Por que os espaços na frente do li?
+Os 4 espaços na frente de cada `<li>` **não mudam nada na tela**. Eles servem para **você** enxergar melhor que o `<li>` está **dentro** do `<ul>`. Isso se chama **indentação**, e todo programador faz.
+!> O `<li>` sempre fica **dentro** de um `<ul>` ou `<ol>`. Um `<li>` solto fica estranho.
+::quiz
+Qual lista mostra os itens **numerados**?
+( ) `<ul>`
+(x) `<ol>`
+( ) `<li>`
+?? `ol` = *ordered list*, lista em ordem (com números).
+::ex Top 3 jogos
+Crie:
+1. Um `<h1>` escrito `Meus jogos favoritos`.
+2. Uma lista **numerada** (`<ol>`) com **3** jogos.
+::html
+::code
+<h1>Meus jogos favoritos</h1>
+
+::sol
+<h1>Meus jogos favoritos</h1>
+<ol>
+    <li>Minecraft</li>
+    <li>Roblox</li>
+    <li>Stardew Valley</li>
+</ol>
+::check document.querySelector('ol') :: Use uma lista numerada: `<ol>` ... `</ol>`.
+::check document.querySelectorAll('ol > li').length === 3 :: A lista precisa ter exatamente **3** itens `<li>` dentro do `<ol>`.
+::hint Cada jogo fica num `<li>`: `<li>Minecraft</li>`.
+
+::lesson site-links | Links e imagens | a, img e atributos
+::note
+- Link: `<a href="https://...">texto</a>`.
+- Imagem: `<img src="endereço" alt="descrição">` (não fecha).
+- **Atributos** são informações extras dentro da tag: `nome="valor"`.
+::exp 🧑‍🏫 Atributos: informações extras
+Algumas tags precisam de mais informação. Um link precisa saber **para onde ir**. Uma imagem precisa saber **qual foto mostrar**. Essas informações são os **atributos**:
+```html norun
+<a href="https://pt.wikipedia.org">Abrir a Wikipédia</a>
+```
+| Pedaço | O que é |
+| `a` | a tag de link (*anchor*, âncora) |
+| `href` | o **atributo**: o endereço para onde o link vai |
+| `"https://..."` | o **valor** do atributo, sempre entre aspas |
+| `Abrir a Wikipédia` | o texto azul que a pessoa toca |
+> Formato de todo atributo: `nome="valor"`, dentro da tag que **abre**.
+::exp 🖼️ Imagens
+```html
+<h2>Um gatinho</h2>
+<img src="https://picsum.photos/300/200" alt="Foto de um gato" width="300">
+```
+| Atributo | Para quê |
+| `src` | o endereço da imagem (*source*, fonte) |
+| `alt` | uma descrição: aparece se a imagem não carregar, e ajuda quem não enxerga |
+| `width` | a largura, em pixels |
+!> O `<img>` é uma tag **sozinha**, igual ao `<br>`: não tem `</img>`.
+> Se a imagem não aparecer aqui, é porque precisa de internet. O `alt` aparece no lugar.
+::exp 📌 Link que abre em outra aba e link interno
+```html norun
+<a href="https://www.youtube.com" target="_blank">YouTube (nova aba)</a>
+<a href="#contato">Ir para o contato</a>
+<h2 id="contato">Contato</h2>
+```
+- `target="_blank"` abre o link numa **aba nova**.
+- `href="#contato"` pula para o elemento que tem `id="contato"` **na mesma página**. Muito usado em menus!
+::exp ⚠️ Erros mais comuns
+| Errado ❌ | Problema |
+| `<a href=https://site.com>` | faltaram as aspas no valor |
+| `<a>https://site.com</a>` | sem `href`, não é link de verdade |
+| `<img src="foto.png"></img>` | `img` não fecha |
+| `<img src="foto.png">` sem `alt` | funciona, mas sempre coloque uma descrição |
+| `<a href="www.site.com">` | sem o `https://`, o navegador acha que é uma página do seu site |
+::quiz
+Qual atributo diz **para onde** o link vai?
+( ) `src`
+(x) `href`
+( ) `alt`
+?? `href` é o endereço do link. `src` é o endereço da imagem, e `alt` é a descrição dela.
+::ex Meus sites favoritos
+Crie:
+1. Um `<h1>` escrito `Links legais`.
+2. **Dois** links `<a>` com `href` começando com `https://`.
+3. Uma imagem `<img>` com `src` e `alt`.
+::html
+::code
+<h1>Links legais</h1>
+
+::sol
+<h1>Links legais</h1>
+<p><a href="https://www.youtube.com">YouTube</a></p>
+<p><a href="https://pt.wikipedia.org">Wikipédia</a></p>
+<img src="https://picsum.photos/300/200" alt="Um gato">
+::check [...document.querySelectorAll('a')].filter(a => (a.getAttribute('href') || '').startsWith('https://')).length >= 2 :: Faltam links: crie **dois** `<a href="https://...">texto</a>`.
+::check [...document.querySelectorAll('a')].every(a => a.textContent.trim()) :: Algum link está sem texto. Escreva algo entre `<a ...>` e `</a>`.
+::check document.querySelector('img[src]') :: Faltou a imagem: `<img src="endereço" alt="descrição">`.
+::check (document.querySelector('img').getAttribute('alt') || '').trim() :: Coloque uma descrição na imagem com `alt="..."`.
+::hint Um link: `<a href="https://www.youtube.com">YouTube</a>`.
+::hint A imagem: `<img src="https://picsum.photos/300/200" alt="Um gato">`.
+
+::lesson site-estrutura | A página completa | DOCTYPE, head, body, div
+::note
+```html norun
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head> ... coisas que não aparecem ... </head>
+<body> ... o que aparece na tela ... </body>
+</html>
+```
+- `<div>` é uma **caixa** para agrupar coisas. `<span>` agrupa um pedaço de texto.
+::exp 🧑‍🏫 O esqueleto de toda página
+Até agora escrevemos só pedacinhos. Uma página **completa** tem sempre esta estrutura:
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meu site</title>
+</head>
+<body>
+    <h1>Olá!</h1>
+    <p>Tudo o que aparece fica aqui no body.</p>
+</body>
+</html>
+```
+| Linha | Para que serve |
+| `<!DOCTYPE html>` | avisa: "isto é uma página HTML moderna" |
+| `<html lang="pt-BR">` | a caixa de **tudo**; `lang` diz que é português |
+| `<head>` | a **cabeça**: coisas que **não aparecem** na página |
+| `<meta charset="UTF-8">` | faz os acentos (ã, é, ç) aparecerem certinho |
+| `<meta name="viewport" ...>` | faz o site ficar no tamanho certo no **celular** |
+| `<title>` | o nome que aparece na **aba** do navegador |
+| `<body>` | o **corpo**: tudo o que aparece na tela |
+> Você não precisa decorar! Copie esse esqueleto sempre que começar um site. Ele está na **Cola rápida** do Caderno e no exemplo "Página em branco" do editor livre.
+!> Sem a linha do `viewport`, o site fica minúsculo no celular. Nunca esqueça dela!
+::exp 📦 div: a caixa que organiza tudo
+A `<div>` é uma **caixa invisível** que agrupa outras coisas. Sozinha não muda nada na tela, mas depois, com CSS, você pinta, arredonda e posiciona a caixa inteira.
+```html
+<div>
+    <h2>Cartão do jogador</h2>
+    <p>Nível 5</p>
+</div>
+<div>
+    <h2>Inventário</h2>
+    <p>Espada, escudo</p>
+</div>
+```
+Pense na `div` como uma **caixa de sapato**: você coloca coisas dentro para organizar.
+| Tag | Para que |
+| `<div>` | caixa que ocupa a linha toda (bloco) |
+| `<span>` | caixinha dentro de um texto: `<p>Vidas: <span>3</span></p>` |
+| `<header>`, `<main>`, `<footer>` | iguais à div, mas com nome que explica: topo, meio, rodapé |
+::quiz
+Onde fica o que **aparece** na tela?
+( ) dentro do `<head>`
+(x) dentro do `<body>`
+( ) dentro do `<title>`
+?? O `head` guarda coisas invisíveis (título da aba, CSS). O que aparece fica no `body`.
+::quiz
+Qual linha faz o site ficar no tamanho certo no **celular**?
+( ) `<meta charset="UTF-8">`
+(x) `<meta name="viewport" content="width=device-width, initial-scale=1">`
+( ) `<title>Meu site</title>`
+?? O `viewport` ajusta a página para a largura da tela do celular.
+::ex Página completa
+Escreva uma página completa com:
+1. `<!DOCTYPE html>`, `<html>`, `<head>` e `<body>`.
+2. No `<head>`: o `<meta charset="UTF-8">` e um `<title>` escrito `Minha página`.
+3. No `<body>`: uma `<div>` com um `<h1>` e um `<p>` dentro.
+::html
+::code
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+</html>
+::sol
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Minha página</title>
+</head>
+<body>
+    <div>
+        <h1>Olá!</h1>
+        <p>Esta é a minha página completa.</p>
+    </div>
+</body>
+</html>
+::need <head :: escreva o `<head>`.
+::need <body :: escreva o `<body>`.
+::need <meta\s+charset :: coloque o `<meta charset="UTF-8">` dentro do `<head>`.
+::check document.title === 'Minha página' :: O `<title>` precisa ser exatamente `Minha página`.
+::check document.querySelector('body div h1') && document.querySelector('body div p') :: Coloque o `<h1>` e o `<p>` **dentro** de uma `<div>`.
+::hint Comece pelo `<head>` com o `<meta charset="UTF-8">` e o `<title>Minha página</title>`.
+::hint Depois o `<body>` com `<div> <h1>...</h1> <p>...</p> </div>`.
+
+::lesson site-proj1 | Projeto: Página sobre mim | Juntando tudo do HTML | proj
+::note
+- Página completa: `<!DOCTYPE html>`, `<head>` com `<title>`, `<body>` com o conteúdo.
+- Use títulos, parágrafos, listas, links e `<div>` para organizar.
+::exp 🧑‍🏫 Hora do primeiro projeto!
+Você vai fazer uma página **sobre você**, usando tudo o que aprendeu. Antes de escrever, sempre **planeje**:
+1. Qual é o título? → `<h1>` com seu nome.
+2. Quais assuntos? → um `<h2>` para cada (Sobre mim, Gostos...).
+3. O que vai em cada assunto? → `<p>` e listas `<ul>`.
+4. Tem algum link? → `<a href="...">`.
+*> Todo programador planeja antes. Sites grandes começam com um desenho no papel!
+::ex Sobre mim
+Crie uma página completa com:
+1. Um `<title>` (qualquer texto).
+2. Um `<h1>` com seu nome.
+3. Pelo menos **dois** `<h2>` (por exemplo: `Sobre mim` e `Meus gostos`).
+4. Uma lista `<ul>` com pelo menos **3** itens.
+5. Um link `<a href="https://...">`.
+::html
+::code
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+</head>
+<body>
+
+</body>
+</html>
+::sol
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sobre mim</title>
+</head>
+<body>
+    <h1>Daniel</h1>
+    <h2>Sobre mim</h2>
+    <p>Tenho 12 anos e estou aprendendo a programar.</p>
+    <h2>Meus gostos</h2>
+    <ul>
+        <li>Jogos</li>
+        <li>Desenhar</li>
+        <li>Programar</li>
+    </ul>
+    <p>Meu site favorito: <a href="https://www.youtube.com">YouTube</a></p>
+</body>
+</html>
+::check document.title.trim() :: Escreva um texto no `<title></title>`.
+::check document.querySelector('h1') && document.querySelector('h1').textContent.trim() :: Faltou o `<h1>` com seu nome.
+::check document.querySelectorAll('h2').length >= 2 :: Coloque pelo menos **dois** `<h2>`.
+::check [...document.querySelectorAll('ul')].some(u => u.querySelectorAll('li').length >= 3) :: Faltou uma lista `<ul>` com pelo menos **3** `<li>`.
+::check [...document.querySelectorAll('a')].some(a => (a.getAttribute('href') || '').startsWith('http')) :: Faltou um link: `<a href="https://...">texto</a>`.
+::after 🎉 Você fez sua primeira página completa! No próximo módulo ela vai ficar linda com CSS.
+
+::module 🎨 | CSS: deixando bonito | Básico
+::lesson site-css | Primeiros passos no CSS | style, seletor, cor e fundo
+::note
+```html norun
+<style>
+    h1 { color: purple; }
+    body { background: #fef3c7; }
+</style>
+```
+- Formato: `seletor { propriedade: valor; }`.
+- O CSS fica dentro de `<style>`, no `<head>`.
+::exp 🧑‍🏫 A roupa do site
+O CSS diz **como cada coisa fica**. Ele fica dentro de uma tag `<style>`:
+```html
+<style>
+    h1 {
+        color: purple;
+    }
+    p {
+        color: gray;
+    }
+</style>
+<h1>Meu site</h1>
+<p>Agora com cores!</p>
+```
+Lendo `h1 { color: purple; }` em português: **"todos os h1 ficam com a cor roxa"**.
+| Pedaço | Nome | Quer dizer |
+| `h1` | **seletor** | QUEM vai mudar |
+| `{ }` | chaves | aqui dentro ficam as regras |
+| `color` | **propriedade** | O QUE vai mudar (a cor do texto) |
+| `:` | dois-pontos | separa a propriedade do valor |
+| `purple` | **valor** | COMO vai ficar |
+| `;` | ponto e vírgula | fim da regra |
+::exp 🎨 Jeitos de escrever cores
+```html
+<style>
+    .a { background: tomato; }
+    .b { background: #22c55e; }
+    .c { background: rgb(59, 130, 246); }
+    div { color: white; padding: 10px; }
+</style>
+<div class="a">Por nome: tomato</div>
+<div class="b">Por código: #22c55e</div>
+<div class="c">Por RGB: rgb(59, 130, 246)</div>
+```
+| Jeito | Exemplo | Como funciona |
+| **nome** | `red`, `purple`, `tomato` | o mais fácil; existem uns 140 nomes em inglês |
+| **hexadecimal** | `#ff0000` | código de 6 letras/números depois do `#` |
+| **RGB** | `rgb(255, 0, 0)` | quanto de **vermelho, verde e azul**, de 0 a 255 |
+> Não precisa decorar códigos! Pesquise "seletor de cores" no Google e copie o código da cor que você gostar.
+::exp 🖌️ color x background
+| Propriedade | Muda |
+| `color` | a cor do **texto** |
+| `background` | a cor do **fundo** |
+```html
+<style>
+    body {
+        background: #1e1b4b;
+        color: white;
+    }
+</style>
+<h1>Modo escuro 🌙</h1>
+<p>Fundo escuro e texto branco.</p>
+```
+> Usando `body` como seletor, a regra vale para a **página inteira**.
+::exp ⚠️ Erros mais comuns
+| Errado ❌ | Problema |
+| `h1 { color = red; }` | no CSS é `:` e não `=` |
+| `h1 { color: red }` faltando outras regras | o `;` pode faltar só na última, mas coloque sempre |
+| `h1 ( color: red; )` | são chaves `{ }`, não parênteses |
+| `h1 { colour: red; }` | propriedade escrita errada: é `color` |
+| `h1 { color: vermelho; }` | os nomes de cores são em inglês |
+> Igual no HTML, o CSS **não mostra erro**: uma regra errada simplesmente é ignorada.
+::quiz
+Em `p { color: blue; }`, qual é a **propriedade**?
+( ) `p`
+(x) `color`
+( ) `blue`
+?? `p` é o seletor (quem), `color` é a propriedade (o quê) e `blue` é o valor (como).
+::ex Pintando a página
+Na página abaixo, use CSS para:
+1. Deixar o fundo da página (`body`) com alguma cor.
+2. Deixar o `h1` com outra cor de texto.
+::html
+::code
+<style>
+
+</style>
+<h1>Meu site colorido</h1>
+<p>Bem-vindo!</p>
+::sol
+<style>
+    body {
+        background: #fef3c7;
+    }
+    h1 {
+        color: purple;
+    }
+</style>
+<h1>Meu site colorido</h1>
+<p>Bem-vindo!</p>
+::check getComputedStyle(document.body).backgroundColor !== 'rgba(0, 0, 0, 0)' :: Mude o fundo da página: `body { background: ...; }`.
+::check getComputedStyle(document.querySelector('h1')).color !== 'rgb(0, 0, 0)' :: Mude a cor do título: `h1 { color: ...; }`.
+::hint Dentro do `<style>`: `body { background: yellow; }`.
+::hint E embaixo: `h1 { color: purple; }`.
+
+::lesson site-texto | Mexendo nos textos | tamanho, fonte, alinhamento
+::note
+- `font-size: 24px` tamanho · `font-weight: bold` negrito · `font-family: sans-serif` fonte.
+- `text-align: center` centraliza · `line-height: 1.6` espaço entre linhas.
+::exp 🧑‍🏫 As propriedades de texto
+```html
+<style>
+    body {
+        font-family: sans-serif;
+    }
+    h1 {
+        font-size: 40px;
+        text-align: center;
+    }
+    p {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+    .destaque {
+        font-weight: bold;
+        text-decoration: underline;
+    }
+</style>
+<h1>Título grande</h1>
+<p>Um texto com letra maior e mais espaço entre as linhas, para ficar fácil de ler no celular.</p>
+<p class="destaque">Texto em destaque</p>
+```
+| Propriedade | Faz | Exemplos de valor |
+| `font-size` | tamanho da letra | `16px`, `24px`, `2em` |
+| `font-weight` | grossura | `normal`, `bold`, `800` |
+| `font-family` | tipo de letra | `sans-serif`, `serif`, `monospace` |
+| `text-align` | alinhamento | `left`, `center`, `right` |
+| `line-height` | espaço entre linhas | `1.5`, `1.8` |
+| `text-decoration` | sublinhado | `underline`, `none` |
+::exp 📏 O que é px?
+`px` quer dizer **pixel**, os pontinhos minúsculos que formam a tela. `16px` é o tamanho normal de texto. `32px` é o dobro.
+| Unidade | Quer dizer |
+| `px` | pixels: tamanho fixo |
+| `em` | "vezes o tamanho da letra": `2em` = o dobro |
+| `%` | porcentagem do espaço que tem |
+> Fontes com nome entre aspas também funcionam: `font-family: "Comic Sans MS", sans-serif;`. O `sans-serif` no fim é o "plano B" se a primeira não existir.
+::quiz
+Qual propriedade **centraliza** o texto?
+( ) `font-size: center`
+(x) `text-align: center`
+( ) `align: center`
+?? `text-align` alinha o texto: `left`, `center` ou `right`.
+::ex Título caprichado
+Faça o `h1` ficar:
+1. Com `font-size` de pelo menos `36px`.
+2. Centralizado (`text-align: center`).
+3. Com a página toda em `font-family: sans-serif`.
+::html
+::code
+<style>
+
+</style>
+<h1>Bem-vindo ao meu site</h1>
+<p>Um site feito por mim.</p>
+::sol
+<style>
+    body {
+        font-family: sans-serif;
+    }
+    h1 {
+        font-size: 40px;
+        text-align: center;
+    }
+</style>
+<h1>Bem-vindo ao meu site</h1>
+<p>Um site feito por mim.</p>
+::check parseFloat(getComputedStyle(document.querySelector('h1')).fontSize) >= 36 :: O título precisa de `font-size: 36px` ou mais.
+::check getComputedStyle(document.querySelector('h1')).textAlign === 'center' :: Centralize o título com `text-align: center;`.
+::check /sans-serif/.test(getComputedStyle(document.body).fontFamily) :: Coloque `font-family: sans-serif;` no `body`.
+
+::lesson site-classes | Classes e ids | Escolhendo quem muda
+::note
+- `class="nome"` no HTML → `.nome { }` no CSS (com **ponto**).
+- `id="nome"` no HTML → `#nome { }` no CSS (com **jogo da velha**).
+- Classe pode repetir em vários elementos. id é **único**.
+::exp 🧑‍🏫 O problema
+Com `p { color: red; }`, **todos** os parágrafos ficam vermelhos. Mas e se eu quiser só **alguns**? Aí entram as **classes**: você dá um **apelido** para os elementos que quer mudar.
+```html
+<style>
+    .perigo {
+        color: red;
+        font-weight: bold;
+    }
+    .dica {
+        color: green;
+    }
+</style>
+<p>Um texto normal.</p>
+<p class="perigo">Cuidado: lava quente!</p>
+<p class="dica">Dica: pule duas vezes.</p>
+<p class="perigo">Cuidado: inimigo forte!</p>
+```
+| No HTML | No CSS | Lendo |
+| `class="perigo"` | `.perigo { }` | "todos que têm a classe perigo" |
+!> No CSS a classe começa com **ponto**: `.perigo`. No HTML é **sem ponto**: `class="perigo"`.
+::exp 🆔 id: o nome único
+O `id` é como o **CPF** do elemento: só **um** pode ter cada id. No CSS ele usa `#`:
+```html
+<style>
+    #placar {
+        font-size: 30px;
+        color: orange;
+    }
+</style>
+<p id="placar">Pontos: 120</p>
+```
+| | Classe | id |
+| Pode repetir? | ✅ vários elementos | ❌ só um |
+| No CSS | `.nome` | `#nome` |
+| Uso comum | estilos que se repetem (cartões, botões) | um elemento especial (o placar, o menu) |
+> Um elemento pode ter **várias classes**, separadas por espaço: `class="botao grande"`.
+::exp 🎯 Seletores que você vai usar
+| Seletor | Pega |
+| `p` | todos os `<p>` |
+| `.cartao` | todos com `class="cartao"` |
+| `#menu` | o elemento com `id="menu"` |
+| `.cartao p` | os `<p>` que estão **dentro** de um `.cartao` |
+| `h1, h2` | todos os `h1` **e** todos os `h2` |
+::quiz
+Como estilizar os elementos com `class="botao"` no CSS?
+( ) `botao { }`
+(x) `.botao { }`
+( ) `#botao { }`
+?? Classe usa ponto. O `#` é para id.
+::ex Itens raros
+Na lista abaixo, crie a classe `.raro` no CSS (com uma cor de texto) e coloque `class="raro"` nos itens **Espada lendária** e **Escudo de diamante**.
+::html
+::code
+<style>
+
+</style>
+<h2>Inventário</h2>
+<ul>
+    <li>Pão</li>
+    <li>Espada lendária</li>
+    <li>Corda</li>
+    <li>Escudo de diamante</li>
+</ul>
+::sol
+<style>
+    .raro {
+        color: purple;
+        font-weight: bold;
+    }
+</style>
+<h2>Inventário</h2>
+<ul>
+    <li>Pão</li>
+    <li class="raro">Espada lendária</li>
+    <li>Corda</li>
+    <li class="raro">Escudo de diamante</li>
+</ul>
+::need \.raro\s*\{ :: crie a regra `.raro { ... }` no CSS (com ponto).
+::check document.querySelectorAll('li.raro').length === 2 :: Coloque `class="raro"` nos **dois** itens raros.
+::check [...document.querySelectorAll('li.raro')].every(l => /lendária|diamante/.test(l.textContent)) :: A classe vai só na **Espada lendária** e no **Escudo de diamante**.
+::check getComputedStyle(document.querySelector('li.raro')).color !== getComputedStyle(document.querySelector('li:not(.raro)')).color :: Dê uma cor diferente para `.raro` com `color: ...;`.
+
+::lesson site-caixa | Caixas: espaço e bordas | padding, margin, border, radius
+::note
+- `padding` espaço **dentro** · `margin` espaço **fora** · `border` borda.
+- `border-radius: 12px` cantos redondos · `width` largura · `box-shadow` sombra.
+::exp 🧑‍🏫 Todo elemento é uma caixa
+Para o CSS, **todo elemento é uma caixa**. E toda caixa tem camadas, como um **quadro na parede**:
+| Camada | No quadro | No CSS |
+| conteúdo | a foto | o texto |
+| `padding` | o paspatur (espaço branco em volta da foto) | espaço **dentro** da caixa |
+| `border` | a moldura | a borda |
+| `margin` | o espaço até o próximo quadro | espaço **fora** da caixa |
+```html
+<style>
+    .caixa {
+        background: #dbeafe;
+        padding: 20px;
+        border: 4px solid #2563eb;
+        margin: 20px;
+        border-radius: 16px;
+    }
+</style>
+<div class="caixa">Eu sou uma caixa com padding, borda, margem e cantos redondos!</div>
+<div class="caixa">Eu sou outra caixa.</div>
+```
+::exp 🔍 Detalhes de cada propriedade
+| Propriedade | Exemplo | Quer dizer |
+| `padding` | `padding: 16px;` | 16px de espaço por dentro, em todos os lados |
+| `margin` | `margin: 10px 0;` | 10px em cima e embaixo, 0 dos lados |
+| `border` | `border: 2px solid red;` | borda de 2px, **lisa**, vermelha |
+| `border-radius` | `border-radius: 50%;` | cantos tão redondos que vira **círculo** |
+| `width` | `width: 200px;` | largura da caixa |
+| `max-width` | `max-width: 500px;` | largura **máxima** (ótimo para celular) |
+| `box-shadow` | `box-shadow: 0 4px 12px rgba(0,0,0,0.2);` | sombra embaixo |
+> Truque para centralizar uma caixa na página: `max-width: 400px; margin: 0 auto;`. O `auto` divide o espaço que sobra igualmente dos dois lados.
+::exp 🎴 Exemplo: um cartão bonito
+```html
+<style>
+    body { background: #f1f5f9; font-family: sans-serif; }
+    .cartao {
+        background: white;
+        max-width: 280px;
+        margin: 30px auto;
+        padding: 20px;
+        border-radius: 18px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        text-align: center;
+    }
+</style>
+<div class="cartao">
+    <h2>🐲 Dragão</h2>
+    <p>Nível 12 · 340 XP</p>
+</div>
+```
+::quiz
+Qual propriedade dá espaço **dentro** da caixa, entre o texto e a borda?
+(x) `padding`
+( ) `margin`
+( ) `border`
+?? `padding` é por dentro. `margin` é por fora.
+::ex Botão de verdade
+Estilize a classe `.botao` para ter:
+1. Uma cor de fundo (`background`).
+2. `padding` (espaço dentro).
+3. `border-radius` (cantos redondos).
+::html
+::code
+<style>
+    .botao {
+
+    }
+</style>
+<div class="botao">Jogar agora</div>
+::sol
+<style>
+    .botao {
+        background: #22c55e;
+        color: white;
+        padding: 14px 24px;
+        border-radius: 14px;
+        display: inline-block;
+        font-weight: bold;
+    }
+</style>
+<div class="botao">Jogar agora</div>
+::check getComputedStyle(document.querySelector('.botao')).backgroundColor !== 'rgba(0, 0, 0, 0)' :: Dê uma cor de fundo: `background: ...;`.
+::check parseFloat(getComputedStyle(document.querySelector('.botao')).paddingTop) > 0 :: Coloque `padding` no botão, por exemplo `padding: 12px;`.
+::check parseFloat(getComputedStyle(document.querySelector('.botao')).borderTopLeftRadius) > 0 :: Arredonde os cantos com `border-radius: 12px;`.
+
+::lesson site-flex | Organizando com flex | Lado a lado e centralizado
+::note
+```html norun
+.linha { display: flex; gap: 10px; justify-content: center; align-items: center; }
+```
+- `display: flex` coloca os filhos **lado a lado**.
+- `flex-direction: column` um embaixo do outro · `flex-wrap: wrap` quebra linha.
+::exp 🧑‍🏫 O problema das caixas
+Normalmente, cada `div` fica **embaixo** da outra. Para colocar coisas **lado a lado** (como um menu ou uma fila de cartões), usamos o **flex**:
+```html
+<style>
+    .linha {
+        display: flex;
+        gap: 10px;
+    }
+    .item {
+        background: #fde68a;
+        padding: 20px;
+        border-radius: 12px;
+    }
+</style>
+<div class="linha">
+    <div class="item">🍎</div>
+    <div class="item">🍌</div>
+    <div class="item">🍇</div>
+</div>
+```
+Lendo em português: **"a caixa `.linha` organiza os filhos dela lado a lado, com 10px de espaço entre eles"**.
+!> O `display: flex` vai na caixa de **fora** (a mãe), não nos itens!
+::exp 🎯 Alinhando
+| Propriedade (na mãe) | Faz | Valores |
+| `justify-content` | alinha na **direção da fila** | `center`, `space-between`, `flex-end` |
+| `align-items` | alinha na **outra direção** | `center`, `flex-start`, `stretch` |
+| `flex-direction` | a direção da fila | `row` (lado a lado), `column` (empilhado) |
+| `flex-wrap` | quebra linha se não couber | `wrap` |
+| `gap` | espaço entre os itens | `8px`, `16px` |
+```html
+<style>
+    .menu {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #1e293b;
+        color: white;
+        padding: 12px 16px;
+    }
+</style>
+<div class="menu">
+    <strong>🐲 Meu Site</strong>
+    <span>Início · Jogos · Contato</span>
+</div>
+```
+::exp 🎯 O truque para centralizar no meio da tela
+```html
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #ede9fe;
+    }
+</style>
+<h1>Bem no meio! 🎯</h1>
+```
+`100vh` quer dizer **100% da altura da tela** (*viewport height*). Com `justify-content` e `align-items` em `center`, o conteúdo fica bem no meio.
+::quiz
+Onde se coloca o `display: flex`?
+( ) em cada item que vai ficar lado a lado
+(x) na caixa de fora, que contém os itens
+( ) no `<head>`
+?? O flex vai na "mãe". Ela organiza os filhos.
+::ex Barra de botões
+Faça a `div` com classe `.barra` colocar os 3 botões **lado a lado**, **centralizados**, com `gap` entre eles.
+::html
+::code
+<style>
+    .barra {
+
+    }
+    .barra div {
+        background: #8b5cf6;
+        color: white;
+        padding: 12px 18px;
+        border-radius: 12px;
+    }
+</style>
+<div class="barra">
+    <div>Jogar</div>
+    <div>Loja</div>
+    <div>Sair</div>
+</div>
+::sol
+<style>
+    .barra {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+    .barra div {
+        background: #8b5cf6;
+        color: white;
+        padding: 12px 18px;
+        border-radius: 12px;
+    }
+</style>
+<div class="barra">
+    <div>Jogar</div>
+    <div>Loja</div>
+    <div>Sair</div>
+</div>
+::check getComputedStyle(document.querySelector('.barra')).display === 'flex' :: Coloque `display: flex;` na `.barra`.
+::check getComputedStyle(document.querySelector('.barra')).justifyContent === 'center' :: Centralize com `justify-content: center;`.
+::check parseFloat(getComputedStyle(document.querySelector('.barra')).columnGap) > 0 :: Coloque espaço entre os botões com `gap: 10px;`.
+
+::lesson site-cel | Bonito no celular e com efeitos | responsivo, hover e transição
+::note
+- Sempre: `<meta name="viewport" content="width=device-width, initial-scale=1">`.
+- `max-width` + `width: 100%` em vez de largura fixa grande.
+- `button:active { }` quando toca · `transition: 0.2s` deixa a mudança suave.
+- `@media (min-width: 700px) { }` regras só para telas grandes.
+::exp 🧑‍🏫 Site responsivo
+**Responsivo** é o site que fica bom em **qualquer tela**: no celular, no tablet e no computador. Três regras resolvem quase tudo:
+1. A linha do `viewport` no `<head>`.
+2. Nunca use larguras fixas grandes (`width: 900px`). Use `max-width` e `%`.
+3. Use `flex-wrap: wrap` para os itens descerem quando não couberem.
+```html
+<style>
+    .galeria {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .foto {
+        flex: 1 1 120px;
+        height: 90px;
+        background: #fdba74;
+        border-radius: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 36px;
+    }
+</style>
+<div class="galeria">
+    <div class="foto">🏖️</div>
+    <div class="foto">🏔️</div>
+    <div class="foto">🌋</div>
+    <div class="foto">🏝️</div>
+</div>
+```
+`flex: 1 1 120px` quer dizer: **"cada foto tem uns 120px, mas pode crescer para preencher a linha"**. No celular ficam 2 por linha; no computador, 4.
+::exp 👆 Efeitos ao tocar: hover e active
+Você pode mudar o estilo **quando algo acontece**:
+| Seletor | Quando |
+| `button:hover` | o mouse está **em cima** (no computador) |
+| `button:active` | está sendo **tocado/apertado** |
+| `input:focus` | o campo está **selecionado** para digitar |
+```html
+<style>
+    button {
+        font-size: 20px;
+        padding: 14px 26px;
+        border: 0;
+        border-radius: 14px;
+        background: #f97316;
+        color: white;
+        transition: 0.15s;
+    }
+    button:active {
+        transform: scale(0.9);
+        background: #c2410c;
+    }
+</style>
+<button>Aperte e segure</button>
+```
+- `transform: scale(0.9)` encolhe para 90% do tamanho.
+- `transition: 0.15s` faz a mudança acontecer **suave**, em 0,15 segundo, em vez de pular.
+::exp 🖥️ Regras só para telas grandes: @media
+```html
+<style>
+    .caixa { background: #bbf7d0; padding: 20px; font-size: 18px; }
+    @media (min-width: 700px) {
+        .caixa { background: #bfdbfe; font-size: 28px; }
+    }
+</style>
+<div class="caixa">Verde no celular, azul em telas grandes!</div>
+```
+Lendo: **"se a tela tiver pelo menos 700px de largura, use estas regras"**. É assim que o mesmo site muda de cara no computador.
+::quiz
+O que o `transition: 0.2s` faz?
+( ) espera 0,2 segundo para mostrar o site
+(x) deixa as mudanças de estilo suaves, em 0,2 segundo
+( ) gira o elemento
+?? `transition` anima a mudança entre um estilo e outro.
+::ex Botão que afunda
+Faça o `button`:
+1. Ter `transition` (por exemplo `transition: 0.2s;`).
+2. Ficar menor quando apertado: `button:active { transform: scale(0.9); }`.
+::html
+::code
+<style>
+    button {
+        font-size: 22px;
+        padding: 14px 28px;
+        border: 0;
+        border-radius: 14px;
+        background: #ec4899;
+        color: white;
+    }
+
+</style>
+<button>Toque aqui</button>
+::sol
+<style>
+    button {
+        font-size: 22px;
+        padding: 14px 28px;
+        border: 0;
+        border-radius: 14px;
+        background: #ec4899;
+        color: white;
+        transition: 0.2s;
+    }
+    button:active {
+        transform: scale(0.9);
+    }
+</style>
+<button>Toque aqui</button>
+::need button:active\s*\{[^}]*transform :: crie `button:active { transform: scale(0.9); }`.
+::check parseFloat(getComputedStyle(document.querySelector('button')).transitionDuration) > 0 :: Coloque `transition: 0.2s;` dentro do `button { }`.
+
+::lesson site-proj2 | Projeto: Cartão de perfil | Juntando HTML e CSS | proj
+::note
+- Planeje: estrutura em HTML primeiro, depois o CSS.
+- Use classes, `padding`, `border-radius`, `box-shadow`, flex para centralizar.
+::exp 🧑‍🏫 Do esqueleto à roupa
+Agora você vai fazer um **cartão de perfil** bonito, como os de rede social. O segredo é ir por partes:
+1. **HTML primeiro**: uma `div class="cartao"` com emoji, nome, frase e etiquetas.
+2. **CSS da página**: fundo e centralizar com flex.
+3. **CSS do cartão**: fundo branco, `padding`, `border-radius`, sombra.
+4. **Detalhes**: cores, tamanhos, as etiquetas arredondadas.
+> Teste a cada passo: escreva um pouquinho, rode, veja. Assim, se algo der errado, você sabe exatamente onde foi.
+*> Quer ver um exemplo pronto? No **editor livre** (aba Código → Site → ✨) tem o exemplo "Cartão de perfil".
+::ex Meu cartão
+Crie uma página com:
+1. Uma `div` com `class="cartao"` contendo um `<h1>` (seu nome) e um `<p>`.
+2. O `.cartao` com `background`, `padding` e `border-radius`.
+3. O `body` usando `display: flex` para centralizar o cartão.
+::html
+::code
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meu cartão</title>
+    <style>
+
+    </style>
+</head>
+<body>
+
+</body>
+</html>
+::sol
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meu cartão</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: linear-gradient(135deg, #f97316, #db2777);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .cartao {
+            background: white;
+            padding: 24px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="cartao">
+        <div style="font-size: 60px">🐲</div>
+        <h1>Daniel</h1>
+        <p>Futuro criador de jogos!</p>
+    </div>
+</body>
+</html>
+::check document.querySelector('.cartao h1') && document.querySelector('.cartao p') :: Coloque um `<h1>` e um `<p>` **dentro** da `<div class="cartao">`.
+::check getComputedStyle(document.querySelector('.cartao')).backgroundColor !== 'rgba(0, 0, 0, 0)' :: Dê um `background` para o `.cartao`.
+::check parseFloat(getComputedStyle(document.querySelector('.cartao')).paddingTop) > 0 :: Coloque `padding` no `.cartao`.
+::check parseFloat(getComputedStyle(document.querySelector('.cartao')).borderTopLeftRadius) > 0 :: Arredonde o `.cartao` com `border-radius`.
+::check getComputedStyle(document.body).display === 'flex' :: Use `display: flex;` no `body` para centralizar.
+::after 🎨 Lindo! Agora seu site tem esqueleto e roupa. Falta o cérebro: o JavaScript!
+
+::module ⚡ | JavaScript na página | Intermediário
+::lesson site-dom | Mudando a página com JavaScript | script, querySelector, textContent
+::note
+```html norun
+<p id="msg">Oi</p>
+<script>
+    const msg = document.querySelector("#msg");
+    msg.textContent = "Tchau";
+    msg.style.color = "red";
+</script>
+```
+- O `<script>` fica **no fim** do `<body>`.
+- `querySelector` usa os mesmos seletores do CSS: `"h1"`, `".classe"`, `"#id"`.
+::exp 🧑‍🏫 Antes de começar
+Neste módulo você vai usar o que aprendeu no curso de **JavaScript**: variáveis (`let`, `const`), `if`, funções e textos com crase. Se ainda não chegou nas **Funções** do JavaScript, tudo bem: você pode ir fazendo os dois cursos juntos e voltar aqui quando chegar lá.
+::exp 🧠 O cérebro entra na página
+O JavaScript fica dentro de uma tag `<script>`. Lá, ele consegue **achar** qualquer elemento da página e **mudar** o que quiser:
+```html
+<h1 id="titulo">Olá!</h1>
+<p>Este texto não muda.</p>
+
+<script>
+    const titulo = document.querySelector("#titulo");
+    titulo.textContent = "O JavaScript mudou o título! 🎉";
+    titulo.style.color = "purple";
+</script>
+```
+Lendo linha por linha:
+1. `document.querySelector("#titulo")` → **"documento, ache o elemento com id titulo"**.
+2. `const titulo =` → guarda esse elemento numa caixinha chamada `titulo`.
+3. `titulo.textContent = "..."` → troca o **texto** dele.
+4. `titulo.style.color = "purple"` → muda a **cor**, igual ao CSS.
+> `document` é a página inteira. `querySelector` quer dizer "selecionar com seletor": usa os **mesmos seletores do CSS**.
+::exp 📍 Por que o script fica no fim?
+O navegador lê a página **de cima para baixo**. Se o `<script>` vier antes do `<h1>`, ele procura o título que **ainda não existe** e dá erro!
+| Onde | Resultado |
+| `<script>` antes dos elementos | ❌ `querySelector` devolve `null` (nada) |
+| `<script>` no fim do `<body>` | ✅ todos os elementos já existem |
+!> O erro "Cannot set properties of null" quase sempre quer dizer: o `querySelector` não achou nada. Confira o seletor (faltou `#` ou `.`?) e se o script está no fim.
+::exp 🔧 O que dá para mudar
+| Código | Muda |
+| `el.textContent = "oi"` | o texto |
+| `el.innerHTML = "<b>oi</b>"` | o HTML de dentro (com tags) |
+| `el.style.color = "red"` | um estilo (igual ao CSS) |
+| `el.style.fontSize = "30px"` | estilos com hífen viram camelCase: `font-size` → `fontSize` |
+| `img.src = "outra.png"` | um atributo |
+```html
+<p id="vida">❤️❤️❤️</p>
+<script>
+    const vida = document.querySelector("#vida");
+    vida.textContent = "❤️❤️";
+    vida.style.fontSize = "40px";
+    vida.style.backgroundColor = "#fee2e2";
+</script>
+```
+::quiz
+O que `document.querySelector(".botao")` faz?
+( ) cria um botão novo
+(x) acha o primeiro elemento com a classe `botao`
+( ) muda a cor dos botões
+?? `querySelector` **acha** um elemento usando um seletor do CSS.
+::ex Troca de nome
+Na página abaixo, use JavaScript para trocar o texto do `<h1 id="nome">` para `Daniel` (ou seu nome) e deixar ele **verde** com `style.color`.
+::html
+::code
+<h1 id="nome">???</h1>
+
+<script>
+
+</script>
+::sol
+<h1 id="nome">???</h1>
+
+<script>
+    const nome = document.querySelector("#nome");
+    nome.textContent = "Daniel";
+    nome.style.color = "green";
+</script>
+::need querySelector\( :: use `document.querySelector("#nome")` para achar o título.
+::check document.querySelector('#nome').textContent.trim() !== '???' && document.querySelector('#nome').textContent.trim() !== '' :: Troque o texto com `.textContent = "Seu nome"`.
+::check document.querySelector('#nome').style.color !== '' :: Mude a cor com `.style.color = "green"`.
+::hint `const nome = document.querySelector("#nome");`
+::hint Depois: `nome.textContent = "Daniel";` e `nome.style.color = "green";`
+
+::lesson site-click | Botões que funcionam | addEventListener e click
+::note
+```html norun
+botao.addEventListener("click", () => {
+    // o que fazer quando tocar
+});
+```
+- O código dentro das `{ }` só roda **quando** a pessoa toca.
+- Variáveis que guardam o estado (pontos, vidas) ficam **fora** da função.
+::exp 🧑‍🏫 Ficar de olho
+Até agora o código rodava **uma vez** e pronto. Num site de verdade, as coisas acontecem **quando a pessoa faz algo**: tocar, digitar, rolar. Isso se chama **evento**.
+```html
+<button id="botao">Toque em mim</button>
+<p id="msg"></p>
+
+<script>
+    const botao = document.querySelector("#botao");
+    const msg = document.querySelector("#msg");
+
+    botao.addEventListener("click", () => {
+        msg.textContent = "Você tocou no botão! 🎉";
+    });
+</script>
+```
+Lendo em português: **"botão, fique de olho: quando acontecer um click, faça o que está nas chaves"**.
+| Pedaço | Quer dizer |
+| `addEventListener` | "adicione um ouvinte de evento" (fique escutando) |
+| `"click"` | o evento: toque ou clique |
+| `() => { ... }` | a função que roda **cada vez** que tocar |
+::exp 🔢 O contador: guardando o estado
+```html
+<h1 id="numero">0</h1>
+<button id="mais">+1</button>
+
+<script>
+    let total = 0;
+    const numero = document.querySelector("#numero");
+
+    document.querySelector("#mais").addEventListener("click", () => {
+        total = total + 1;
+        numero.textContent = total;
+    });
+</script>
+```
+Passo a passo de cada toque:
+1. `total = total + 1` → a caixinha soma 1.
+2. `numero.textContent = total` → mostra o número novo na tela.
+!> O `let total = 0` fica **fora** da função. Se ficasse dentro, voltaria a 0 em todo toque!
+::exp 🎛️ Outros eventos
+| Evento | Acontece quando |
+| `"click"` | toca ou clica |
+| `"input"` | digita algo num campo |
+| `"keydown"` | aperta uma tecla |
+| `"pointermove"` | arrasta o dedo / mouse |
+| `"submit"` | envia um formulário |
+::quiz
+Por que `let pontos = 0` fica **fora** do `addEventListener`?
+( ) porque dentro dá erro
+(x) para não voltar a zero toda vez que tocar
+( ) porque `let` não funciona dentro de funções
+?? O código dentro das chaves roda a cada toque. Se a variável fosse criada lá, voltaria a 0 sempre.
+::ex Botão de curtir
+Faça o botão `#curtir` somar **1** curtida a cada toque e mostrar o total no `<span id="total">`.
+::html
+::code
+<button id="curtir">❤️ Curtir</button>
+<p>Curtidas: <span id="total">0</span></p>
+
+<script>
+
+</script>
+::sol
+<button id="curtir">❤️ Curtir</button>
+<p>Curtidas: <span id="total">0</span></p>
+
+<script>
+    let curtidas = 0;
+    const total = document.querySelector("#total");
+    document.querySelector("#curtir").addEventListener("click", () => {
+        curtidas++;
+        total.textContent = curtidas;
+    });
+</script>
+::need addEventListener\(\s*["']click["'] :: use `addEventListener("click", ...)` no botão.
+::check (() => { const b = document.querySelector('#curtir'); b.click(); b.click(); b.click(); return document.querySelector('#total').textContent.trim() === '3'; })() :: Toquei 3 vezes e o total não mostrou `3`. Some 1 a cada toque e mostre no `#total`.
+::hint Crie `let curtidas = 0;` fora da função.
+::hint Dentro do click: `curtidas++;` e `total.textContent = curtidas;`
+
+::lesson site-input | Lendo o que a pessoa digita | input e value
+::note
+- `<input id="campo" placeholder="Digite...">`
+- `campo.value` é o texto digitado (sempre **texto**!). Para número: `Number(campo.value)`.
+- `campo.value = ""` limpa o campo.
+::exp 🧑‍🏫 Campos de texto
+O `<input>` é a caixinha onde a pessoa digita. Para ler o que foi digitado, usamos `.value`:
+```html
+<input id="nome" placeholder="Qual é seu nome?">
+<button id="ok">OK</button>
+<h2 id="ola"></h2>
+
+<script>
+    const nome = document.querySelector("#nome");
+    document.querySelector("#ok").addEventListener("click", () => {
+        document.querySelector("#ola").textContent = `Olá, ${nome.value}! 👋`;
+    });
+</script>
+```
+| Pedaço | Quer dizer |
+| `<input>` | caixa de digitar (não fecha, igual ao `img`) |
+| `placeholder` | o texto cinza de exemplo que some quando digita |
+| `nome.value` | **o que está escrito** na caixa agora |
+> É como o `prompt` do curso de JavaScript, só que muito mais bonito e dentro da página!
+::exp 🔢 Números: cuidado!
+Igual ao `prompt`, o `.value` é sempre **texto**. Para fazer conta, use `Number()`:
+```html
+<input id="a" type="number" value="5"> + <input id="b" type="number" value="3">
+<button id="somar">=</button>
+<strong id="res"></strong>
+
+<script>
+    document.querySelector("#somar").addEventListener("click", () => {
+        const a = Number(document.querySelector("#a").value);
+        const b = Number(document.querySelector("#b").value);
+        document.querySelector("#res").textContent = a + b;
+    });
+</script>
+```
+!> Sem o `Number()`, `"5" + "3"` daria `"53"`!
+| Tipo de input | Mostra |
+| `type="text"` | texto normal (o padrão) |
+| `type="number"` | teclado de números no celular |
+| `type="password"` | esconde com bolinhas |
+| `type="color"` | escolhedor de cor |
+| `type="range"` | uma barrinha deslizante |
+::exp ⚡ Reagindo enquanto digita
+Com o evento `"input"`, o código roda **a cada letra**:
+```html
+<input id="t" placeholder="Digite algo">
+<p>Letras: <strong id="n">0</strong></p>
+<script>
+    const t = document.querySelector("#t");
+    t.addEventListener("input", () => {
+        document.querySelector("#n").textContent = t.value.length;
+    });
+</script>
+```
+::quiz
+O que `campo.value` devolve quando a pessoa digita `10`?
+( ) o número 10
+(x) o texto "10"
+( ) undefined
+?? Tudo que vem do input é texto. Use `Number(campo.value)` para virar número.
+::ex Calculadora de dobro
+Quando tocar no botão `#ok`, mostre no `#res` o **dobro** do número digitado no `#num`.
+::html
+::code
+<input id="num" type="number" placeholder="Um número">
+<button id="ok">Dobrar</button>
+<p id="res"></p>
+
+<script>
+
+</script>
+::sol
+<input id="num" type="number" placeholder="Um número">
+<button id="ok">Dobrar</button>
+<p id="res"></p>
+
+<script>
+    document.querySelector("#ok").addEventListener("click", () => {
+        const n = Number(document.querySelector("#num").value);
+        document.querySelector("#res").textContent = n * 2;
+    });
+</script>
+::need \.value :: leia o número com `.value`.
+::check (() => { document.querySelector('#num').value = '21'; document.querySelector('#ok').click(); return document.querySelector('#res').textContent.includes('42'); })() :: Digitei 21 e não apareceu 42 no `#res`. Use `Number(...value) * 2`.
+::check (() => { document.querySelector('#num').value = '7'; document.querySelector('#ok').click(); return document.querySelector('#res').textContent.includes('14'); })() :: Com 7 tinha que aparecer 14.
+::hint Dentro do click: `const n = Number(document.querySelector("#num").value);`
+::hint Depois: `document.querySelector("#res").textContent = n * 2;`
+
+::lesson site-criar | Criando elementos | createElement, append, innerHTML
+::note
+```html norun
+const li = document.createElement("li");
+li.textContent = "Novo item";
+lista.append(li);
+```
+- `lista.innerHTML = ""` apaga tudo de dentro.
+- `el.remove()` tira o elemento da página.
+::exp 🧑‍🏫 Fabricando pedaços da página
+Às vezes você não sabe antes quantos itens vai ter (uma lista de tarefas, comentários, mensagens). Aí o JavaScript **cria** elementos novos:
+```html
+<ul id="lista"></ul>
+<script>
+    const lista = document.querySelector("#lista");
+    const frutas = ["Maçã 🍎", "Banana 🍌", "Uva 🍇"];
+
+    for (const fruta of frutas) {
+        const li = document.createElement("li");
+        li.textContent = fruta;
+        lista.append(li);
+    }
+</script>
+```
+Para cada fruta, 3 passos:
+1. `document.createElement("li")` → **fabrica** um `<li>` novo (ainda invisível).
+2. `li.textContent = fruta` → escreve o texto nele.
+3. `lista.append(li)` → **coloca** dentro da lista, e aí ele aparece!
+> É como fazer um bolo: primeiro prepara (create), depois decora (textContent) e só então coloca na mesa (append).
+::exp ➕ Adicionando com um botão
+```html
+<input id="txt" placeholder="Novo item">
+<button id="add">Adicionar</button>
+<ul id="lista"></ul>
+<script>
+    const txt = document.querySelector("#txt");
+    const lista = document.querySelector("#lista");
+    document.querySelector("#add").addEventListener("click", () => {
+        if (txt.value.trim() === "") return;
+        const li = document.createElement("li");
+        li.textContent = txt.value;
+        li.addEventListener("click", () => li.remove());
+        lista.append(li);
+        txt.value = "";
+    });
+</script>
+```
+- `if (txt.value.trim() === "") return;` → se o campo estiver vazio, **para** e não faz nada.
+- `li.remove()` → toque num item para **apagar**.
+- `txt.value = ""` → limpa o campo para a próxima.
+::exp ⚡ O jeito rápido: innerHTML
+Também dá para escrever o HTML direto como texto:
+```html
+<div id="caixa"></div>
+<script>
+    const nomes = ["Ana", "Leo", "Bia"];
+    const caixa = document.querySelector("#caixa");
+    caixa.innerHTML = nomes.map(n => `<p>👤 ${n}</p>`).join("");
+</script>
+```
+!> Cuidado: nunca use `innerHTML` com o texto que a **pessoa digitou**. Se alguém digitar uma tag, ela vira HTML de verdade. Para o que vem de input, use `textContent`.
+::quiz
+Depois do `createElement("li")`, o que falta para o item **aparecer**?
+( ) nada, ele já aparece
+(x) colocar na página com `append`
+( ) dar um `console.log`
+?? O `createElement` só fabrica. Ele aparece quando você coloca na página com `append`.
+::ex Lista de convidados
+Quando tocar em `#add`, crie um `<li>` com o texto do `#nome` e coloque na `#lista`. Depois, limpe o campo.
+::html
+::code
+<input id="nome" placeholder="Nome do convidado">
+<button id="add">Adicionar</button>
+<ul id="lista"></ul>
+
+<script>
+
+</script>
+::sol
+<input id="nome" placeholder="Nome do convidado">
+<button id="add">Adicionar</button>
+<ul id="lista"></ul>
+
+<script>
+    const nome = document.querySelector("#nome");
+    const lista = document.querySelector("#lista");
+    document.querySelector("#add").addEventListener("click", () => {
+        const li = document.createElement("li");
+        li.textContent = nome.value;
+        lista.append(li);
+        nome.value = "";
+    });
+</script>
+::need createElement\( :: crie o item com `document.createElement("li")`.
+::check (() => { const n = document.querySelector('#nome'), b = document.querySelector('#add'); n.value = 'Ana'; b.click(); n.value = 'Leo'; b.click(); const li = [...document.querySelectorAll('#lista li')].map(x => x.textContent.trim()); return li.length === 2 && li[0] === 'Ana' && li[1] === 'Leo'; })() :: Adicionei Ana e Leo, mas a lista não ficou com os dois `<li>`. Confira o `append`.
+::check document.querySelector('#nome').value === '' :: Limpe o campo depois de adicionar: `nome.value = "";`.
+
+::lesson site-classlist | Mostrar, esconder e modo escuro | classList
+::note
+- `el.classList.add("x")` · `.remove("x")` · `.toggle("x")` (liga/desliga) · `.contains("x")`.
+- Deixe o visual no CSS (`.escuro { }`) e só troque a classe pelo JavaScript.
+- `el.hidden = true` esconde.
+::exp 🧑‍🏫 O interruptor de classes
+Em vez de mudar estilo por estilo no JavaScript, o jeito profissional é: **escrever o visual no CSS** e o JavaScript só **liga e desliga uma classe**.
+```html
+<style>
+    body { font-family: sans-serif; transition: 0.3s; }
+    body.escuro { background: #111827; color: white; }
+</style>
+<h1>Modo escuro 🌙</h1>
+<button id="tema">Trocar tema</button>
+
+<script>
+    document.querySelector("#tema").addEventListener("click", () => {
+        document.body.classList.toggle("escuro");
+    });
+</script>
+```
+`toggle` é um **interruptor**: se a classe não está, coloca. Se está, tira.
+| Comando | Faz |
+| `classList.add("escuro")` | coloca a classe |
+| `classList.remove("escuro")` | tira |
+| `classList.toggle("escuro")` | liga/desliga |
+| `classList.contains("escuro")` | pergunta: tem? (`true`/`false`) |
+::exp 👀 Mostrar e esconder
+```html
+<style>
+    .escondido { display: none; }
+    .segredo { background: #fef08a; padding: 12px; border-radius: 10px; }
+</style>
+<button id="ver">Mostrar segredo</button>
+<div id="seg" class="segredo escondido">🤫 O baú está atrás da cachoeira!</div>
+<script>
+    const seg = document.querySelector("#seg");
+    document.querySelector("#ver").addEventListener("click", () => {
+        seg.classList.toggle("escondido");
+    });
+</script>
+```
+`display: none` faz o elemento **sumir** da tela. É assim que funcionam menus que abrem e fecham, abas e janelinhas!
+::quiz
+O que `classList.toggle("ativo")` faz se o elemento **já tem** a classe `ativo`?
+( ) coloca de novo
+(x) tira a classe
+( ) dá erro
+?? `toggle` é um interruptor: liga se está desligado, desliga se está ligado.
+::ex Lâmpada
+Quando tocar no botão `#interruptor`, ligue/desligue a classe `acesa` na `#lampada`.
+::html
+::code
+<style>
+    #lampada { font-size: 80px; filter: grayscale(1); transition: 0.3s; }
+    #lampada.acesa { filter: none; }
+</style>
+<div id="lampada">💡</div>
+<button id="interruptor">Ligar / desligar</button>
+
+<script>
+
+</script>
+::sol
+<style>
+    #lampada { font-size: 80px; filter: grayscale(1); transition: 0.3s; }
+    #lampada.acesa { filter: none; }
+</style>
+<div id="lampada">💡</div>
+<button id="interruptor">Ligar / desligar</button>
+
+<script>
+    const lampada = document.querySelector("#lampada");
+    document.querySelector("#interruptor").addEventListener("click", () => {
+        lampada.classList.toggle("acesa");
+    });
+</script>
+::need classList :: use `classList.toggle("acesa")`.
+::check (() => { const l = document.querySelector('#lampada'), b = document.querySelector('#interruptor'); b.click(); const a = l.classList.contains('acesa'); b.click(); return a && !l.classList.contains('acesa'); })() :: Ao tocar a lâmpada tem que acender, e ao tocar de novo, apagar. Use `toggle`.
+
+::lesson site-proj3 | Projeto: Lista de tarefas | Seu primeiro app | proj
+::note
+- Um app = HTML (campo, botão, lista) + CSS (visual) + JavaScript (adicionar, marcar, apagar).
+- Guarde os dados numa **lista (array)** e tenha uma função `mostrar()` que desenha tudo.
+::exp 🧑‍🏫 Pensando como programador
+Um app de tarefas parece grande, mas é feito de pedaços pequenos que você já sabe:
+| O app precisa... | Você usa |
+| um campo e um botão | `<input>`, `<button>` |
+| guardar as tarefas | um **array**: `let tarefas = [];` |
+| adicionar | `push` no click do botão |
+| desenhar a lista | uma função `mostrar()` com `createElement` |
+| marcar como feita | `classList.toggle` |
+::exp 🧱 O padrão "dados + mostrar"
+Quase todo app é assim: os **dados** ficam numa variável, e uma função **mostrar** apaga e redesenha a tela a partir deles.
+```html
+<ul id="lista"></ul>
+<button id="add">Adicionar tarefa</button>
+<script>
+    let tarefas = ["Estudar", "Jogar"];
+    const lista = document.querySelector("#lista");
+
+    function mostrar() {
+        lista.innerHTML = "";
+        for (const t of tarefas) {
+            const li = document.createElement("li");
+            li.textContent = t;
+            lista.append(li);
+        }
+    }
+
+    document.querySelector("#add").addEventListener("click", () => {
+        tarefas.push("Tarefa " + (tarefas.length + 1));
+        mostrar();
+    });
+
+    mostrar();
+</script>
+```
+Sempre que os dados mudam → chame `mostrar()`. Simples e organizado!
+::ex Meu app de tarefas
+Faça o app funcionar:
+1. Ao tocar em `#add`, coloque o texto do `#tarefa` como um `<li>` na `#lista` (e limpe o campo).
+2. Não adicione se o campo estiver **vazio**.
+3. Ao tocar num `<li>`, ligue/desligue a classe `feita` nele.
+::html
+::code
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tarefas</title>
+    <style>
+        body { font-family: sans-serif; padding: 16px; }
+        .feita { text-decoration: line-through; opacity: 0.5; }
+        li { padding: 8px; }
+    </style>
+</head>
+<body>
+    <h1>✅ Tarefas</h1>
+    <input id="tarefa" placeholder="Nova tarefa">
+    <button id="add">Adicionar</button>
+    <ul id="lista"></ul>
+
+    <script>
+
+    </script>
+</body>
+</html>
+::sol
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tarefas</title>
+    <style>
+        body { font-family: sans-serif; padding: 16px; }
+        .feita { text-decoration: line-through; opacity: 0.5; }
+        li { padding: 8px; }
+    </style>
+</head>
+<body>
+    <h1>✅ Tarefas</h1>
+    <input id="tarefa" placeholder="Nova tarefa">
+    <button id="add">Adicionar</button>
+    <ul id="lista"></ul>
+
+    <script>
+        const campo = document.querySelector("#tarefa");
+        const lista = document.querySelector("#lista");
+        document.querySelector("#add").addEventListener("click", () => {
+            if (campo.value.trim() === "") return;
+            const li = document.createElement("li");
+            li.textContent = campo.value;
+            li.addEventListener("click", () => li.classList.toggle("feita"));
+            lista.append(li);
+            campo.value = "";
+        });
+    </script>
+</body>
+</html>
+::check (() => { const c = document.querySelector('#tarefa'), b = document.querySelector('#add'); c.value = 'Estudar'; b.click(); return document.querySelectorAll('#lista li').length === 1 && document.querySelector('#lista li').textContent.includes('Estudar'); })() :: Escrevi "Estudar" e toquei em Adicionar, mas não apareceu um `<li>` com esse texto.
+::check document.querySelector('#tarefa').value === '' :: Limpe o campo depois de adicionar.
+::check (() => { const c = document.querySelector('#tarefa'); c.value = '   '; document.querySelector('#add').click(); return document.querySelectorAll('#lista li').length === 1; })() :: Com o campo vazio, não pode adicionar nada. Use `if (campo.value.trim() === "") return;`.
+::check (() => { const li = document.querySelector('#lista li'); li.click(); const a = li.classList.contains('feita'); li.click(); return a && !li.classList.contains('feita'); })() :: Ao tocar numa tarefa, ligue/desligue a classe `feita` com `classList.toggle`.
+::after 🏆 Você fez um app de verdade! No próximo módulo ele vai lembrar das tarefas mesmo depois de fechar.
+
+::module 💾 | Apps de verdade | Avançado
+::lesson site-storage | Lembrando das coisas | localStorage e JSON
+::note
+```html norun
+localStorage.setItem("nome", "Daniel");     // guarda
+const nome = localStorage.getItem("nome");  // pega (ou null)
+localStorage.setItem("lista", JSON.stringify(lista));
+const lista = JSON.parse(localStorage.getItem("lista")) || [];
+```
+- Guarda só **texto**. Listas e objetos: `JSON.stringify` para guardar, `JSON.parse` para pegar.
+::exp 🧑‍🏫 O problema
+Faça o app de tarefas, feche e abra de novo: **tudo some**! As variáveis só existem enquanto a página está aberta.
+
+Para lembrar das coisas, o navegador tem uma **gaveta** só do seu site: o `localStorage`. O que você guarda lá **continua lá** mesmo fechando o navegador ou desligando o celular.
+| Comando | Em português |
+| `localStorage.setItem("nome", "Daniel")` | guarde "Daniel" na gaveta com a etiqueta "nome" |
+| `localStorage.getItem("nome")` | pegue o que está na gaveta "nome" |
+| `localStorage.removeItem("nome")` | jogue fora o que está na gaveta "nome" |
+> Se a gaveta estiver vazia, o `getItem` devolve `null`.
+::exp 👋 Exemplo: lembrar o nome
+```html
+<input id="nome" placeholder="Seu nome">
+<button id="salvar">Salvar</button>
+<h2 id="ola"></h2>
+<script>
+    const ola = document.querySelector("#ola");
+    const salvo = localStorage.getItem("nome");
+    if (salvo) {
+        ola.textContent = `Bem-vindo de volta, ${salvo}! 👋`;
+    }
+    document.querySelector("#salvar").addEventListener("click", () => {
+        const n = document.querySelector("#nome").value;
+        localStorage.setItem("nome", n);
+        ola.textContent = `Prazer, ${n}! Vou lembrar de você.`;
+    });
+</script>
+```
+Rode, digite seu nome e salve. Depois aperte **Rodar de novo**: ele lembra! 🧠
+1. Quando a página abre, ela olha a gaveta.
+2. **Se** tiver um nome, dá boas-vindas.
+3. Quando salva, guarda o nome na gaveta.
+::exp 📦 Guardando listas: JSON
+O `localStorage` só guarda **texto**. Para guardar uma lista ou objeto, transformamos em texto com **JSON**:
+```html
+<p id="out"></p>
+<script>
+    const tarefas = ["Estudar", "Jogar"];
+    const texto = JSON.stringify(tarefas);
+    localStorage.setItem("tarefas", texto);
+
+    const devolta = JSON.parse(localStorage.getItem("tarefas"));
+    document.querySelector("#out").textContent = `Texto guardado: ${texto} · De volta é lista? ${Array.isArray(devolta)}`;
+</script>
+```
+| Comando | Faz |
+| `JSON.stringify(lista)` | lista → texto `'["Estudar","Jogar"]'` |
+| `JSON.parse(texto)` | texto → lista de volta |
+::exp 🔁 O padrão que todo app usa
+```html norun
+let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+
+function salvar() {
+    localStorage.setItem("tarefas", JSON.stringify(tarefas));
+}
+```
+- O `|| []` quer dizer: **"se não tiver nada guardado (null), comece com uma lista vazia"**.
+- Toda vez que mudar a lista → chame `salvar()`.
+!> O `localStorage` fica **no seu celular**, naquele navegador. Não vai para outros aparelhos, e se você limpar os dados do navegador, ele some.
+::quiz
+O que `JSON.stringify([1, 2])` faz?
+( ) soma os números
+(x) transforma a lista em texto, para poder guardar
+( ) apaga a lista
+?? O `localStorage` só guarda texto. `stringify` vira texto, `parse` volta a ser lista.
+::ex Recado salvo
+Quando tocar em `#salvar`, guarde o texto do `#recado` no `localStorage` com a chave `"recado"`. Quando a página abrir, mostre o recado salvo no `#mostra`.
+::html
+::code
+<input id="recado" placeholder="Escreva um recado">
+<button id="salvar">Salvar</button>
+<p>Recado salvo: <strong id="mostra"></strong></p>
+
+<script>
+
+</script>
+::sol
+<input id="recado" placeholder="Escreva um recado">
+<button id="salvar">Salvar</button>
+<p>Recado salvo: <strong id="mostra"></strong></p>
+
+<script>
+    const mostra = document.querySelector("#mostra");
+    mostra.textContent = localStorage.getItem("recado") || "";
+    document.querySelector("#salvar").addEventListener("click", () => {
+        const r = document.querySelector("#recado").value;
+        localStorage.setItem("recado", r);
+        mostra.textContent = r;
+    });
+</script>
+::need getItem\(\s*["']recado :: mostre o recado guardado com `localStorage.getItem("recado")` quando a página abrir.
+::check (() => { const v = 'teste' + Math.floor(Math.random() * 1000); document.querySelector('#recado').value = v; document.querySelector('#salvar').click(); return localStorage.getItem('recado') === v; })() :: Escrevi um recado e salvei, mas ele não foi para o `localStorage` com a chave `"recado"`.
+::hint Para salvar: `localStorage.setItem("recado", texto);`
+::hint Ao abrir: `mostra.textContent = localStorage.getItem("recado") || "";`
+
+::lesson site-tempo | Tempo e relógios | setTimeout, setInterval, Date
+::note
+- `setTimeout(funcao, 1000)` roda **uma vez** depois de 1 segundo.
+- `setInterval(funcao, 1000)` roda **a cada** 1 segundo. `clearInterval(id)` para.
+- `new Date()` é a data e hora de agora.
+::exp 🧑‍🏫 O tempo em milissegundos
+No JavaScript, o tempo é medido em **milissegundos** (ms): **1000 ms = 1 segundo**.
+| Comando | Em português |
+| `setTimeout(f, 2000)` | "daqui a 2 segundos, rode `f` (uma vez)" |
+| `setInterval(f, 1000)` | "a cada 1 segundo, rode `f` (para sempre)" |
+| `clearInterval(id)` | "pare aquele intervalo" |
+```html
+<h1 id="msg">Espere...</h1>
+<script>
+    setTimeout(() => {
+        document.querySelector("#msg").textContent = "Bu! 👻";
+    }, 2000);
+</script>
+```
+::exp ⏱️ Um cronômetro
+```html
+<h1 id="seg">0</h1>
+<button id="iniciar">Iniciar</button>
+<button id="parar">Parar</button>
+<script>
+    let segundos = 0;
+    let relogio = null;
+    const seg = document.querySelector("#seg");
+
+    document.querySelector("#iniciar").addEventListener("click", () => {
+        if (relogio) return;
+        relogio = setInterval(() => {
+            segundos++;
+            seg.textContent = segundos;
+        }, 1000);
+    });
+
+    document.querySelector("#parar").addEventListener("click", () => {
+        clearInterval(relogio);
+        relogio = null;
+    });
+</script>
+```
+- `relogio = setInterval(...)` guarda o "número" do intervalo, para poder parar depois.
+- `if (relogio) return;` evita ligar **dois** relógios ao mesmo tempo se tocar duas vezes.
+::exp 🕐 Que horas são?
+```html
+<h1 id="hora"></h1>
+<script>
+    function atualizar() {
+        const agora = new Date();
+        document.querySelector("#hora").textContent = agora.toLocaleTimeString("pt-BR");
+    }
+    atualizar();
+    setInterval(atualizar, 1000);
+</script>
+```
+| Código | Dá |
+| `new Date()` | agora |
+| `agora.getHours()` | a hora (0 a 23) |
+| `agora.getMinutes()` | os minutos |
+| `agora.toLocaleTimeString("pt-BR")` | `14:35:07` |
+| `agora.toLocaleDateString("pt-BR")` | `25/12/2026` |
+::quiz
+Quantos milissegundos tem **meio segundo**?
+( ) 50
+(x) 500
+( ) 5000
+?? 1 segundo = 1000 ms. Meio segundo = 500 ms.
+::ex Contador automático
+Use `setInterval` para somar **1** no `#n` a cada **100 ms**.
+::html
+::code
+<h1 id="n">0</h1>
+
+<script>
+    let n = 0;
+
+</script>
+::sol
+<h1 id="n">0</h1>
+
+<script>
+    let n = 0;
+    setInterval(() => {
+        n++;
+        document.querySelector("#n").textContent = n;
+    }, 100);
+</script>
+::need setInterval\( :: use `setInterval(() => { ... }, 100);`.
+::check Number(document.querySelector('#n').textContent) >= 2 :: O número não está subindo sozinho. Dentro do `setInterval`, some 1 e mostre no `#n`.
+
+::lesson site-jogo | Projeto: Jogo de clicar | Pontos, tempo e recorde | proj
+::note
+- Juntou tudo: eventos (toques), estado (pontos), tempo (`setInterval`) e `localStorage` (recorde).
+::exp 🧑‍🏫 O plano do jogo
+Um jogo simples de **toque rápido**: um alvo 🎯 aparece, cada toque vale 1 ponto, e o recorde fica salvo.
+| Parte | Código |
+| alvo para tocar | `<button id="alvo">🎯</button>` |
+| pontos | `let pontos = 0;` + `textContent` |
+| recorde salvo | `localStorage` com `Number(...)` |
+| o alvo pula de lugar | `style.left` e `style.top` com `Math.random()` |
+```html
+<style>
+    body { margin: 0; height: 320px; position: relative; font-family: sans-serif; background: #ecfccb; }
+    #alvo { position: absolute; font-size: 44px; border: 0; background: none; transition: 0.1s; }
+    #placar { padding: 10px; font-weight: bold; }
+</style>
+<div id="placar">Pontos: 0</div>
+<button id="alvo" style="left: 40%; top: 40%">🎯</button>
+<script>
+    let pontos = 0;
+    const alvo = document.querySelector("#alvo");
+    alvo.addEventListener("click", () => {
+        pontos++;
+        document.querySelector("#placar").textContent = "Pontos: " + pontos;
+        alvo.style.left = Math.random() * 80 + "%";
+        alvo.style.top = Math.random() * 70 + 10 + "%";
+    });
+</script>
+```
+- `position: absolute` deixa você colocar o alvo **em qualquer lugar** com `left` e `top`.
+- `Math.random() * 80` dá um número de 0 a 80. Com `+ "%"`, vira uma posição na tela.
+::exp 🏆 O recorde
+```html norun
+let recorde = Number(localStorage.getItem("recorde")) || 0;
+
+if (pontos > recorde) {
+    recorde = pontos;
+    localStorage.setItem("recorde", recorde);
+}
+```
+- `Number(...) || 0` → transforma em número; se não tiver nada, começa em 0.
+- **Se** os pontos passaram o recorde, atualiza e guarda.
+::ex Toque rápido
+Faça o jogo funcionar:
+1. Cada toque no `#alvo` soma 1 ponto e mostra no `#pontos`.
+2. Se os pontos passarem o recorde, guarde no `localStorage` com a chave `"recorde"` e mostre no `#recorde`.
+::html
+::code
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Toque rápido</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #ecfccb; }
+        #alvo { font-size: 60px; border: 0; background: none; }
+    </style>
+</head>
+<body>
+    <p>Pontos: <strong id="pontos">0</strong> · Recorde: <strong id="recorde">0</strong></p>
+    <button id="alvo">🎯</button>
+
+    <script>
+        let pontos = 0;
+        let recorde = Number(localStorage.getItem("recorde")) || 0;
+        document.querySelector("#recorde").textContent = recorde;
+
+    </script>
+</body>
+</html>
+::sol
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Toque rápido</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #ecfccb; }
+        #alvo { font-size: 60px; border: 0; background: none; }
+    </style>
+</head>
+<body>
+    <p>Pontos: <strong id="pontos">0</strong> · Recorde: <strong id="recorde">0</strong></p>
+    <button id="alvo">🎯</button>
+
+    <script>
+        let pontos = 0;
+        let recorde = Number(localStorage.getItem("recorde")) || 0;
+        document.querySelector("#recorde").textContent = recorde;
+
+        document.querySelector("#alvo").addEventListener("click", () => {
+            pontos++;
+            document.querySelector("#pontos").textContent = pontos;
+            if (pontos > recorde) {
+                recorde = pontos;
+                localStorage.setItem("recorde", recorde);
+                document.querySelector("#recorde").textContent = recorde;
+            }
+        });
+    </script>
+</body>
+</html>
+::check (() => { const a = document.querySelector('#alvo'); for (let i = 0; i < 4; i++) a.click(); return document.querySelector('#pontos').textContent.trim() === '4'; })() :: Toquei 4 vezes no alvo e os pontos não mostraram `4`.
+::check Number(localStorage.getItem('recorde')) >= 4 :: O recorde não foi guardado. Quando `pontos > recorde`, faça `localStorage.setItem("recorde", recorde)`.
+::check Number(document.querySelector('#recorde').textContent) >= 4 :: Mostre o recorde novo no `#recorde`.
+::after 🎮 Você fez um jogo com recorde salvo! Rode de novo: o recorde continua lá.
+
+::lesson site-app | Projeto: App de tarefas que lembra | O app completo | proj
+::note
+- Dados (`tarefas`) + `salvar()` + `mostrar()`. Mudou os dados → `salvar()` e `mostrar()`.
+::exp 🧑‍🏫 O app completo
+Agora você junta o **app de tarefas** com o **localStorage**. Repare na organização: é o mesmo padrão de apps grandes, como o Pastas Online!
+```html norun
+let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+
+function salvar() {
+    localStorage.setItem("tarefas", JSON.stringify(tarefas));
+}
+
+function mostrar() {
+    lista.innerHTML = "";
+    tarefas.forEach((t, i) => {
+        const li = document.createElement("li");
+        li.textContent = t;
+        li.addEventListener("click", () => {
+            tarefas.splice(i, 1);   // apaga a tarefa número i
+            salvar();
+            mostrar();
+        });
+        lista.append(li);
+    });
+}
+```
+| Função | Trabalho |
+| `salvar()` | guarda a lista na gaveta |
+| `mostrar()` | redesenha a tela a partir da lista |
+| `tarefas.splice(i, 1)` | tira 1 item na posição `i` |
+> Cada função tem **um trabalho só**. Isso deixa o código fácil de entender e de consertar.
+*> Quer ver um app desses completo e bonito? No **editor livre** → Site → ✨ → "Lista de tarefas (salva sozinha)".
+::ex Tarefas salvas
+Complete o app:
+1. `adicionar`: ao tocar em `#add`, coloque o texto do `#campo` no array `tarefas`, salve e mostre.
+2. `salvar()`: guarde `tarefas` no `localStorage` com a chave `"tarefas"` (use `JSON.stringify`).
+3. `mostrar()`: crie um `<li>` para cada tarefa dentro da `#lista`.
+::html
+::code
+<input id="campo" placeholder="Nova tarefa">
+<button id="add">Adicionar</button>
+<ul id="lista"></ul>
+
+<script>
+    let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+    const lista = document.querySelector("#lista");
+    const campo = document.querySelector("#campo");
+
+    function salvar() {
+
+    }
+
+    function mostrar() {
+
+    }
+
+    document.querySelector("#add").addEventListener("click", () => {
+
+    });
+
+    mostrar();
+</script>
+::sol
+<input id="campo" placeholder="Nova tarefa">
+<button id="add">Adicionar</button>
+<ul id="lista"></ul>
+
+<script>
+    let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+    const lista = document.querySelector("#lista");
+    const campo = document.querySelector("#campo");
+
+    function salvar() {
+        localStorage.setItem("tarefas", JSON.stringify(tarefas));
+    }
+
+    function mostrar() {
+        lista.innerHTML = "";
+        for (const t of tarefas) {
+            const li = document.createElement("li");
+            li.textContent = t;
+            lista.append(li);
+        }
+    }
+
+    document.querySelector("#add").addEventListener("click", () => {
+        if (campo.value.trim() === "") return;
+        tarefas.push(campo.value);
+        campo.value = "";
+        salvar();
+        mostrar();
+    });
+
+    mostrar();
+</script>
+::need JSON\.stringify :: no `salvar()`, use `JSON.stringify(tarefas)`.
+::check (() => { const v = 'tarefa' + Math.floor(Math.random() * 1000); document.querySelector('#campo').value = v; document.querySelector('#add').click(); const lis = [...document.querySelectorAll('#lista li')].map(l => l.textContent); window.__v = v; return lis.some(t => t.includes(v)); })() :: Adicionei uma tarefa, mas ela não apareceu na `#lista`. Confira o `mostrar()`.
+::check (() => { try { const a = JSON.parse(localStorage.getItem('tarefas')); return Array.isArray(a) && a.some(t => String(typeof t === 'object' ? JSON.stringify(t) : t).includes(window.__v)); } catch (e) { return false; } })() :: A tarefa não foi salva. No `salvar()`: `localStorage.setItem("tarefas", JSON.stringify(tarefas));` e chame `salvar()` depois do `push`.
+::after 💾 Seu app agora lembra de tudo! Aperte Testar de novo e veja as tarefas continuarem lá.
+
+::lesson site-publicar | Colocando seu site no ar | GitHub Pages, de graça
+::note
+1. Crie uma conta no **github.com** (peça ajuda a um responsável se tiver menos de 13 anos).
+2. **+** → **New repository** → nome → **Public** → **Create**.
+3. **Add file** → **Create new file** → nome `index.html` → cole o código → **Commit**.
+4. **Settings** → **Pages** → Branch **main** → **Save**.
+5. Espere 1 ou 2 minutos: `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+::exp 🧑‍🏫 Seu site com um link
+Até agora seus sites só existem dentro do StudyCode. Para qualquer pessoa abrir no celular dela, o site precisa estar **na internet**, num **servidor**. O jeito mais fácil e **de graça** é o **GitHub Pages**: é assim que o StudyCode, o Pastas Online e o Arcade do Dragão estão no ar!
+| Palavra | Quer dizer |
+| **GitHub** | um site onde programadores guardam seus códigos |
+| **repositório** | uma "pasta" do seu projeto no GitHub |
+| **commit** | salvar uma versão do código |
+| **GitHub Pages** | transforma o repositório num site com link |
+| **index.html** | o nome da página principal (o navegador abre ela primeiro) |
+!> O GitHub pede que a pessoa tenha **13 anos ou mais**. Se você ainda não tiver, peça para um responsável criar a conta e fazer junto com você.
+::exp 📱 Passo a passo pelo celular
+**Antes:** no StudyCode, abra seu site no **editor livre** (aba Código → Site) e toque em **Copiar** no editor.
+1. Abra **github.com** no Chrome e entre na conta.
+2. Toque no **+** (em cima) → **New repository**.
+3. Dê um nome, por exemplo `meu-site` (sem espaços nem acentos). Deixe **Public** marcado. Toque em **Create repository**.
+4. Toque em **creating a new file** (ou **Add file → Create new file**).
+5. No nome do arquivo, escreva exatamente: `index.html`.
+6. Cole o código no espaço grande e toque em **Commit changes** → **Commit changes**.
+7. Vá em **Settings** (pode estar no menu **···**) → **Pages**.
+8. Em **Branch**, escolha **main** e toque em **Save**.
+9. Espere 1 ou 2 minutos e recarregue a página do Pages. Vai aparecer o link: `https://seu-usuario.github.io/meu-site/` 🎉
+> Para mudar o site depois: abra o `index.html` no GitHub, toque no lápis ✏️, mude e faça o **Commit** de novo. Em 1 minuto o site atualiza.
+*> Também dá para usar o botão **⬇️ Baixar index.html** do editor livre e depois, no GitHub, **Add file → Upload files**.
+::exp 🔒 Cuidados importantes
+- Tudo o que você coloca num repositório **Public** pode ser visto por **qualquer pessoa**. Nunca coloque senhas, seu endereço, telefone ou fotos pessoais.
+- Seu nome de usuário aparece no link. Escolha um que você não se importe de mostrar.
+- O `localStorage` de cada pessoa fica no celular dela: se seu amigo usar seu app de tarefas, as tarefas dele ficam só no celular dele.
+::quiz
+Qual deve ser o nome do arquivo da página principal?
+( ) `site.html`
+(x) `index.html`
+( ) `principal.txt`
+?? O navegador abre o `index.html` primeiro quando você entra no link do site.
+::quiz
+Num repositório **Public**, quem pode ver seu código?
+( ) só você
+( ) só seus amigos
+(x) qualquer pessoa
+?? Público quer dizer aberto para todos. Nunca coloque dados pessoais.
+
+::lesson site-proximo | Criando o app que você quiser | Do sonho ao código | proj
+::note
+1. **Ideia** em uma frase. 2. Lista do que ele faz (comece com o **mínimo**). 3. **Desenhe** as telas. 4. Quais **dados** guarda? 5. Faça **um pedaço por vez** e teste. 6. Travou? Pesquise e pergunte.
+- Bons lugares para pesquisar: **developer.mozilla.org/pt-BR** (MDN) e **w3schools.com**.
+::exp 🧑‍🏫 Como os programadores criam apps
+Ninguém escreve um app inteiro de uma vez. O segredo é **dividir** até cada pedaço ficar fácil:
+1. **A ideia em uma frase.** Ex.: "Um app para anotar os jogos que eu zerei."
+2. **O que ele faz?** Faça uma lista e marque o **mínimo** para funcionar. Ex.: ✅ adicionar um jogo, ✅ ver a lista, ✅ salvar. Nota de 1 a 5, foto, busca e modo escuro ficam para depois.
+3. **Desenhe as telas** no papel: onde fica o campo, o botão, a lista.
+4. **Quais dados?** Ex.: uma lista de objetos `{ nome: "Minecraft", nota: 5 }`.
+5. **Construa um pedaço por vez**, testando cada um: primeiro o HTML, depois o CSS, depois cada função do JavaScript.
+6. **Só então** adicione as coisas extras, uma por uma.
+*> Foi assim que o Pastas Online nasceu: primeiro só criava pastas. As tabelas, os códigos coloridos e os tópicos vieram depois, um de cada vez.
+::exp 🔎 Quando travar
+Travar é normal, acontece com todo programador, todo dia! O que fazer:
+| Problema | O que fazer |
+| "Como faz X?" | pesquise: "como fazer X javascript" ou "X css" |
+| Deu erro | leia a mensagem: ela diz a linha e o problema |
+| Nada acontece | coloque `console.log("cheguei aqui")` para ver até onde o código roda |
+| Ficou estranho | teste um pedaço sozinho no editor livre |
+| Não sei por onde começar | volte ao passo 2 e escolha o pedaço **menor** |
+> Sites ótimos para pesquisar: **MDN** (developer.mozilla.org/pt-BR) explica cada tag, propriedade e comando, com exemplos. O **W3Schools** tem exemplos para testar. E você sempre pode perguntar para um professor ou para uma IA, mas tente entender a resposta, não só copiar!
+::exp 💡 Ideias para treinar
+| App | Treina |
+| Placar de jogo (2 times, + e −) | eventos, estado |
+| Gerador de nomes aleatórios | arrays, `Math.random` |
+| Quiz com perguntas | arrays de objetos, `if`, pontos |
+| Diário de humor com emojis | inputs, `localStorage`, datas |
+| Jogo da velha | arrays, eventos, verificar vencedor |
+| Cronômetro de estudos (pomodoro) | `setInterval`, sons |
+::quiz
+Qual é o melhor jeito de começar um app grande?
+( ) escrever tudo de uma vez e testar só no final
+(x) fazer o mínimo primeiro, um pedaço por vez, testando cada um
+( ) começar pelos detalhes, como animações
+?? Dividir em pedaços pequenos e testar cada um evita bugs difíceis de achar.
+::ex Seu app, do seu jeito
+Projeto livre: crie **qualquer** app que você quiser! Ele precisa ter:
+1. Um `<h1>` com o nome do app.
+2. Estilo com `<style>`.
+3. Pelo menos um `<button>` que faz algo acontecer (`addEventListener`).
+4. Algo guardado com `localStorage`.
+::html
+::code
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meu app</title>
+    <style>
+
+    </style>
+</head>
+<body>
+
+    <script>
+
+    </script>
+</body>
+</html>
+::sol
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Copos de água</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #e0f2fe; padding: 20px; }
+        #copos { font-size: 40px; min-height: 50px; }
+        button { font-size: 20px; padding: 12px 22px; border: 0; border-radius: 14px; background: #0284c7; color: white; }
+    </style>
+</head>
+<body>
+    <h1>💧 Copos de água</h1>
+    <div id="copos"></div>
+    <button id="beber">Bebi um copo</button>
+
+    <script>
+        let copos = Number(localStorage.getItem("copos")) || 0;
+        function mostrar() {
+            document.querySelector("#copos").textContent = "🥛".repeat(copos);
+        }
+        document.querySelector("#beber").addEventListener("click", () => {
+            copos++;
+            localStorage.setItem("copos", copos);
+            mostrar();
+        });
+        mostrar();
+    </script>
+</body>
+</html>
+::need <style :: dê estilo ao app com `<style>`.
+::need addEventListener\( :: faça um botão funcionar com `addEventListener`.
+::need localStorage\.setItem\( :: guarde algo com `localStorage.setItem(...)`.
+::check document.querySelector('h1') && document.querySelector('h1').textContent.trim() :: Coloque um `<h1>` com o nome do seu app.
+::check document.querySelector('button') :: Seu app precisa de pelo menos um `<button>`.
+::after 🎓 Você concluiu o curso Criando sites! Agora você sabe criar, deixar bonito, fazer funcionar e publicar seus próprios sites e apps. O limite é a sua imaginação! 🚀

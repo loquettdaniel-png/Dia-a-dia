@@ -1,6 +1,6 @@
 # StudyCode
 
-Aprenda a programar do zero ao avançado: **Python**, **JavaScript** e **Lua**.
+Aprenda a programar do zero ao avançado: **Python**, **JavaScript**, **Lua** e o curso **Criando sites** (HTML, CSS e JavaScript para fazer sites e apps).
 
 - Aulas curtas com explicações, perguntas e exercícios corrigidos na hora.
 - Professor que explica os erros em português.

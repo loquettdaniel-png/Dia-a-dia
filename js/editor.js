@@ -38,7 +38,19 @@
     }
     return out + esc(code.slice(last));
   }
+  function hlCss(code) {
+    return esc(code).replace(/(\/\*[\s\S]*?\*\/)|([\w-]+)(\s*:)([^;{}]*)|([^{};]+)(?=\{)/g, (all, com, prop, colon, val, sel) => {
+      if (com) return `<span class="k-com">${com}</span>`;
+      if (sel) return `<span class="k-tag">${sel}</span>`;
+      return `<span class="k-at">${prop}</span>${colon}<span class="k-str">${val}</span>`;
+    });
+  }
   function hlHtml(code) {
+    let out = '', last = 0; const re = /(<(style|script)\b[^>]*>)([\s\S]*?)(<\/\2>|$)/gi; let m;
+    while ((m = re.exec(code))) { out += hlTags(code.slice(last, m.index)) + hlTags(m[1]) + (m[2].toLowerCase() === 'style' ? hlCss(m[3]) : hl(m[3], 'js')) + hlTags(m[4]); last = re.lastIndex; if (!m[0].length) re.lastIndex++; }
+    return out + hlTags(code.slice(last));
+  }
+  function hlTags(code) {
     return esc(code).replace(/(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?)([a-z][\w-]*)([^&]*?)(\/?&gt;)/gi, (all, com, a, tag, attrs, b) => {
       if (com) return `<span class="k-com">${com}</span>`;
       const at = attrs.replace(/([\w-]+)(=)("[^"]*"|'[^']*')?/g, (x, n, eq, v) => `<span class="k-at">${n}</span>${eq}${v ? `<span class="k-str">${v}</span>` : ''}`);
@@ -51,7 +63,7 @@
     js: ['⇥', '>=', '!==', '<=', '===', '>', '<', '=', '(', ')', '{', '}', '[', ']', '"', "'", '`', ';', '+', '-', '*', '/', '!', '&&', '||', '.', ',', ':', '=>', '$', '_', '%'],
     py: ['⇥', '>=', '!=', '<=', '==', '>', '<', '=', '(', ')', ':', '"', "'", '[', ']', '{', '}', '+', '-', '*', '/', '.', ',', '#', '_', '%', 'f"'],
     lua: ['⇥', '>=', '~=', '<=', '==', '>', '<', '(', ')', '"', "'", '..', '=', '{', '}', '[', ']', '#', '+', '-', '*', '/', '.', ',', ':', '_', '%', 'end'],
-    html: ['⇥', '<', '>', '/', '"', '=', '{', '}', '(', ')', ';', ':', '.', '#', "'"]
+    html: ['⇥', '<', '>', '</', '"', '=', '{', '}', ':', ';', '(', ')', '.', '#', "'", '`', '${', '>=', '!==', '<=', '===', '=>', '+', '-', '!', '&&', '||', ',', '_', '%']
   };
   let active = null;
   const kb = () => document.getElementById('keybar');
@@ -79,6 +91,7 @@
     if (k === '⇥') { ed.insert('    '); return; }
     const pairs = { '(': ')', '[': ']', '{': '}', '"': '"', "'": "'", '`': '`' };
     if (pairs[k] && ed.autoClose()) { const s = ta.selectionStart, e2 = ta.selectionEnd, sel = ta.value.slice(s, e2); ed.insert(k + sel + pairs[k]); ta.setSelectionRange(s + 1 + sel.length, s + 1 + sel.length); return; }
+    if (k === '${') { ed.insert('${}'); const p = ta.selectionStart - 1; ta.setSelectionRange(p, p); return; }
     if (k === 'f"') { ed.insert('f""'); const p = ta.selectionStart - 1; ta.setSelectionRange(p, p); return; }
     if (k === 'end') { ed.insert('end'); return; }
     ed.insert(k);
@@ -87,7 +100,7 @@
   class Editor {
     constructor(host, { lang = 'js', code = '', onChange, onRun, runLabel, label, minLines = 5, readOnly = false } = {}) {
       this.runLabel = runLabel; this.lang = lang; this.onChange = onChange; this.onRun = onRun; this.minLines = minLines;
-      host.innerHTML = `<div class="editor"><div class="eh"><span class="dot"></span><span class="lbl">${esc(label || ({ js: 'JavaScript', py: 'Python', lua: 'Lua', html: 'Página (HTML + JS)' })[lang])}</span><span class="sp"></span><button data-e="copy">Copiar</button><button data-e="clear">Limpar</button></div><div class="eb"><div class="gut"></div><div class="ew"><pre class="hl" aria-hidden="true"></pre><textarea class="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Editor de código"></textarea></div></div></div>`;
+      host.innerHTML = `<div class="editor"><div class="eh"><span class="dot"></span><span class="lbl">${esc(label || ({ js: 'JavaScript', py: 'Python', lua: 'Lua', html: 'Site · HTML + CSS + JS' })[lang])}</span><span class="sp"></span><button data-e="copy">Copiar</button><button data-e="clear">Limpar</button></div><div class="eb"><div class="gut"></div><div class="ew"><pre class="hl" aria-hidden="true"></pre><textarea class="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Editor de código"></textarea></div></div></div>`;
       this.el = host.firstChild; this.ta = this.el.querySelector('textarea'); this.pre = this.el.querySelector('pre'); this.gut = this.el.querySelector('.gut'); this.ew = this.el.querySelector('.ew');
       this.ta.value = code; this.ta.readOnly = readOnly; this.errLine = 0;
       this.ta.addEventListener('input', () => { this.errLine = 0; this.refresh(); this.onChange && this.onChange(this.ta.value); });
@@ -124,10 +137,15 @@
         let extra = '';
         if (this.lang === 'py' && /:\s*(#.*)?$/.test(tr)) extra = '    ';
         if ((this.lang === 'js' || this.lang === 'html') && /[{[(]$/.test(tr)) extra = '    ';
+        if (this.lang === 'html' && /<(html|head|body|div|section|ul|ol|nav|header|footer|main|style|script|form|table|tr|article|label|button)\b[^>]*>$/i.test(tr)) { const tg = tr.match(/<(\w+)[^>]*>$/)[1]; if (v.slice(s).startsWith('</' + tg)) { this.insert('\n' + ind + '    ' + '\n' + ind); const p = s + 1 + ind.length + 4; ta.setSelectionRange(p, p); return; } extra = '    '; }
         if (this.lang === 'lua' && (/\b(then|do|else|repeat)\s*$/.test(tr) || /\bfunction\b[^)]*\)\s*$/.test(tr) || /[{(]$/.test(tr))) extra = '    ';
         const next = v[s];
         if (extra && ((next === '}' || next === ']' || next === ')') && /[{[(]$/.test(tr))) { this.insert('\n' + ind + extra + '\n' + ind); const p = s + 1 + ind.length + extra.length; ta.setSelectionRange(p, p); return; }
         this.insert('\n' + ind + extra); return;
+      }
+      if (t === 'insertText' && e.data === '>' && this.lang === 'html' && this.autoClose() && s === ta.selectionEnd) {
+        const m = v.slice(0, s).match(/<([a-zA-Z][\w-]*)(\s[^<>]*)?$/);
+        if (m && !/^(br|img|input|meta|link|hr|area|base|col|embed|source|track|wbr)$/i.test(m[1]) && !/\/$/.test(m[2] || '')) { e.preventDefault(); this.insert('></' + m[1] + '>'); ta.setSelectionRange(s + 1, s + 1); return; }
       }
       if (t === 'insertText' && e.data && e.data.length === 1 && this.autoClose()) {
         const c = e.data, pairs = { '(': ')', '[': ']', '{': '}' }, next = v[s];
