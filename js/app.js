@@ -364,6 +364,7 @@
     const L = lessonState; L.finished = true; const s = S(), l = L.l;
     if (L.daily) { s.daily = { date: SC.today(), done: true }; s.dailyN++; gain(5); }
     else { const was = !!s.done[l.id]; if (!was) gain(15); s.done[l.id] = { at: Date.now(), xp: L.xp }; }
+    if (!L.daily && window.Resumo) Resumo.send(l, s, course(l.course).name);
     SC.addXP(L.xp); SC.save();
     const total = L.steps.filter(x => x.quiz != null || x.ex != null).length, acc = total ? Math.round(L.first / new Set(L.steps.filter(x => x.quiz != null || x.ex != null).map(x => x.key)).size * 100) : 100;
     const nl = nextLesson(l.course), courseDone = !nl && !L.daily;
