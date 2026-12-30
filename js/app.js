@@ -577,8 +577,9 @@
   /* ---------- começar ---------- */
   window.__sc = { go, openLesson, findLesson, get lesson() { return lessonState; } };
   // uma vez: manda para o Pastas Online o resumo das aulas do curso de sites feitas antes do resumo automático existir (o Módulo 1 já está lá)
-  const backfill = () => { const s = S(); if (s.resumoBack || !window.Resumo) return; const c = course('site'); if (!c) return;
-    c.all.filter(l => l.mi > 0 && s.done[l.id]).sort((a, b) => (s.done[a.id].at || 0) - (s.done[b.id].at || 0)).forEach(l => Resumo.send(l, s, c.name)); s.resumoBack = 1; SC.save(); };
+  const backfill = () => { const s = S(); if (s.resumoBack2 || !window.Resumo) return; const c = course('site'); if (!c) return;
+    const ls = c.all.filter(l => l.mi > 0 && s.done[l.id]).sort((a, b) => (s.done[a.id].at || 0) - (s.done[b.id].at || 0));
+    Promise.all(ls.map(l => Resumo.send(l, s, c.name, s.done[l.id].at))).then(r => { if (r.every(Boolean)) { s.resumoBack2 = 1; SC.save(); } }); };
   SC.ready.then(() => { SC.checkBadges(); try { backfill(); } catch (e) {} go('home'); }).catch(e => { V.innerHTML = `<div class="empty-st"><div class="e">📡</div>Não consegui carregar as aulas. Confira a internet e abra de novo.<br><small>${esc(e.message)}</small></div>`; });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

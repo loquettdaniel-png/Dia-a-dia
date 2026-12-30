@@ -38,13 +38,15 @@
     return h;
   }
   const KEY = 'po-inbox';
+  // caixa de entrada também no IndexedDB (o localStorage pode estar cheio)
+  const idbBox = (fn) => new Promise(res => { try { const r = indexedDB.open('po-inbox', 1); r.onupgradeneeded = () => r.result.createObjectStore('box'); r.onsuccess = () => { const db = r.result; const t = db.transaction('box', 'readwrite'); fn(t.objectStore('box')); t.oncomplete = () => { db.close(); res(true); }; t.onerror = t.onabort = () => { db.close(); res(false); }; }; r.onerror = () => res(false); } catch (e) { res(false); } });
   window.Resumo = {
     lessonHtml, mdToHtml,
-    send(l, st, courseName) {
-      try { const html = lessonHtml(l, st); if (!html) return;
-        const box = JSON.parse(localStorage.getItem(KEY) || '[]').filter(x => x.id !== l.course + ':' + l.id);
-        box.push({ id: l.course + ':' + l.id, course: l.course, courseName, mod: noEmo(l.mod.t), modKey: l.course + ':' + l.mi, lesson: noEmo(l.t), html, t: Date.now() });
-        localStorage.setItem(KEY, JSON.stringify(box.slice(-60))); } catch (e) {}
+    send(l, st, courseName, t) {
+      let item; try { const html = lessonHtml(l, st); if (!html) return Promise.resolve(true);
+        item = { id: l.course + ':' + l.id, course: l.course, courseName, mod: noEmo(l.mod.t), modKey: l.course + ':' + l.mi, lesson: noEmo(l.t), html, t: t || Date.now() }; } catch (e) { return Promise.resolve(false); }
+      let ok = false; try { const box = JSON.parse(localStorage.getItem(KEY) || '[]').filter(x => x.id !== item.id); box.push(item); localStorage.setItem(KEY, JSON.stringify(box.slice(-60))); ok = true; } catch (e) {}
+      return idbBox(o => o.put(item, item.id)).then(r => r || ok);
     }
   };
 })();
