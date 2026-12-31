@@ -66,6 +66,31 @@ pag #fotos {
     tit "Fotos"
     bot "Voltar" { clicar { ir #inicio } }
 }
+::cheat Site profissional
+top {
+    txt "MEU SITE" { ico estrela; neg }
+    men {
+        lnk "Início" { ir #inicio }
+        lnk "Contato" { ir #contato }
+    }
+}
+
+cx #inicio {
+    fdo img "link da foto" escurecer
+    alt tela
+    cen
+    etq "Novidade"
+    tit "Um site *profissional*" { des amarelo }
+}
+
+gra 3 {
+    cx { rol subir; sub "Um" }
+    cx { rol subir; sub "Dois" }
+    cx { rol subir; sub "Três" }
+}
+
+rod #contato { txt "Criado por Daniel Loquetti" }
+bot "" { ico whatsapp; flu; wpp "11999999999" "Oi!" }
 
 ::module 🧱 | Começando | Básico
 ::lesson zt-oque | O que é a Zelt | Sua própria linguagem
@@ -1128,3 +1153,447 @@ bot "CLIQUE!" {
 ::check getComputedStyle(document.querySelector('button')).borderRadius !== '8px' :: Deixe o botão com cantos redondos diferentes: use `brd`.
 ::hint Comece pelo `site { nome "Meu jogo" }` e pelas variáveis: `v pontos = 0` e `c meta = 10`.
 ::hint No botão: `clicar { pontos + 1; se pontos = meta { msg "Ganhou!" } }`.
+
+::module 🚀 | Site profissional | Avançado
+::lesson zt-top | Topo e menu | top, men, ico
+::note
+- `top { }` cria o **topo** do site. Ele fica grudado lá em cima quando você rola a página.
+- `men { }` é o **menu**. No computador, os links ficam lado a lado. No celular, eles viram o botão **☰**, que abre e fecha sozinho.
+- `ico nome` coloca um **ícone** bonito antes do texto, tipo `ico whatsapp` ou `ico casa`.
+::exp 🧑‍🏫 O topo de um site de verdade
+Quase todo site profissional tem um topo com o **nome** de um lado e o **menu** do outro:
+```zelt
+site {
+    nome "Minha loja"
+    fdo claro
+}
+
+top {
+    txt "MINHA LOJA" { ico estrela; neg; tam 20 }
+    men {
+        lnk "Início" { ir #inicio }
+        lnk "Produtos" { ir #produtos }
+        lnk "Contato" { ir #contato }
+    }
+}
+
+cx #inicio { esp 40; tit "Bem-vindo!" }
+cx #produtos { esp 40; alt 600; sub "Produtos" }
+cx #contato { esp 40; alt 600; sub "Contato" }
+```
+Aperte **▶ Rodar**, depois troque para **📱 Celular** e **💻 PC** pra ver o menu mudar!
+| Zelt | O que faz | No HTML |
+| `top { }` | topo grudado | `<header>` com `position: sticky` |
+| `men { }` | menu (vira ☰ no celular) | `<nav>` |
+| `lnk "Início" { ir #inicio }` | link que rola até o `#inicio` | `<a>` |
+| `ico casa` | ícone | `<svg>` |
+> Ícones: `whatsapp` `carrinho` `menu` `chave` `telefone` `email` `seta` `casa` `estrela` `coracao` `local` `relogio` `usuario` `busca` `play` `fone` `check` `instagram`.
+::quiz
+No celular, o que acontece com os links do `men`?
+(x) Viram o botão ☰, que abre e fecha
+( ) Somem para sempre
+( ) Ficam um em cima do outro, sempre abertos
+?? O menu se arruma sozinho: no celular ele vira o botão ☰.
+::ex Meu topo
+1. Crie um `top` com um `txt "Meu site"` que tenha o ícone `casa`.
+2. Dentro do `top`, crie um `men` com 2 links: `Início` e `Contato`.
+::zelt
+::code
+top {
+
+}
+::sol
+top {
+    txt "Meu site" { ico casa }
+    men {
+        lnk "Início"
+        lnk "Contato"
+    }
+}
+::check document.querySelector('header') && getComputedStyle(document.querySelector('header')).position === 'sticky' :: Crie o topo com `top { }`.
+::check document.querySelector('header nav') && document.querySelectorAll('header nav a').length >= 2 :: Dentro do `top`, crie um `men { }` com 2 links (`lnk`).
+::check document.querySelector('header p svg') :: O texto precisa do ícone: `txt "Meu site" { ico casa }`.
+::hint O `men` fica **dentro** das chaves do `top`.
+::hint `men { lnk "Início"; lnk "Contato" }`
+
+::lesson zt-capa | Foto de fundo e destaque | fdo img, alt tela, etq, *des*
+::note
+- `fdo img "link" escurecer` usa uma **foto como fundo**. O `escurecer` deixa a foto mais escura, pra dar pra ler o texto em cima.
+- `alt tela` faz a parte ocupar a **tela inteira**.
+- `etq "texto"` cria uma **etiqueta** pequena, tipo uma pílula.
+- No texto, o que ficar entre `*estrelas*` ganha a cor do `des` (destaque).
+::exp 🧑‍🏫 A capa do site
+A primeira parte de um site profissional é a **capa**: uma foto grande, um título forte e botões.
+```zelt
+site {
+    fdo escuro
+    cor branco
+}
+
+cx {
+    fdo img "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1200" escurecer
+    alt tela
+    cen
+    etq "Festas e eventos"
+    tit "Sua festa com *som de show*" { tam 44; des ciano }
+    txt "Som, luz e telão para o seu evento."
+    lin {
+        bot "Pedir orçamento" { fdo ciano; cor escuro; neg }
+        bot "Ver mais" { fdo transparente; cor branco; bor 2 branco }
+    }
+}
+```
+| Zelt | O que faz | No CSS |
+| `fdo img "link"` | foto de fundo | `background-image` |
+| `escurecer` | escurece a foto | uma camada preta por cima |
+| `alt tela` | tela inteira | `min-height: 100vh` |
+| `etq "..."` | etiqueta | `<span>` arredondado |
+| `"*som de show*"` + `des ciano` | pinta só aquela parte | `<span>` colorido |
+::quiz
+Pra que serve o `escurecer`?
+(x) Pra dar pra ler o texto em cima da foto
+( ) Pra deixar o site no modo noturno
+( ) Pra apagar a foto
+?? Foto clara com texto branco fica difícil de ler. O `escurecer` resolve isso.
+::ex Minha capa
+1. Crie uma `cx` com uma foto de fundo **escurecida** e altura `alt tela`.
+2. Dentro dela, uma `etq "Novidade"` e um `tit "Bem-vindo ao *meu site*"` com `des amarelo`.
+Pode usar esta foto: `https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200`
+::zelt
+::code
+cx {
+
+}
+::sol
+cx {
+    fdo img "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200" escurecer
+    alt tela
+    etq "Novidade"
+    tit "Bem-vindo ao *meu site*" { des amarelo }
+}
+::check document.querySelector('div') && /url\(/.test(getComputedStyle(document.querySelector('div')).backgroundImage) :: A caixa precisa da foto de fundo: `fdo img "link" escurecer`.
+::check /gradient/.test(getComputedStyle(document.querySelector('div')).backgroundImage) :: Faltou o `escurecer` depois do link da foto.
+::check document.querySelector('div').classList.contains('z-full') :: Faltou `alt tela` na caixa.
+::check document.querySelector('.z-etq') :: Faltou a etiqueta: `etq "Novidade"`.
+::check document.querySelector('h1 .z-des') && getComputedStyle(document.querySelector('h1 .z-des')).color === 'rgb(250, 204, 21)' :: No título, coloque `*meu site*` entre estrelas e `des amarelo` dentro das chaves.
+::hint A foto vai assim: `fdo img "https://..." escurecer`
+::hint `tit "Bem-vindo ao *meu site*" { des amarelo }`
+
+::lesson zt-gra | Grade e títulos caprichados | gra, mai, esl, trc
+::note
+- `gra 3 { }` coloca as coisas numa **grade** com 3 colunas. No celular, ela vira 1 coluna sozinha.
+- `mai` deixa tudo em **MAIÚSCULA**.
+- `esl 4` dá **espaço entre as letras**: N O S S A S.
+- `trc cor` desenha uma **linha colorida** embaixo do título.
+::exp 🧑‍🏫 Cartões lado a lado
+```zelt
+site {
+    fdo claro
+    cen
+}
+
+txt "Nossas soluções" { mai; esl 4; cor laranja }
+sub "O que a gente faz" { tam 32; trc laranja }
+
+gra 3 {
+    cx { fdo branco; esp 20; brd 14; som leve
+        txt "" { ico chave; tam 30; cor laranja }
+        sub "Conserto"
+        txt "Arrumamos rapidinho." }
+    cx { fdo branco; esp 20; brd 14; som leve
+        txt "" { ico carrinho; tam 30; cor laranja }
+        sub "Loja"
+        txt "Peças para comprar." }
+    cx { fdo branco; esp 20; brd 14; som leve
+        txt "" { ico telefone; tam 30; cor laranja }
+        sub "Suporte"
+        txt "Fale com a gente." }
+}
+```
+| Zelt | O que faz | No CSS |
+| `gra 3 { }` | grade de 3 colunas | `display: grid` |
+| `mai` | maiúsculas | `text-transform: uppercase` |
+| `esl 4` | espaço entre letras | `letter-spacing: 4px` |
+| `trc laranja` | linha embaixo | `::after` |
+> Troque para **💻 PC** e **📱 Celular** e veja a grade se arrumar!
+::quiz
+O que a `gra 3` faz no **celular**?
+(x) Vira uma coluna só, um embaixo do outro
+( ) Fica com 3 colunas bem apertadas
+( ) Some
+?? Grades da Zelt se arrumam sozinhas para caber no celular.
+::ex Três cartões
+1. Crie um `sub "Serviços"` com `mai` e uma linha `trc azul`.
+2. Crie uma `gra 3` com 3 `cx`, cada uma com um `txt`.
+::zelt
+::code
+
+::sol
+sub "Serviços" { mai; trc azul }
+
+gra 3 {
+    cx { txt "Um" }
+    cx { txt "Dois" }
+    cx { txt "Três" }
+}
+::check document.querySelector('h2') && getComputedStyle(document.querySelector('h2')).textTransform === 'uppercase' :: O `sub` precisa do `mai`.
+::check document.querySelector('h2') && getComputedStyle(document.querySelector('h2'), '::after').backgroundColor === 'rgb(59, 130, 246)' :: Coloque a linha azul no `sub`: `trc azul`.
+::check document.querySelector('.z-gra-3') :: Crie a grade com 3 colunas: `gra 3 { }`.
+::check document.querySelectorAll('.z-gra-3 > div').length === 3 :: Dentro da `gra 3`, coloque 3 caixas (`cx`).
+::hint `sub "Serviços" { mai; trc azul }`
+::hint `gra 3 { cx { txt "Um" } cx { txt "Dois" } cx { txt "Três" } }`
+
+::lesson zt-car | Carrossel e galeria | car, auto, jun, amp
+::note
+- `car { }` é um **carrossel**: as coisas ficam lado a lado e você **arrasta pro lado**. As bolinhas embaixo aparecem sozinhas.
+- `auto` dentro do `car` faz ele **passar sozinho**.
+- `jun` cola as fotos, **sem espaço** entre elas.
+- `amp` numa `img`: quando clica, a foto **abre grande** na tela.
+::exp 🧑‍🏫 Fotos que deslizam
+```zelt
+site {
+    fdo escuro
+    cor branco
+}
+
+sub "Nossos eventos" { cen }
+
+car {
+    auto
+    cx { fdo img "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=800" escurecer; alt 300; brd 18; esp 20
+        sub "Shows" }
+    cx { fdo img "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800" escurecer; alt 300; brd 18; esp 20
+        sub "Festas" }
+    cx { fdo img "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800" escurecer; alt 300; brd 18; esp 20
+        sub "Formaturas" }
+}
+
+sub "Galeria" { cen }
+gra 2 {
+    jun
+    img "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600" { amp }
+    img "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=600" { amp }
+}
+```
+| Zelt | O que faz | Por dentro |
+| `car { }` | carrossel de arrastar | `scroll-snap` no CSS |
+| `auto` | passa sozinho | `setInterval` no JS |
+| `jun` | sem espaço | `gap: 0` |
+| `amp` | foto abre grande | um clique no JS |
+::quiz
+Como faz o carrossel passar **sozinho**?
+(x) Colocando `auto` dentro do `car`
+( ) Colocando `anim girar`
+( ) Não dá
+?? `auto` = automático.
+::ex Meu carrossel
+1. Crie um `car` com `auto` e 3 imagens (`img`).
+2. Coloque `amp` em pelo menos uma das imagens.
+Pode usar estas fotos:
+`https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600`
+`https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=600`
+`https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600`
+::zelt
+::code
+car {
+
+}
+::sol
+car {
+    auto
+    img "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600" { amp }
+    img "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=600"
+    img "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600"
+}
+::need \bauto\b :: Coloque `auto` dentro do `car` para ele passar sozinho.
+::check document.querySelector('.z-car') && document.querySelectorAll('.z-car > img').length >= 3 :: Dentro do `car`, coloque 3 imagens (`img "link"`).
+::check document.querySelectorAll('.z-dots button').length >= 3 :: O carrossel precisa de pelo menos 3 coisas dentro.
+::check document.querySelector('img.z-amp') && (document.querySelector('img.z-amp').click(), !!document.querySelector('.z-luz')) :: Coloque `{ amp }` em uma das imagens.
+::hint `auto` fica sozinho numa linha, dentro do `car`.
+::hint `img "https://..." { amp }`
+
+::lesson zt-rod | WhatsApp, botão flutuante e rodapé | wpp, flu, rod
+::note
+- `wpp "11999999999" "Oi!"` faz o botão **abrir o WhatsApp** com a mensagem já escrita.
+- Na mensagem dá pra usar variáveis: `"Oi, sou [nome]!"`.
+- `flu` deixa o botão **flutuando** no canto da tela, mesmo quando você rola.
+- `rod { }` é o **rodapé**: a parte de baixo do site, com contatos e links.
+::exp 🧑‍🏫 Fale com a gente
+Sites de empresa usam muito isso: a pessoa preenche o nome e o botão abre o WhatsApp.
+```zelt
+site {
+    fdo claro
+    cen
+}
+
+sub "Peça seu orçamento"
+v nome = cmp { dica "Seu nome" }
+bot "Mandar no WhatsApp" {
+    ico whatsapp
+    fdo verde
+    cor branco
+    wpp "11999999999" "Oi, sou [nome]! Quero um orçamento."
+}
+
+rod {
+    fdo escuro
+    cor branco
+    txt "(11) 99999-9999" { ico telefone }
+    txt "Criado por Daniel Loquetti"
+}
+
+bot "" { ico whatsapp; flu; fdo verde; cor branco; brd 100; esp 16; tam 24; wpp "11999999999" "Oi!" }
+```
+| Zelt | O que faz | Por dentro |
+| `wpp "número" "msg"` | abre o WhatsApp | link `wa.me` |
+| `flu` | flutua no canto | `position: fixed` |
+| `rod { }` | rodapé | `<footer>` |
+> O número vai com DDD e sem espaços. A Zelt coloca o `55` do Brasil sozinha.
+::quiz
+O que o `flu` faz?
+(x) Deixa o elemento sempre no canto da tela
+( ) Faz o elemento flutuar pra cima e sumir
+( ) Abre o WhatsApp
+?? `flu` = flutuante. Ele fica parado no canto mesmo quando você rola.
+::ex Botão do WhatsApp
+1. Crie um `bot "Falar"` que **flutua** no canto e abre o WhatsApp do número `11988887777` com a mensagem `"Oi!"`.
+2. Crie um `rod` com um `txt` dentro.
+::zelt
+::code
+
+::sol
+bot "Falar" {
+    flu
+    wpp "11988887777" "Oi!"
+}
+
+rod {
+    txt "Meu site"
+}
+::check document.querySelector('button') && getComputedStyle(document.querySelector('button')).position === 'fixed' :: O botão precisa do `flu` para flutuar.
+::check (window.open = (u) => { window.zU = u; }, document.querySelector('button').click(), /wa\.me\/5511988887777/.test(String(window.zU))) :: Cliquei no botão e o WhatsApp não abriu. Use `wpp "11988887777" "Oi!"`.
+::check document.querySelector('footer p') :: Crie o rodapé com um texto: `rod { txt "..." }`.
+::hint Dentro do botão: `flu` e `wpp "11988887777" "Oi!"`
+::hint `rod { txt "Meu site" }`
+
+::lesson zt-rol | Efeito ao rolar e vídeo | rol, vid
+::note
+- `rol surgir` faz o elemento **aparecer com efeito** só quando você rola a página até ele.
+- Funciona com qualquer animação: `rol subir`, `rol zoom`, `rol deslizar`...
+- `vid "link"` coloca um **vídeo do YouTube** no site.
+::exp 🧑‍🏫 Site que ganha vida
+Rode e **role a página** devagar: cada cartão aparece de um jeito.
+```zelt
+site {
+    fdo escuro
+    cor branco
+    cen
+}
+
+cx { alt 500; esp 40; tit "Role para baixo ⬇️" }
+
+cx { fdo roxo; esp 30; brd 16; mrg 20; rol subir
+    sub "Eu subo!" }
+cx { fdo azul; esp 30; brd 16; mrg 20; rol zoom
+    sub "Eu cresço!" }
+cx { fdo rosa; esp 30; brd 16; mrg 20; rol deslizar
+    sub "Eu deslizo!" }
+
+vid "https://www.youtube.com/watch?v=jfKfPfyJRdk" { rol surgir }
+```
+| Zelt | O que faz | Por dentro |
+| `rol subir` | aparece quando rola | `IntersectionObserver` no JS |
+| `vid "link"` | vídeo do YouTube | `<iframe>` |
+> Quase todo site profissional tem esse efeito de aparecer ao rolar!
+::quiz
+Quando o efeito do `rol` acontece?
+(x) Quando a pessoa rola a página até o elemento
+( ) Assim que o site abre
+( ) Quando clica
+?? É por isso que se chama `rol`: de rolar.
+::ex Aparecer ao rolar
+1. Crie uma `cx` com um `sub "Olá"` que **sobe** quando você rola até ela.
+2. Coloque um vídeo: `vid "https://www.youtube.com/watch?v=jfKfPfyJRdk"`.
+::zelt
+::code
+
+::sol
+cx {
+    rol subir
+    sub "Olá"
+}
+
+vid "https://www.youtube.com/watch?v=jfKfPfyJRdk"
+::check document.querySelector('div.z-rol') && document.querySelector('div.z-rol').dataset.rol === 'subir' :: A caixa precisa de `rol subir`.
+::check document.querySelector('.z-vid') && /jfkfpfyjrdk/i.test(document.querySelector('.z-vid').dataset.yt || '') :: Coloque o vídeo: `vid "https://www.youtube.com/watch?v=jfKfPfyJRdk"`.
+::hint `cx { rol subir; sub "Olá" }`
+
+::lesson zt-pro | Projeto: Site profissional | tudo junto | proj
+::note
+- Um site profissional junta: **topo com menu**, **capa com foto**, **cartões**, **contato** e **rodapé**.
+- Quando terminar, use o botão **🌐 Link do site** na aba Zelt para mandar pros amigos!
+::exp 🏆 Hora do projeto
+Escolha um assunto: uma loja, um time, um canal, uma banda... Seu site precisa ter:
+1. Um `top` com um `men` de links.
+2. Uma capa: `cx` com `fdo img ... escurecer` e `alt tela`.
+3. Uma `gra` ou um `car` com cartões.
+4. Um `rod` no final.
+5. Pelo menos um `rol` e um `ico`.
+*> Abra **✨ Exemplos** na aba Zelt e veja o **Site profissional** para se inspirar!
+::ex Meu site profissional
+Faça o site com os 5 itens da explicação. Capriche!
+::zelt
+::code
+// 1. topo e menu
+
+
+// 2. capa
+
+
+// 3. cartões
+
+
+// 4. rodapé
+
+::sol
+site {
+    nome "Time Raio"
+    fdo escuro
+    cor branco
+}
+
+top {
+    txt "TIME RAIO" { ico estrela; neg }
+    men {
+        lnk "Início" { ir #inicio }
+        lnk "Jogos" { ir #jogos }
+    }
+}
+
+cx #inicio {
+    fdo img "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=1200" escurecer
+    alt tela
+    cen
+    tit "O time mais *rápido*" { des amarelo }
+}
+
+gra 3 #jogos {
+    cx { rol subir; sub "Sábado" }
+    cx { rol subir; sub "Domingo" }
+    cx { rol subir; sub "Feriado" }
+}
+
+rod {
+    txt "Criado por Daniel Loquetti"
+}
+::need ^\s*top\b :: Comece com o topo: `top { }`.
+::need \bmen\b :: Coloque um menu `men { }` dentro do topo.
+::need \bescurecer\b :: Faça a capa com `fdo img "link" escurecer`.
+::need \balt\s+tela\b :: A capa precisa de `alt tela`.
+::need \b(gra\s+\d|car)\b :: Coloque uma grade (`gra 3`) ou um carrossel (`car`).
+::need \brol\b :: Use pelo menos um `rol` para algo aparecer ao rolar.
+::need \bico\b :: Use pelo menos um ícone: `ico estrela`.
+::check document.querySelector('header nav a') :: O menu precisa de pelo menos um link (`lnk`).
+::check document.querySelector('footer') :: Termine com o rodapé: `rod { }`.
+::hint Comece pelo `top { txt "Nome"; men { lnk "Início" } }`.
+::hint Depois a capa: `cx { fdo img "link" escurecer; alt tela; tit "..." }`.

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site feito em Zelt</title>
+<link rel="icon" href="icons/zelt.svg">
+<style>
+html, body { margin: 0; height: 100%; background: #0b1120; color: #e5e7eb; font-family: system-ui, sans-serif; }
+iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+.msg { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; padding: 24px; box-sizing: border-box; gap: 8px; }
+.msg img { width: 72px; }
+a { color: #67e8f9; }
+</style>
+</head>
+<body>
+<div class="msg" id="msg"><img src="icons/zelt.svg" alt=""><p>Abrindo o site...</p></div>
+<script src="js/zelt.js"></script>
+<script>
+(async () => {
+  const msg = (t) => { document.getElementById('msg').innerHTML = '<img src="icons/zelt.svg" alt=""><p>' + t + '</p><p><a href="./">Aprenda a fazer o seu no StudyCode</a></p>'; };
+  try {
+    const m = location.hash.match(/z=([\w-]+)/);
+    if (!m) return msg('Este link não tem nenhum site.');
+    const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+    const bytes = Uint8Array.from(atob(b64 + '==='.slice((b64.length + 3) % 4)), c => c.charCodeAt(0));
+    const code = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    const r = Zelt.compile(code);
+    if (!r.ok) return msg('O código deste site tem um erro na linha ' + r.error.line + '.');
+    const t = r.html.match(/<title>([^<]*)<\/title>/);
+    if (t) document.title = t[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+    const f = document.createElement('iframe');
+    f.setAttribute('sandbox', 'allow-scripts allow-modals allow-popups allow-popups-to-escape-sandbox');
+    f.title = document.title;
+    f.srcdoc = r.html;
+    document.getElementById('msg').hidden = true;
+    document.body.appendChild(f);
+  } catch (e) { msg('Não consegui abrir este link. Ele pode estar incompleto.'); }
+})();
+</script>
+</body>
+</html>

@@ -401,3 +401,13 @@ body.lesson #view { padding-top: calc(var(--top) + 76px); padding-bottom: calc(v
 .pgbtns.dz3 { display: grid; grid-template-columns: repeat(3, 1fr); } .pgbtns.dz3 .btn { padding-left: 4px; padding-right: 4px; min-width: 0; }
 .k-id { color: #a3e635; } .k-cls { color: #67e8f9; }
 [data-theme="light"] .k-id, .light .k-id { color: #4d7c0f; } [data-theme="light"] .k-cls, .light .k-cls { color: #0e7490; }
+
+.pgbtns.dz4 { display: grid; grid-template-columns: repeat(2, 1fr); } .pgbtns.dz4 .btn { min-width: 0; }
+.dzoh { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dzsz { display: inline-flex; background: rgba(127,127,127,.18); border-radius: 99px; padding: 3px; }
+.dzsz button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 99px; color: inherit; opacity: .7; }
+.dzsz button.on { background: #8b5cf6; color: #fff; opacity: 1; }
+.dzview { position: relative; overflow: hidden; }
+.dzview.cel .webframe { max-width: 400px; margin: 0 auto; height: 620px; }
+.dzview.pc .webframe { width: 1280px; height: 800px; max-width: none; transform-origin: 0 0; }
+.dzlink { word-break: break-all; font-size: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(127,127,127,.15); max-height: 96px; overflow: auto; font-family: monospace; }
