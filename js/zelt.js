@@ -1,4 +1,4 @@
-/* StudyCode · Linguagem DNZ: tradutor (DNZ → HTML + CSS + JS) e cores do editor
+/* StudyCode · Linguagem Zelt: tradutor (Zelt → HTML + CSS + JS) e cores do editor
    Criado por Daniel Loquetti */
 (function () {
   const ELEM = { pag: 'página', tit: 'título', sub: 'subtítulo', txt: 'texto', bot: 'botão', img: 'imagem', lnk: 'link', cx: 'caixa', lin: 'linha', lst: 'lista', item: 'item da lista', cmp: 'campo' };
@@ -48,7 +48,7 @@
     T.push({ t: 'nl', line }); T.push({ t: 'eof', line });
     return T;
   }
-  function err(line, t, x) { const e = new Error(t); e.dnz = { line, t, x: x || '' }; return e; }
+  function err(line, t, x) { const e = new Error(t); e.zelt = { line, t, x: x || '' }; return e; }
 
   /* ---------- árvore: cada linha vira um "comando", com bloco { } opcional ---------- */
   function parse(T) {
@@ -85,7 +85,7 @@
     const elems = []; // { id, tpl } textos com [variável]
     const binds = [];
     const js = [];
-    const page = { title: 'Meu site DNZ', st: {}, cen: false };
+    const page = { title: 'Meu site Zelt', st: {}, cen: false };
     const jsName = n => { const b = plain(n).replace(/[^\w]/g, '_'); return JSRES.has(b) ? b + '_' : b; };
     const newId = k => { ids[k] = (ids[k] || 0) + 1; return k + ids[k]; };
     const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -242,7 +242,7 @@
             if (sw && ELEM[sw]) { if (!['cx', 'lin', 'lst', 'lnk', 'bot'].includes(w)) throw err(s.line, `Não dá pra colocar \`${sw}\` dentro de \`${w}\``, 'Para agrupar coisas, use `cx { }` ou `lin { }`.'); kids += elements([s], pad + '    ', w); continue; }
             if (sw === 'v' || sw === 'c') throw err(s.line, 'Crie as variáveis lá em cima, fora dos elementos', '');
             const g = sk && sk.t === 'w' && guess(sk.v);
-            throw err(s.line, `Não conheço \`${sk ? sk.v : ''}\``, g ? `Será que você quis escrever \`${g}\`?` : 'Confira a tabela de palavras na aba DNZ.');
+            throw err(s.line, `Não conheço \`${sk ? sk.v : ''}\``, g ? `Será que você quis escrever \`${g}\`?` : 'Confira a tabela de palavras na aba Zelt.');
           }
           if (base.length) css += `\n#${id} {\n${cssOf(base)}\n}\n`;
           if (hov.length) css += `#${id}:hover {\n${cssOf(hov)}\n}\n`;
@@ -265,7 +265,7 @@
 
     let body;
     try { body = elements(parse(lex(src)), '', null); }
-    catch (e) { if (e.dnz) return { ok: false, error: e.dnz }; throw e; }
+    catch (e) { if (e.zelt) return { ok: false, error: e.zelt }; throw e; }
 
     // monta a página
     const pageCss = [['margin', '0'], ['padding', '20px'], ['font-family', 'system-ui, sans-serif'], ...Object.entries(page.st)];
@@ -274,7 +274,7 @@
     if (page.cen) fullCss += `div {\n    margin-left: auto;\n    margin-right: auto;\n}\n.linha {\n    justify-content: center;\n}\n`;
     fullCss += css;
     usedAnims.forEach(a => { fullCss += `\n@keyframes ${a} {\n    ${ANIMS[a][0]}\n}\n`; });
-    if (needMsg) fullCss += `\n.dnz-msg {\n    position: fixed;\n    left: 50%;\n    top: 20px;\n    transform: translateX(-50%);\n    background: #111827;\n    color: white;\n    padding: 14px 22px;\n    border-radius: 14px;\n    box-shadow: 0 10px 30px rgba(0,0,0,0.4);\n    font-size: 18px;\n    z-index: 99;\n}\n`;
+    if (needMsg) fullCss += `\n.zelt-msg {\n    position: fixed;\n    left: 50%;\n    top: 20px;\n    transform: translateX(-50%);\n    background: #111827;\n    color: white;\n    padding: 14px 22px;\n    border-radius: 14px;\n    box-shadow: 0 10px 30px rgba(0,0,0,0.4);\n    font-size: 18px;\n    z-index: 99;\n}\n`;
     const ind = s => s.split('\n').map(l => l ? '        ' + l : l).join('\n');
     let script = '';
     const allIds = []; for (const k in ids) for (let i = 1; i <= ids[k]; i++) allIds.push(k + i);
@@ -283,7 +283,7 @@
       script += js.filter(l => /^(let|const) /.test(l)).join('\n') + (vars.size ? '\n' : '');
       used.forEach(id => { script += `const ${id} = document.querySelector("#${id}");\n`; });
       script += `\nfunction atualizar() {\n${elems.map(([id, t]) => `    ${id}.textContent = ${t};`).join('\n')}${elems.length ? '\n' : ''}}\n`;
-      if (needMsg) script += `\nfunction mensagem(texto) {\n    const m = document.createElement("div");\n    m.className = "dnz-msg";\n    m.textContent = texto;\n    document.body.append(m);\n    setTimeout(() => m.remove(), 2200);\n}\n`;
+      if (needMsg) script += `\nfunction mensagem(texto) {\n    const m = document.createElement("div");\n    m.className = "zelt-msg";\n    m.textContent = texto;\n    document.body.append(m);\n    setTimeout(() => m.remove(), 2200);\n}\n`;
       if (needAnim) script += `\nfunction animar(el, nome) {\n    const a = { ${[...usedAnims].map(a => `${a}: "${ANIMS[a][1].replace(' infinite', '')}"`).join(', ')} };\n    el.style.animation = "none";\n    el.offsetWidth;\n    el.style.animation = nome + " " + a[nome];\n}\n`;
       binds.forEach(([id, v]) => { script += `\n${id}.addEventListener("input", () => {\n    ${v} = ${id}.type === "number" ? Number(${id}.value) : ${id}.value;\n    atualizar();\n});\n`; });
       script += js.filter(l => !/^(let|const) /.test(l)).join('\n') + '\n\natualizar();\n';
@@ -308,5 +308,5 @@
     });
   }
 
-  window.Dnz = { compile, hl, CORES, ANIMS, FONTES };
+  window.Zelt = { compile, hl, CORES, ANIMS, FONTES };
 })();
