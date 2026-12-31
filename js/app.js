@@ -4,7 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const V = $('#view'), LAYER = $('#layer');
   const S = () => SC.S;
-  const LOGO = { js: 'icons/js.svg', py: 'icons/py.svg', lua: 'icons/lua.svg', site: 'icons/site.svg' };
+  const LOGO = { js: 'icons/js.svg', py: 'icons/py.svg', lua: 'icons/lua.svg', site: 'icons/site.svg', zelt: 'icons/zelt.svg' };
   let tab = 'home', trCourse = null, pgEd = null, lessonState = null;
   SC.applyCfg();
 
@@ -15,7 +15,7 @@
     tab = t; document.body.classList.remove('lesson'); delete document.body.dataset.course;
     $$('#tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false'));
     V.innerHTML = ''; scrollTo(0, 0);
-    ({ home, trilhas, code, caderno, perfil })[t](opts);
+    ({ home, trilhas, code, zelt, caderno, perfil })[t](opts);
     V.focus({ preventScroll: true });
   }
   $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { SC.sound('tap'); go(b.dataset.tab); } });
@@ -210,7 +210,8 @@
   /* --- exercício --- */
   const stripCom = (code, lang) => lang === 'html' ? code.replace(/<!--[\s\S]*?-->/g, '') : lang === 'py' ? code.replace(/#.*$/gm, '') : lang === 'lua' ? code.replace(/--\[\[[\s\S]*?\]\]|--.*$/gm, '') : code.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
   function renderEx(s) {
-    const L = lessonState, lang = s.html ? 'html' : s.web ? 'web' : L.l.course, edLang = s.web ? 'js' : lang;
+    const L = lessonState, lang = s.zelt ? 'zelt' : s.html ? 'html' : s.web ? 'web' : L.l.course, edLang = s.web ? 'js' : lang;
+    const dz = code => { if (!s.zelt) return { ok: true, html: code }; const r = Zelt.compile(code); if (!r.ok) { ed.markError(r.error.line); $('#eOut').innerHTML = teach(zeltErr(r.error)); sawErr = true; } else ed.markError(0); return r; };
     const saved = S().ex[s.key] && S().ex[s.key].code;
     const tests = s.tests || [{ in: s.in || [], out: s.out }];
     const ins = tests[0].in || [];
@@ -237,7 +238,7 @@
 
     async function runOnce() {
       const code = ed.value; $('#eOut').innerHTML = outCard('Rodando…', true);
-      if (s.web || s.html) return runWeb(code, false);
+      if (s.web || s.html) { const d = dz(code); if (!d.ok) return; return runWeb(d.html, false); }
       const r = await Runner.run(lang, code, ins.slice(), null);
       showRun(r, code, ins);
     }
@@ -248,7 +249,7 @@
     function runWeb(code, checking) {
       return new Promise(res => {
         const errs = [], outs = []; let chk = null, done = false;
-        $('#eOut').innerHTML = `<div class="outcard"><div class="oh">🖥️ ${s.html ? 'Seu site' : 'Tela'}</div><iframe class="webframe${s.html ? ' page' : ''}" sandbox="allow-scripts" title="Resultado"></iframe><div class="out" id="wOut"></div></div>`;
+        $('#eOut').innerHTML = `<div class="outcard"><div class="oh">🖥️ ${s.html ? 'Seu site' : 'Tela'}</div><iframe class="webframe${s.html ? ' page' : ''}" sandbox="allow-scripts${checking ? '' : ' allow-modals'}" title="Resultado"></iframe><div class="out" id="wOut"></div></div>`;
         const fr = $('#eOut iframe');
         const fin = () => { if (done) return; done = true; removeEventListener('message', h); if (errs.length) { const e = Runner.explain('js', { kind: 'Error', msg: errs[0].msg, line: 0 }, code.replace(/^[\s\S]*<script[^>]*>/i, '')); $('#eOut').insertAdjacentHTML('beforeend', teach(e)); } res({ ok: !errs.length, errs, outs, chk }); };
         const h = e => { if (e.source !== fr.contentWindow || !e.data || !e.data.sc) return; if (e.data.t === 'err') errs.push(JSON.parse(e.data.s)); else if (e.data.t === 'chk') { chk = JSON.parse(e.data.s); if (checking) setTimeout(fin, 50); return; } else if (e.data.t === 'ls') return; else outs.push([e.data.t, e.data.s]); const w = $('#wOut'); if (w) w.innerHTML = outs.map(([t, x]) => `<div class="${t}">${esc(x)}</div>`).join(''); };
@@ -261,8 +262,8 @@
     async function verify() {
       if (solved) return;
       const code = ed.value; CodeEd.hideKeybar(); ed.ta.blur();
-      const c = stripCom(code, s.web ? 'js' : lang);
-      if (s.html && !/<[a-z]/i.test(c)) { setFoot('bad', `<div class="e">✍️</div><div>Escreva o código do seu site no editor primeiro.</div>`); return; }
+      const c = stripCom(code, s.web || s.zelt ? 'js' : lang);
+      if (s.html && !s.zelt && !/<[a-z]/i.test(c)) { setFoot('bad', `<div class="e">✍️</div><div>Escreva o código do seu site no editor primeiro.</div>`); return; }
       if (!c.trim()) { setFoot('bad', `<div class="e">✍️</div><div>Escreva seu código no editor primeiro.</div>`); return; }
       for (const [re, msg] of (s.need || [])) if (!new RegExp(re, 'm').test(c)) return fail(`<div class="e">🧑‍🏫</div><div>Quase! ${SC.inline(msg)}</div>`, null);
       for (const [re, msg] of (s.ban || [])) if (new RegExp(re, 'm').test(c)) return fail(`<div class="e">🧑‍🏫</div><div>Opa! ${SC.inline(msg)}</div>`, null);
@@ -270,7 +271,8 @@
       if (lang === 'py' && Runner.pyState !== 'ready') $('#eOut').innerHTML = outCard('🐍 Preparando o Python (só demora na primeira vez)…', true);
       let ok = true, info = '';
       if (s.html) {
-        const r = await runWeb(code, true); ok = r.ok; if (!ok) info = 'Deu erro no JavaScript da página. Veja a explicação abaixo.';
+        const d = dz(code); if (!d.ok) { $('#lC').disabled = false; $('#lC').innerHTML = '✅ Verificar'; return fail(`<div class="e">🧑‍🏫</div><div>Ainda não.<div class="why">Tem um erro na linha ${d.error.line}. Veja a explicação abaixo.</div></div>`); }
+        const r = await runWeb(d.html, true); ok = r.ok; if (!ok) info = 'Deu erro no JavaScript da página. Veja a explicação abaixo.';
         if (ok && s.checks) { if (!r.chk) { ok = false; info = 'A página demorou demais para abrir. Confira se não tem um loop infinito.'; } else { const i = r.chk.indexOf(false); if (i >= 0) { ok = false; info = SC.inline(s.checks[i][1]); } } }
       } else if (s.web) {
         const r = await runWeb(code, true); ok = r.ok; if (!ok) info = 'Deu erro na página. Veja a explicação abaixo.';
@@ -334,6 +336,7 @@
         if (k === 'copy') { navigator.clipboard && navigator.clipboard.writeText(B.code); SC.toast('📋 Copiado'); return; }
         if (k === 'try') { openPlay(B.lang === 'web' ? 'web' : B.lang, B.code, B.input); return; }
         const ow = cb.querySelector('.outw'); ow.hidden = false;
+        if (B.lang === 'zelt') { const r = Zelt.compile(B.code); if (!r.ok) { ow.innerHTML = teach(zeltErr(r.error)); return; } ow.innerHTML = `<iframe class="webframe page" sandbox="allow-scripts allow-modals" title="Resultado"></iframe>`; ow.firstChild.srcdoc = Runner.webDoc(r.html, true); return; }
         if (B.lang === 'web' || B.lang === 'html') { ow.innerHTML = `<iframe class="webframe${B.lang === 'html' ? ' page' : ''}" sandbox="allow-scripts allow-modals" title="Resultado"></iframe>`; ow.firstChild.srcdoc = Runner.webDoc(B.code, B.lang === 'html'); return; }
         ow.innerHTML = `<div class="out"><span class="spin"></span>${B.lang === 'py' && Runner.pyState !== 'ready' ? ' <span class="mu">Preparando o Python…</span>' : ''}</div>`;
         const r = await Runner.run(B.lang, B.code, B.input.slice());
@@ -348,6 +351,7 @@
       const ed = new CodeEd.Editor($('#ppEd', sh), { lang: L, code, minLines: 4, label: lang === 'web' ? 'JavaScript (com tela)' : undefined, onRun: () => go2() });
       const go2 = async () => {
         CodeEd.hideKeybar();
+        if (lang === 'zelt') { const r = Zelt.compile(ed.value); if (!r.ok) { ed.markError(r.error.line); $('#ppOut', sh).innerHTML = teach(zeltErr(r.error)); return; } ed.markError(0); $('#ppOut', sh).innerHTML = `<div class="outcard"><iframe class="webframe page" sandbox="allow-scripts allow-modals"></iframe></div>`; $('#ppOut iframe', sh).srcdoc = Runner.webDoc(r.html, true); return; }
         if (lang === 'web' || lang === 'html') { $('#ppOut', sh).innerHTML = `<div class="outcard"><iframe class="webframe${lang === 'html' ? ' page' : ''}" sandbox="allow-scripts allow-modals"></iframe></div>`; $('#ppOut iframe', sh).srcdoc = Runner.webDoc(ed.value, lang === 'html'); return; }
         $('#ppOut', sh).innerHTML = outCard('Rodando…', true);
         const inp = ($('#ppInT', sh).value || '').split('\n').filter((x, i, a) => x !== '' || i < a.length - 1);
@@ -356,7 +360,7 @@
         if (!r.ok) ed.markError(r.err.line); if (!r.ok && r.err.kind === 'SemEntrada') $('#ppIn', sh).hidden = false;
       };
       $('#ppRun', sh).onclick = go2;
-      $('#ppOpen', sh).onclick = () => { const s = S(); if (lang === 'html') lang = 'site'; s.pg.lang = lang; s.pg.code[lang] = ed.value; SC.save(); closeSheet(true); if (lessonState) { SC.toast('Salvei no editor livre. Abra depois na aba Código.'); } else go('code'); };
+      $('#ppOpen', sh).onclick = () => { const s = S(); if (lang === 'zelt') { s.zeltNova = ed.value; SC.save(); closeSheet(true); if (lessonState) SC.toast('Salvei na aba Zelt. Abra depois.'); else go('zelt'); return; } if (lang === 'html') lang = 'site'; s.pg.lang = lang; s.pg.code[lang] = ed.value; SC.save(); closeSheet(true); if (lessonState) { SC.toast('Salvei no editor livre. Abra depois na aba Código.'); } else go('code'); };
     });
   }
 
@@ -447,6 +451,62 @@
       $('#pgOut').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
   }
+  /* ---------- aba Zelt: a linguagem do Daniel ---------- */
+  const zeltErr = e => ({ t: `Linha ${e.line}: ${SC.inline(e.t).replace(/^<p>|<\/p>$/g, '')}`, x: e.x ? `<p>${SC.inline(e.x)}</p>` : '' });
+  const Zelt_EX = [
+      [
+          "Meu primeiro site",
+          "site {\n    nome \"Meu primeiro site\"\n    fdo claro\n}\n\ntit \"Olá, mundo! 👋\" { cor roxo }\ntxt \"Este é o meu primeiro site feito em Zelt.\"\n\ncx {\n    fdo branco\n    esp 16\n    brd 12\n    som leve\n    sub \"Sobre mim\"\n    txt \"Tenho 12 anos e gosto de programar e jogar.\"\n}\n\nlst {\n    item \"Jogos\"\n    item \"Programação\"\n    item \"Minecraft\"\n}\n"
+      ],
+      [
+          "Clique rápido",
+          "site {\n    nome \"Clique rápido\"\n    fdo escuro\n    cor branco\n    cen\n}\n\n.roxo {\n    fdo roxo\n    cor branco\n    brd 12\n    tam 22\n    passar { fdo rosa }\n}\n\nv pontos = 0\nc meta = 10\n\ntit \"Clique rápido! 🎯\"\ntxt \"Pontos: [pontos] de [meta]\" { tam 24 }\n\nbot \"+1\" .roxo {\n    clicar {\n        pontos + 1\n        se pontos = meta { msg \"Ganhou! 🏆\" } sen { msg \"Continua!\" }\n    }\n}\nbot \"Zerar\" .roxo {\n    clicar { pontos = 0 }\n}\n"
+      ],
+      [
+          "Perguntas",
+          "site {\n    nome \"Perguntas\"\n    fdo claro\n}\n\nv nome = perg \"Qual é o seu nome?\"\n\ntit \"Oi, [nome]! 😄\"\ntxt \"Quantos anos você tem?\"\nv idade = cmp {\n    dica \"Sua idade\"\n    tipo numero\n}\ntxt \"Daqui 10 anos você vai ter [idade + 10] anos.\"\n"
+      ],
+      [
+          "Meu jogo (3 páginas)",
+          "site {\n    nome \"Meu jogo\"\n    fdo escuro\n    cor branco\n}\n\n.menu {\n    fdo azul\n    cor branco\n    passar { fdo ciano }\n}\n\npag #inicio {\n    tit \"🎮 Meu jogo\"\n    txt \"Bem-vindo! Escolha uma opção:\"\n    lin {\n        bot \"Como jogar\" .menu { clicar { ir #regras } }\n        bot \"Créditos\" .menu { clicar { ir #creditos } }\n    }\n}\n\npag #regras {\n    tit \"📜 Como jogar\"\n    txt \"Clique o mais rápido que puder!\"\n    bot \"Voltar\" .menu { clicar { ir #inicio } }\n}\n\npag #creditos {\n    tit \"⭐ Créditos\"\n    txt \"Criado por Daniel Loquetti\"\n    bot \"Voltar\" .menu { clicar { ir #inicio } }\n}\n"
+      ],
+      [
+          "Segredo",
+          "site {\n    nome \"Segredo\"\n    fdo claro\n}\n\ntit \"Quer ver um segredo? 🤫\"\ntxt \"O segredo é: programar é muito legal!\" #segredo {\n    fdo amarelo\n    esp 12\n    brd 10\n}\n\nlin {\n    bot \"Esconder\" {\n        clicar { #segredo esconder }\n    }\n    bot \"Mostrar\" {\n        clicar {\n            #segredo mostrar\n            #segredo anim tremer\n        }\n    }\n}\n"
+      ],
+      [
+          "Cartão de perfil",
+          "site {\n    nome \"Meu perfil\"\n    grad roxo rosa\n    cen\n}\n\ncx {\n    fdo branco\n    esp 30\n    brd 20\n    lar 280\n    som forte\n    anim surgir\n    passar { subir 6 }\n\n    tit \"Daniel\" { cor roxo }\n    txt \"Programador e gamer 🎮\" { cor cinza }\n    lin {\n        bot \"Seguir\" #seguir {\n            fdo roxo\n            cor branco\n            clicar {\n                msg \"Agora você me segue!\"\n                fdo verde\n            }\n        }\n    }\n}\n"
+      ]
+  ];
+  const Zelt_TAB = "### O arquivo\n| Zelt | O que faz | No HTML |\n| `site { }` | configurações do site todo, sempre no começo | `<head>` e `<body>` |\n| `nome \"...\"` | nome na aba do navegador (dentro do `site`) | `<title>` |\n| `icone \"🔥\"` | ícone da aba (dentro do `site`) | `<link rel=\"icon\">` |\n| `{ }` | o \"dentro\" de um elemento | — |\n| `;` | separa coisas na mesma linha | — |\n| `// texto` | comentário, o programa ignora | `<!-- -->` |\n### Elementos\n| Zelt | O que é | No HTML |\n| `tit` | título | `<h1>` |\n| `sub` | subtítulo | `<h2>` |\n| `txt` | texto | `<p>` |\n| `bot` | botão | `<button>` |\n| `img \"link\"` | imagem | `<img>` |\n| `lnk` | link (com `ir \"endereço\"`) | `<a>` |\n| `cx { }` | caixa: junta coisas | `<div>` |\n| `lin { }` | lado a lado | `display: flex` |\n| `lst { }` | lista | `<ul>` |\n| `item` | item da lista | `<li>` |\n| `pag #nome { }` | uma página do site | `<section>` |\n### Nomes e estilos com ponto\n| Zelt | O que faz | No HTML/CSS |\n| `txt \"Oi\" #ola` | dá um nome ao elemento | `id=\"ola\"` |\n| `.roxo { fdo roxo }` | cria um estilo com nome | `.roxo { }` |\n| `bot \"Oi\" .roxo` | usa o estilo | `class=\"roxo\"` |\n### Cores\n| Zelt | O que faz | No CSS |\n| `cor` | cor da letra | `color` |\n| `fdo` | cor do fundo | `background` |\n| `grad roxo azul` | fundo degradê | `linear-gradient` |\n| `opa 50` | transparência (0 a 100) | `opacity` |\nCores: `branco` `preto` `cinza` `vermelho` `verde` `azul` `amarelo` `laranja` `roxo` `rosa` `marrom` `ciano` `dourado` `escuro` `claro`, ou um código tipo `#8b5cf6`.\n### Texto\n| Zelt | O que faz | No CSS |\n| `tam 30` | tamanho da letra | `font-size` |\n| `neg` | negrito | `font-weight: bold` |\n| `ita` | itálico | `font-style: italic` |\n| `cen` | centraliza | `text-align: center` |\n| `fnt divertida` | fonte: `moderna` `classica` `mono` `divertida` `grossa` | `font-family` |\n### Tamanho e espaço\n| Zelt | O que faz | No CSS |\n| `lar` | largura | `width` |\n| `alt` | altura | `height` |\n| `esp` | espaço por dentro | `padding` |\n| `mrg` | espaço por fora | `margin` |\n| `brd` | cantos arredondados | `border-radius` |\n| `bor 2 preto` | borda | `border` |\n| `som` | sombra: `leve` `forte` `brilho` `neon` | `box-shadow` |\n### Efeitos\n| Zelt | O que faz | No CSS |\n| `passar { }` | muda quando passa o mouse | `:hover` |\n| `subir 5` | sobe um pouco | `transform` |\n| `anim nome` | animação: `surgir` `pular` `girar` `tremer` `pulsar` `deslizar` `piscar` | `animation` |\n### Quando clicar\n| Zelt | O que faz | No JavaScript |\n| `clicar { }` | o que acontece ao clicar | `addEventListener(\"click\")` |\n| `msg \"Oi\"` | mostra uma mensagem | aviso na tela |\n| `fdo verde` | dentro do `clicar`: muda o próprio elemento | `style` |\n| `#ola esconder` | esconde outro elemento | `display: none` |\n| `#ola mostrar` | mostra de novo | `display` |\n| `#ola cor azul` | muda o estilo de outro elemento | `style` |\n| `ir #pagina` | vai para outra página | — |\n| `ir \"link\"` | abre um site | `window.open` |\n### Variáveis\n| Zelt | O que faz | No JavaScript |\n| `v pontos = 0` | variável (pode mudar) | `let` |\n| `c meta = 10` | constante (nunca muda) | `const` |\n| `\"Oi [nome]\"` | coloca a variável no texto | `${nome}` |\n| `pontos + 1` | soma | `pontos += 1` |\n| `pontos - 1` | tira | `pontos -= 1` |\n| `pontos = 0` | troca o valor | `pontos = 0` |\n| `v nome = perg \"...\"` | pergunta numa janelinha | `prompt()` |\n| `v nome = cmp { }` | campo para digitar | `<input>` |\n| `dica \"...\"` | texto cinza do campo | `placeholder` |\n| `tipo numero` | tipo do campo: `texto` `numero` `email` `senha` `data` `cor` | `type` |\n### Comparar\n| Zelt | O que significa | No JavaScript |\n| `se pontos = 10 { }` | se for igual | `if (pontos === 10)` |\n| `sen { }` | senão | `else` |\n| `!=` `>` `<` `>=` `<=` | diferente, maior, menor... | iguais |\n| `e` / `ou` | juntar condições | `&&` / `\\|\\|` |\n| `rep 5 { }` | repete 5 vezes | `for` |\n";
+  let zeltEd = null;
+  function zeltShow(html) {
+    sheet(`<h2>🔎 Ver por dentro</h2><p class="mu small" style="margin:4px 0 12px">Isto é o que o seu código Zelt virou: HTML, CSS e JavaScript de verdade. É isso que o navegador entende!</p><div id="dzIn"></div>`, sh => { new CodeEd.Editor($('#dzIn', sh), { lang: 'html', code: html, minLines: 4, readOnly: true, label: 'index.html (gerado pela Zelt)' }); const ta = $('#dzIn textarea', sh); if (ta) ta.readOnly = true; });
+  }
+  function zelt() {
+    const s = S(); document.body.dataset.course = 'zelt';
+    const cur = s.zeltNova != null ? s.zeltNova : Zelt_EX[0][1];
+    V.innerHTML = `<div class="dzhead"><img src="${LOGO.zelt}" alt=""><div><h1 style="font-size:24px">Linguagem Zelt</h1><div class="mu small">Criada por Daniel Loquetti · vira HTML, CSS e JS</div></div></div>
+      <div class="pgbtns dz3"><button class="btn ghost" id="dzTab">📖 Tabela</button><button class="btn ghost" id="dzEx">✨ Exemplos</button><button class="btn ghost" id="dzAulas">🎓 Aulas</button></div>
+      <div id="dzEd"></div>
+      <div class="pgbtns"><button class="btn ok" id="dzRun">▶ Rodar</button><button class="btn ghost" id="dzIn">🔎 Ver por dentro</button></div>
+      <div class="pgbtns dz3"><button class="btn ghost" id="dzFull">⛶ Tela cheia</button><button class="btn ghost" id="dzDown">⬇️ Site</button><button class="btn ghost" id="zeltSrc">💾 .zelt</button></div>
+      <div id="dzOut"></div>`;
+    zeltEd = new CodeEd.Editor($('#dzEd'), { lang: 'zelt', code: cur, minLines: 12, label: 'Meu site · Zelt', onChange: v => { s.zeltNova = v; SC.save(); }, onRun: () => run() });
+    const comp = () => { const r = Zelt.compile(zeltEd.value); if (!r.ok) { zeltEd.markError(r.error.line); $('#dzOut').innerHTML = teach(zeltErr(r.error)); setTimeout(() => $('#dzOut').scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 80); return null; } zeltEd.markError(0); return r.html; };
+    const run = (quiet) => { CodeEd.hideKeybar(); const h = comp(); if (!h) return; $('#dzOut').innerHTML = `<div class="outcard"><div class="oh">🖥️ Seu site</div><iframe class="webframe page" sandbox="allow-scripts allow-modals" title="Resultado"></iframe></div>`; $('#dzOut iframe').srcdoc = Runner.webDoc(h, true); if (quiet !== true) setTimeout(() => $('#dzOut iframe').scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 100); if (!s.badges.run1) { s.runs++; SC.save(); } };
+    $('#dzRun').onclick = () => run();
+    $('#dzIn').onclick = () => { const h = comp(); if (h) zeltShow(h); };
+    $('#dzTab').onclick = () => sheet(`<h2>📖 Tabela da Zelt</h2><p class="mu small" style="margin:4px 0 8px">Todas as palavras da linguagem e o que elas viram no HTML, CSS e JavaScript.</p><div class="md">${md(Zelt_TAB)}</div>`);
+    $('#dzEx').onclick = () => sheet(`<h2>✨ Exemplos em Zelt</h2><p class="mu small" style="margin:4px 0 12px">Abra, rode e mude para ver o que acontece.</p><div class="list">${Zelt_EX.map((e, i) => `<button class="li" data-ex="${i}"><span class="e">📄</span><span class="t">${e[0]}</span><span class="x">›</span></button>`).join('')}</div>`, sh => $$('[data-ex]', sh).forEach(b => b.onclick = () => { const e = Zelt_EX[+b.dataset.ex]; if (zeltEd.value.trim() && zeltEd.value !== e[1] && !confirm('Trocar o código atual pelo exemplo?')) return; s.zeltNova = e[1]; SC.save(); closeSheet(); go('zelt'); setTimeout(() => $('#dzRun') && $('#dzRun').click(), 50); }));
+    $('#dzAulas').onclick = () => { trCourse = 'zelt'; go('trilhas'); };
+    $('#dzFull').onclick = () => { const h = comp(); if (!h) return; CodeEd.hideKeybar(); const d = document.createElement('div'); d.className = 'fullsite'; d.innerHTML = `<iframe sandbox="allow-scripts allow-modals" title="Seu site"></iframe><button class="fsx" aria-label="Fechar">✕ Fechar</button>`; document.body.appendChild(d); d.querySelector('iframe').srcdoc = Runner.webDoc(h, true); d.querySelector('.fsx').onclick = () => d.remove(); };
+    $('#dzDown').onclick = () => { const h = comp(); if (!h) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([h], { type: 'text/html' })); a.download = 'index.html'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); SC.toast('⬇️ Baixei o index.html (veja em Downloads)'); };
+    $('#zeltSrc').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([zeltEd.value], { type: 'text/plain' })); a.download = 'meu-site.zelt'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); SC.toast('💾 Baixei o meu-site.zelt (veja em Downloads)'); };
+    run(true);
+  }
+
   function mySnips(lang) {
     const s = S(), list = s.snippets;
     sheet(`<h2>📂 Meus códigos</h2><p class="mu small" style="margin:4px 0 12px">${list.length ? 'Toque para abrir. Segure o 🗑️ para apagar.' : 'Você ainda não salvou nenhum código. Use 💾 Salvar no editor.'}</p><div class="list">${list.map((x, i) => `<div class="li"><span class="e">${x.lang === 'web' ? '🌐' : `<img src="${LOGO[x.lang]}" width="24" alt="">`}</span><button style="flex:1;text-align:left" data-sn="${i}"><div class="t">${esc(x.name)}</div><div class="d">${PGL[x.lang][0]} · ${new Date(x.at).toLocaleDateString('pt-BR')}</div></button><button class="x" data-del="${i}" aria-label="Apagar">🗑️</button></div>`).join('')}</div>`, sh => {
