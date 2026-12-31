@@ -308,5 +308,5 @@
     });
   }
 
-  window.Zelt = { compile, hl, CORES, ANIMS, FONTES };
+  window.Zelt = { compile, hl, CORES, ANIMS, FONTES, ELEM, PROPS, KW, TAMS, SOMBRAS };
 })();
