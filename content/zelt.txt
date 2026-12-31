@@ -146,9 +146,9 @@ sub "Meus jogos"
 txt "Minecraft"
 bot "Curtir"
 ::check document.querySelector('h1') :: Faltou o título `tit`.
-::check document.querySelector('h2') && document.querySelector('h2').textContent.trim() === 'Meus jogos' :: Faltou o subtítulo: `sub "Meus jogos"`.
+::check document.querySelector('h2') && document.querySelector('h2').textContent.trim().replace(/\s+/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === 'meus jogos' :: Faltou o subtítulo: `sub "Meus jogos"`.
 ::check document.querySelector('p') :: Faltou o texto `txt` com seu jogo favorito.
-::check document.querySelector('button') && document.querySelector('button').textContent.trim() === 'Curtir' :: Faltou o botão: `bot "Curtir"`.
+::check document.querySelector('button') && document.querySelector('button').textContent.trim().replace(/\s+/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === 'curtir' :: Faltou o botão: `bot "Curtir"`.
 ::hint São 4 linhas, uma para cada elemento.
 
 ::lesson zelt-chaves | As chaves { } | estilos dentro do bloco
@@ -415,7 +415,7 @@ lin {
     bot "Contato"
 }
 ::check document.querySelectorAll('.linha button').length === 3 :: Coloque os 3 botões DENTRO de uma `lin { }`.
-::check [...document.querySelectorAll('button')].map(b => b.textContent.trim()).join(',') === 'Início,Jogos,Contato' :: Os botões são `Início`, `Jogos` e `Contato`, nessa ordem.
+::check [...document.querySelectorAll('button')].map(b => b.textContent.trim().replace(/\s+/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')).join(',') === 'inicio,jogos,contato' :: Os botões são `Início`, `Jogos` e `Contato`, nessa ordem.
 ::hint `lin {` e, dentro, uma linha para cada `bot`. Depois feche com `}`.
 ::ex Lista de jogos
 Crie uma `lst` com pelo menos 3 `item`, cada um com um jogo que você gosta.
@@ -566,7 +566,7 @@ bot "Diga oi" {
     clicar { msg "Oi, tudo bem?" }
 }
 ::check document.querySelector('button') :: Faltou o botão `bot "Diga oi"`.
-::check (document.querySelector('button').click(), document.querySelector('.zelt-msg') && document.querySelector('.zelt-msg').textContent === 'Oi, tudo bem?') :: Cliquei no botão e não apareceu a mensagem `Oi, tudo bem?`. Use `clicar { msg "Oi, tudo bem?" }`.
+::check (document.querySelector('button').click(), document.querySelector('.zelt-msg') && document.querySelector('.zelt-msg').textContent.trim().replace(/\s+/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === 'oi, tudo bem?') :: Cliquei no botão e não apareceu a mensagem `Oi, tudo bem?`. Use `clicar { msg "Oi, tudo bem?" }`.
 ::hint Dentro do botão: `clicar { msg "..." }`.
 ::ex Botão que muda
 Crie um `bot "Ligar"` com fundo `vermelho`. Quando clicar, o fundo fica `verde`.
@@ -620,7 +620,7 @@ c nome = "Daniel"
 tit "Olá, [nome]!"
 ::need ^\s*c\s+nome\s*= :: Crie a constante assim: `c nome = "Seu nome"`.
 ::need \[nome\] :: Use `[nome]` dentro do texto do título.
-::check document.querySelector('h1') && /^Olá, .+!$/.test(document.querySelector('h1').textContent.trim()) && !document.querySelector('h1').textContent.includes('[') :: O título precisa ficar `Olá, Seu nome!`.
+::check document.querySelector('h1') && /^ola, .+!$/i.test(document.querySelector('h1').textContent.trim().replace(/\s+/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')) && !document.querySelector('h1').textContent.includes('[') :: O título precisa ficar `Olá, Seu nome!`.
 
 ::lesson zelt-mudar | Mudando variáveis | pontos + 1
 ::note
@@ -668,8 +668,8 @@ tit "Pontos: [pontos]"
 bot "+1" {
     clicar { pontos + 1 }
 }
-::check document.querySelector('h1') && document.querySelector('h1').textContent.trim() === 'Pontos: 0' :: O título precisa começar como `Pontos: 0`. Crie `v pontos = 0` e use `[pontos]` no texto.
-::check (document.querySelector('button').click(), document.querySelector('button').click(), document.querySelector('h1').textContent.trim() === 'Pontos: 2') :: Cliquei 2 vezes e o título não mostrou `Pontos: 2`. No botão: `clicar { pontos + 1 }`.
+::check document.querySelector('h1') && document.querySelector('h1').textContent.trim().replace(/\s+/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === 'pontos: 0' :: O título precisa começar como `Pontos: 0`. Crie `v pontos = 0` e use `[pontos]` no texto.
+::check (document.querySelector('button').click(), document.querySelector('button').click(), document.querySelector('h1').textContent.trim().replace(/\s+/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === 'pontos: 2') :: Cliquei 2 vezes e o título não mostrou `Pontos: 2`. No botão: `clicar { pontos + 1 }`.
 
 ::lesson zelt-se | Se e senão | se, senao, =, >, <
 ::note
@@ -738,7 +738,7 @@ bot "Clique" {
 }
 ::check document.querySelector('button') :: Faltou o botão.
 ::check (document.querySelector('button').click(), document.querySelector('button').click(), !document.querySelector('.zelt-msg')) :: Com 2 cliques a mensagem não pode aparecer ainda. Confira o `se pontos = 3`.
-::check (document.querySelector('button').click(), document.querySelector('.zelt-msg') && document.querySelector('.zelt-msg').textContent === 'Ganhou!') :: No 3º clique tinha que aparecer `Ganhou!`. Use `se pontos = 3 { msg "Ganhou!" }`.
+::check (document.querySelector('button').click(), document.querySelector('.zelt-msg') && document.querySelector('.zelt-msg').textContent.trim().replace(/\s+/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === 'ganhou!') :: No 3º clique tinha que aparecer `Ganhou!`. Use `se pontos = 3 { msg "Ganhou!" }`.
 ::hint Primeiro `pontos + 1`, depois o `se`.
 ::hint `se pontos = 3 { msg "Ganhou!" }`
 
@@ -789,8 +789,8 @@ cmp nome { dica "Seu nome" }
 bot "Entrar" {
     clicar { msg "Bem-vindo, [nome]!" }
 }
-::check document.querySelector('input') && document.querySelector('input').placeholder === 'Seu nome' :: Faltou o campo: `cmp nome { dica "Seu nome" }`.
-::check (() => { const i = document.querySelector('input'); i.value = 'Ana'; i.dispatchEvent(new Event('input')); document.querySelector('button').click(); const m = document.querySelector('.zelt-msg'); return m && m.textContent === 'Bem-vindo, Ana!'; })() :: Escrevi `Ana` no campo e cliquei, mas a mensagem não foi `Bem-vindo, Ana!`. Use `clicar { msg "Bem-vindo, [nome]!" }`.
+::check document.querySelector('input') && document.querySelector('input').placeholder.trim().toLowerCase() === 'seu nome' :: Faltou o campo: `cmp nome { dica "Seu nome" }`.
+::check (() => { const i = document.querySelector('input'); i.value = 'Ana'; i.dispatchEvent(new Event('input')); document.querySelector('button').click(); const m = document.querySelector('.zelt-msg'); return m && m.textContent.trim().replace(/\s+/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === 'bem-vindo, ana!'; })() :: Escrevi `Ana` no campo e cliquei, mas a mensagem não foi `Bem-vindo, Ana!`. Use `clicar { msg "Bem-vindo, [nome]!" }`.
 
 ::lesson zelt-proj | Projeto: Jogo de cliques | tudo junto | proj
 ::note
