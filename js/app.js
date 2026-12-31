@@ -211,7 +211,7 @@
   const stripCom = (code, lang) => lang === 'html' ? code.replace(/<!--[\s\S]*?-->/g, '') : lang === 'py' ? code.replace(/#.*$/gm, '') : lang === 'lua' ? code.replace(/--\[\[[\s\S]*?\]\]|--.*$/gm, '') : code.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
   function renderEx(s) {
     const L = lessonState, lang = s.zelt ? 'zelt' : s.html ? 'html' : s.web ? 'web' : L.l.course, edLang = s.web ? 'js' : lang;
-    const dz = code => { if (!s.zelt) return { ok: true, html: code }; const r = Zelt.compile(code); if (!r.ok) { ed.markError(r.error.line); $('#eOut').innerHTML = teach(zeltErr(r.error)); sawErr = true; } else ed.markError(0); return r; };
+    const dz = code => { if (!s.zelt) return { ok: true, html: code }; const r = Zelt.compile(code); if (!r.ok) { ed.markError(r.error.line); $('#eOut').innerHTML = teach(zeltErr(r.error)); sawErr = true; } else { ed.markError(0); const f = Zelt.arrumar(code); if (f !== code) { ed.set(f); ed.onChange && ed.onChange(f); } } return r; };
     const saved = S().ex[s.key] && S().ex[s.key].code;
     const tests = s.tests || [{ in: s.in || [], out: s.out }];
     const ins = tests[0].in || [];
@@ -499,7 +499,7 @@
       <div class="pgbtns dz3"><button class="btn ghost" id="dzFull">⛶ Tela cheia</button><button class="btn ghost" id="dzDown">⬇️ Site</button><button class="btn ghost" id="zeltSrc">💾 .zelt</button></div>
       <div id="dzOut"></div>`;
     zeltEd = new CodeEd.Editor($('#dzEd'), { lang: 'zelt', code: cur, minLines: 12, label: 'Meu site · Zelt', onChange: v => { s.zeltCode = v; SC.save(); }, onRun: () => run() });
-    const comp = () => { const r = Zelt.compile(zeltEd.value); if (!r.ok) { zeltEd.markError(r.error.line); $('#dzOut').innerHTML = teach(zeltErr(r.error)); setTimeout(() => $('#dzOut').scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 80); return null; } zeltEd.markError(0); return r.html; };
+    const comp = () => { const r = Zelt.compile(zeltEd.value); if (!r.ok) { zeltEd.markError(r.error.line); $('#dzOut').innerHTML = teach(zeltErr(r.error)); setTimeout(() => $('#dzOut').scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 80); return null; } zeltEd.markError(0); const f = Zelt.arrumar(zeltEd.value); if (f !== zeltEd.value) { zeltEd.set(f); s.zeltCode = f; SC.save(); } return r.html; };
     const run = (quiet) => { CodeEd.hideKeybar(); const h = comp(); if (!h) return; $('#dzOut').innerHTML = `<div class="outcard"><div class="oh">🖥️ Seu site</div><iframe class="webframe page" sandbox="allow-scripts allow-modals" title="Resultado"></iframe></div>`; $('#dzOut iframe').srcdoc = Runner.webDoc(h, true); if (quiet !== true) setTimeout(() => $('#dzOut iframe').scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 100); if (!s.badges.run1) { s.runs++; SC.save(); } };
     $('#dzRun').onclick = () => run();
     $('#dzFix').onclick = () => { const v = Zelt.arrumar(zeltEd.value); if (v === zeltEd.value) { SC.toast('🧹 Já está arrumado!'); return; } zeltEd.set(v); s.zeltCode = v; SC.save(); SC.toast('🧹 Código arrumado!'); };

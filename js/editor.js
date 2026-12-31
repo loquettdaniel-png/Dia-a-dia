@@ -149,6 +149,13 @@
         const m = v.slice(0, s).match(/<([a-zA-Z][\w-]*)(\s[^<>]*)?$/);
         if (m && !/^(br|img|input|meta|link|hr|area|base|col|embed|source|track|wbr)$/i.test(m[1]) && !/\/$/.test(m[2] || '')) { e.preventDefault(); this.insert('></' + m[1] + '>'); ta.setSelectionRange(s + 1, s + 1); return; }
       }
+      // '}' sozinho na linha volta um nível (fica alinhado com quem abriu)
+      if (t === 'insertText' && e.data === '}' && s === ta.selectionEnd && (this.lang === 'zelt' || this.lang === 'js') && v[s] !== '}') {
+        const ls = v.lastIndexOf('\n', s - 1) + 1, before = v.slice(ls, s);
+        const m = /^ *$/.test(before) && v.slice(s).match(/^[ \t]*\n([ \t]*)\}/);
+        if (m) { e.preventDefault(); ta.setSelectionRange(ls, s + m[0].length); document.execCommand('insertText', false, m[1] + '}'); this.refresh(); this.onChange && this.onChange(ta.value); return; }
+        if (before.length >= 4 && /^ +$/.test(before)) { e.preventDefault(); ta.setSelectionRange(s - 4, s); document.execCommand('insertText', false, '}'); this.refresh(); this.onChange && this.onChange(ta.value); return; }
+      }
       if (t === 'insertText' && e.data && e.data.length === 1 && this.autoClose()) {
         const c = e.data, pairs = { '(': ')', '[': ']', '{': '}' }, next = v[s];
         if (pairs[c] && s === ta.selectionEnd && (!next || /[\s)\]};,]/.test(next))) { e.preventDefault(); this.insert(c + pairs[c]); ta.setSelectionRange(s + 1, s + 1); return; }
