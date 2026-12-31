@@ -871,7 +871,7 @@ bot "CLIQUE!" {
 ::need \banim\b :: Coloque uma animação no botão, tipo `anim pulsar`.
 ::check document.querySelector('h1') && document.querySelector('h1').textContent.includes('0') :: O título precisa mostrar os pontos com `[pontos]`.
 ::check (document.querySelector('button').click(), document.querySelector('h1').textContent.includes('1')) :: Cliquei no botão e os pontos não subiram. Use `pontos + 1` dentro do `clicar`.
-::check getComputedStyle(document.querySelector('button')).borderRadius !== '10px' :: Deixe o botão com cantos redondos diferentes: use `brd`.
+::check getComputedStyle(document.querySelector('button')).borderRadius !== '8px' :: Deixe o botão com cantos redondos diferentes: use `brd`.
 ::hint Comece pelas variáveis: `v pontos = 0` e `c meta = 10`.
 ::hint No botão: `clicar { pontos + 1; se pontos = meta { msg "Ganhou!" } }`.
 
