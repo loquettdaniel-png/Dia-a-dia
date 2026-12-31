@@ -33,7 +33,7 @@
         const title = !t ? l.t : GENERIC.test(t) ? l.t + ': ' + t : t; const body = mdToHtml(s.exp); if (!body) continue;
         h += '<hr><h2>' + esc(noEmo(title)) + '</h2>' + body; }
       else if (s.ex != null) { const r = st.ex && st.ex[s.key]; const code = r && r.ok && r.code ? r.code : null; if (!code || !code.trim()) continue;
-        h += '<hr><h2>' + esc('Meu exercício: ' + noEmo(s.t || l.t)) + '</h2>' + P(s.ex.split('\n')[0]) + `<pre${s.html ? ' data-fix="html"' : l.course === 'js' ? ' data-fix="js"' : l.course === 'py' ? ' data-fix="py"' : ''}>${esc(code.replace(EMO, '').replace(/\n+$/, ''))}</pre>`; }
+        h += '<hr><h2>' + esc('Meu exercício: ' + noEmo(s.t || l.t)) + '</h2>' + P(s.ex.split('\n')[0]) + `<pre${s.dnz ? "" : s.html ? ' data-fix="html"' : l.course === 'js' ? ' data-fix="js"' : l.course === 'py' ? ' data-fix="py"' : ''}>${esc(code.replace(EMO, '').replace(/\n+$/, ''))}</pre>`; }
     }
     return h;
   }

@@ -4,7 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const V = $('#view'), LAYER = $('#layer');
   const S = () => SC.S;
-  const LOGO = { js: 'icons/js.svg', py: 'icons/py.svg', lua: 'icons/lua.svg', site: 'icons/site.svg' };
+  const LOGO = { js: 'icons/js.svg', py: 'icons/py.svg', lua: 'icons/lua.svg', site: 'icons/site.svg', dnz: 'icons/dnz.svg' };
   let tab = 'home', trCourse = null, pgEd = null, lessonState = null;
   SC.applyCfg();
 
@@ -15,7 +15,7 @@
     tab = t; document.body.classList.remove('lesson'); delete document.body.dataset.course;
     $$('#tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false'));
     V.innerHTML = ''; scrollTo(0, 0);
-    ({ home, trilhas, code, caderno, perfil })[t](opts);
+    ({ home, trilhas, code, dnz, caderno, perfil })[t](opts);
     V.focus({ preventScroll: true });
   }
   $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { SC.sound('tap'); go(b.dataset.tab); } });
@@ -210,7 +210,8 @@
   /* --- exercício --- */
   const stripCom = (code, lang) => lang === 'html' ? code.replace(/<!--[\s\S]*?-->/g, '') : lang === 'py' ? code.replace(/#.*$/gm, '') : lang === 'lua' ? code.replace(/--\[\[[\s\S]*?\]\]|--.*$/gm, '') : code.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
   function renderEx(s) {
-    const L = lessonState, lang = s.html ? 'html' : s.web ? 'web' : L.l.course, edLang = s.web ? 'js' : lang;
+    const L = lessonState, lang = s.dnz ? 'dnz' : s.html ? 'html' : s.web ? 'web' : L.l.course, edLang = s.web ? 'js' : lang;
+    const dz = code => { if (!s.dnz) return { ok: true, html: code }; const r = Dnz.compile(code); if (!r.ok) { ed.markError(r.error.line); $('#eOut').innerHTML = teach(dnzErr(r.error)); sawErr = true; } else ed.markError(0); return r; };
     const saved = S().ex[s.key] && S().ex[s.key].code;
     const tests = s.tests || [{ in: s.in || [], out: s.out }];
     const ins = tests[0].in || [];
@@ -237,7 +238,7 @@
 
     async function runOnce() {
       const code = ed.value; $('#eOut').innerHTML = outCard('Rodando…', true);
-      if (s.web || s.html) return runWeb(code, false);
+      if (s.web || s.html) { const d = dz(code); if (!d.ok) return; return runWeb(d.html, false); }
       const r = await Runner.run(lang, code, ins.slice(), null);
       showRun(r, code, ins);
     }
@@ -261,8 +262,8 @@
     async function verify() {
       if (solved) return;
       const code = ed.value; CodeEd.hideKeybar(); ed.ta.blur();
-      const c = stripCom(code, s.web ? 'js' : lang);
-      if (s.html && !/<[a-z]/i.test(c)) { setFoot('bad', `<div class="e">✍️</div><div>Escreva o código do seu site no editor primeiro.</div>`); return; }
+      const c = stripCom(code, s.web || s.dnz ? 'js' : lang);
+      if (s.html && !s.dnz && !/<[a-z]/i.test(c)) { setFoot('bad', `<div class="e">✍️</div><div>Escreva o código do seu site no editor primeiro.</div>`); return; }
       if (!c.trim()) { setFoot('bad', `<div class="e">✍️</div><div>Escreva seu código no editor primeiro.</div>`); return; }
       for (const [re, msg] of (s.need || [])) if (!new RegExp(re, 'm').test(c)) return fail(`<div class="e">🧑‍🏫</div><div>Quase! ${SC.inline(msg)}</div>`, null);
       for (const [re, msg] of (s.ban || [])) if (new RegExp(re, 'm').test(c)) return fail(`<div class="e">🧑‍🏫</div><div>Opa! ${SC.inline(msg)}</div>`, null);
@@ -270,7 +271,8 @@
       if (lang === 'py' && Runner.pyState !== 'ready') $('#eOut').innerHTML = outCard('🐍 Preparando o Python (só demora na primeira vez)…', true);
       let ok = true, info = '';
       if (s.html) {
-        const r = await runWeb(code, true); ok = r.ok; if (!ok) info = 'Deu erro no JavaScript da página. Veja a explicação abaixo.';
+        const d = dz(code); if (!d.ok) { $('#lC').disabled = false; $('#lC').innerHTML = '✅ Verificar'; return fail(`<div class="e">🧑‍🏫</div><div>Ainda não.<div class="why">Tem um erro na linha ${d.error.line}. Veja a explicação abaixo.</div></div>`); }
+        const r = await runWeb(d.html, true); ok = r.ok; if (!ok) info = 'Deu erro no JavaScript da página. Veja a explicação abaixo.';
         if (ok && s.checks) { if (!r.chk) { ok = false; info = 'A página demorou demais para abrir. Confira se não tem um loop infinito.'; } else { const i = r.chk.indexOf(false); if (i >= 0) { ok = false; info = SC.inline(s.checks[i][1]); } } }
       } else if (s.web) {
         const r = await runWeb(code, true); ok = r.ok; if (!ok) info = 'Deu erro na página. Veja a explicação abaixo.';
@@ -334,6 +336,7 @@
         if (k === 'copy') { navigator.clipboard && navigator.clipboard.writeText(B.code); SC.toast('📋 Copiado'); return; }
         if (k === 'try') { openPlay(B.lang === 'web' ? 'web' : B.lang, B.code, B.input); return; }
         const ow = cb.querySelector('.outw'); ow.hidden = false;
+        if (B.lang === 'dnz') { const r = Dnz.compile(B.code); if (!r.ok) { ow.innerHTML = teach(dnzErr(r.error)); return; } ow.innerHTML = `<iframe class="webframe page" sandbox="allow-scripts allow-modals" title="Resultado"></iframe>`; ow.firstChild.srcdoc = Runner.webDoc(r.html, true); return; }
         if (B.lang === 'web' || B.lang === 'html') { ow.innerHTML = `<iframe class="webframe${B.lang === 'html' ? ' page' : ''}" sandbox="allow-scripts allow-modals" title="Resultado"></iframe>`; ow.firstChild.srcdoc = Runner.webDoc(B.code, B.lang === 'html'); return; }
         ow.innerHTML = `<div class="out"><span class="spin"></span>${B.lang === 'py' && Runner.pyState !== 'ready' ? ' <span class="mu">Preparando o Python…</span>' : ''}</div>`;
         const r = await Runner.run(B.lang, B.code, B.input.slice());
@@ -348,6 +351,7 @@
       const ed = new CodeEd.Editor($('#ppEd', sh), { lang: L, code, minLines: 4, label: lang === 'web' ? 'JavaScript (com tela)' : undefined, onRun: () => go2() });
       const go2 = async () => {
         CodeEd.hideKeybar();
+        if (lang === 'dnz') { const r = Dnz.compile(ed.value); if (!r.ok) { ed.markError(r.error.line); $('#ppOut', sh).innerHTML = teach(dnzErr(r.error)); return; } ed.markError(0); $('#ppOut', sh).innerHTML = `<div class="outcard"><iframe class="webframe page" sandbox="allow-scripts allow-modals"></iframe></div>`; $('#ppOut iframe', sh).srcdoc = Runner.webDoc(r.html, true); return; }
         if (lang === 'web' || lang === 'html') { $('#ppOut', sh).innerHTML = `<div class="outcard"><iframe class="webframe${lang === 'html' ? ' page' : ''}" sandbox="allow-scripts allow-modals"></iframe></div>`; $('#ppOut iframe', sh).srcdoc = Runner.webDoc(ed.value, lang === 'html'); return; }
         $('#ppOut', sh).innerHTML = outCard('Rodando…', true);
         const inp = ($('#ppInT', sh).value || '').split('\n').filter((x, i, a) => x !== '' || i < a.length - 1);
@@ -356,7 +360,7 @@
         if (!r.ok) ed.markError(r.err.line); if (!r.ok && r.err.kind === 'SemEntrada') $('#ppIn', sh).hidden = false;
       };
       $('#ppRun', sh).onclick = go2;
-      $('#ppOpen', sh).onclick = () => { const s = S(); if (lang === 'html') lang = 'site'; s.pg.lang = lang; s.pg.code[lang] = ed.value; SC.save(); closeSheet(true); if (lessonState) { SC.toast('Salvei no editor livre. Abra depois na aba Código.'); } else go('code'); };
+      $('#ppOpen', sh).onclick = () => { const s = S(); if (lang === 'dnz') { s.dnzCode = ed.value; SC.save(); closeSheet(true); if (lessonState) SC.toast('Salvei na aba DNZ. Abra depois.'); else go('dnz'); return; } if (lang === 'html') lang = 'site'; s.pg.lang = lang; s.pg.code[lang] = ed.value; SC.save(); closeSheet(true); if (lessonState) { SC.toast('Salvei no editor livre. Abra depois na aba Código.'); } else go('code'); };
     });
   }
 
@@ -447,6 +451,121 @@
       $('#pgOut').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
   }
+  /* ---------- aba DNZ: a linguagem do Daniel ---------- */
+  const dnzErr = e => ({ t: `Linha ${e.line}: ${SC.inline(e.t).replace(/^<p>|<\/p>$/g, '')}`, x: e.x ? `<p>${SC.inline(e.x)}</p>` : '' });
+  const DNZ_EX = [
+    ['Meu primeiro site', 'pag "Meu site" { fdo escuro; cen }\n\ntit "Olá, mundo!" { cor branco; anim surgir }\n\ntxt "Este é o meu primeiro site em DNZ." { cor cinza }\n\nbot "Clique aqui" {\n    fdo roxo; cor branco; brd 12; esp 15\n    passar { fdo rosa }\n    clicar { msg "Você clicou!" }\n}'],
+    ['Cartão de perfil', 'pag "Meu Perfil" { grad roxo rosa; cen }\n\ncx {\n    fdo branco; brd 20; esp 30; lar 280; som forte\n    anim surgir\n\n    tit "Daniel" { cor roxo }\n    txt "Programador e criador de jogos" { cor cinza }\n\n    lin {\n        txt "JavaScript" { fdo #ede9fe; cor roxo; brd 99; esp 8 }\n        txt "Python" { fdo #ede9fe; cor roxo; brd 99; esp 8 }\n        txt "Jogos" { fdo #ede9fe; cor roxo; brd 99; esp 8 }\n    }\n\n    lnk "Meu GitHub" {\n        ir "https://github.com"\n        cor roxo; neg\n        passar { cor rosa }\n    }\n}'],
+    ['Jogo de cliques', 'v pontos = 0\nc meta = 10\n\npag "Clique Rápido" { fdo #111827; cen }\n\ntit "Pontos: [pontos]" { cor amarelo; tam 40 }\ntxt "Chegue a [meta] pontos!" { cor cinza }\n\nbot "CLIQUE!" {\n    fdo laranja; cor branco; tam 30; brd 100; esp 40\n    anim pulsar\n    passar { fdo vermelho }\n    clicar {\n        pontos + 1\n        se pontos = meta {\n            msg "Você ganhou!"\n            fdo verde\n        }\n    }\n}'],
+    ['Botões com efeitos', 'pag "Efeitos" { fdo preto; cen }\n\ntit "Escolha um botão" { cor branco; anim pular }\n\nlin {\n    bot "Brilha" {\n        fdo roxo; cor branco; esp 15\n        passar { som neon; tam 22 }\n    }\n    bot "Treme" {\n        fdo vermelho; cor branco; esp 15\n        clicar { anim tremer }\n    }\n    bot "Gira" {\n        fdo verde; cor branco; brd 50; esp 15\n        clicar { anim girar }\n    }\n    bot "Some" {\n        fdo azul; cor branco; esp 15\n        clicar { opa 20 }\n    }\n}'],
+    ['Lojinha', 'pag "Minha Loja" { fdo claro; cen }\n\ntit "Loja DNZ" { cor #1e293b }\n\nlin {\n    cx {\n        fdo branco; brd 16; esp 20; som leve; lar 160\n        passar { som forte; subir 6 }\n        sub "Tênis" { tam 20 }\n        txt "R$ 199" { cor verde; neg }\n        bot "Comprar" {\n            fdo preto; cor branco; lar 100%\n            clicar { msg "Tênis no carrinho!" }\n        }\n    }\n    cx {\n        fdo branco; brd 16; esp 20; som leve; lar 160\n        passar { som forte; subir 6 }\n        sub "Boné" { tam 20 }\n        txt "R$ 79" { cor verde; neg }\n        bot "Comprar" {\n            fdo preto; cor branco; lar 100%\n            clicar { msg "Boné no carrinho!" }\n        }\n    }\n}'],
+    ['Cadastro', 'pag "Cadastro" { grad roxo azul; cen }\n\ncx {\n    fdo branco; brd 20; esp 30; lar 280\n\n    tit "Cadastro" { cor roxo }\n    cmp nome { dica "Seu nome"; lar 100% }\n    cmp idade { dica "Sua idade"; tipo numero; lar 100% }\n\n    bot "Enviar" {\n        fdo roxo; cor branco; lar 100%; mrg 8\n        clicar {\n            se idade >= 12 {\n                msg "Bem-vindo, [nome]!"\n            } senao {\n                msg "Você precisa ter 12 anos ou mais"\n            }\n        }\n    }\n}']
+  ];
+  const DNZ_TAB = `### Estrutura
+| DNZ | O que faz | No HTML/CSS/JS |
+| \`{ }\` | abre e fecha um bloco | \`{ }\` ou \`<tag></tag>\` |
+| \`;\` | separa coisas na mesma linha | \`;\` |
+| \`// texto\` | comentário (o programa ignora) | \`// texto\` |
+### Elementos
+| DNZ | O que é | No HTML |
+| \`pag\` | configura a página | \`<body>\` |
+| \`tit\` | título | \`<h1>\` |
+| \`sub\` | subtítulo | \`<h2>\` |
+| \`txt\` | texto | \`<p>\` |
+| \`bot\` | botão | \`<button>\` |
+| \`img\` | imagem | \`<img>\` |
+| \`lnk\` | link | \`<a>\` |
+| \`cx\` | caixa | \`<div>\` |
+| \`lin\` | coisas lado a lado | \`display: flex\` |
+| \`lst\` | lista | \`<ul>\` |
+| \`item\` | item da lista | \`<li>\` |
+| \`cmp\` | campo pra digitar | \`<input>\` |
+### Cores e fundo
+| DNZ | O que faz | No CSS |
+| \`cor\` | cor da letra | \`color\` |
+| \`fdo\` | cor do fundo | \`background\` |
+| \`grad\` | fundo degradê (2 cores) | \`linear-gradient\` |
+| \`opa\` | transparência (0 a 100) | \`opacity\` |
+Cores: \`branco\` \`preto\` \`cinza\` \`vermelho\` \`verde\` \`azul\` \`amarelo\` \`laranja\` \`roxo\` \`rosa\` \`marrom\` \`ciano\` \`dourado\` \`escuro\` \`claro\`, ou um código tipo \`#8b5cf6\`.
+### Texto
+| DNZ | O que faz | No CSS |
+| \`tam\` | tamanho da letra | \`font-size\` |
+| \`neg\` | negrito | \`font-weight: bold\` |
+| \`ita\` | itálico | \`font-style: italic\` |
+| \`fnt\` | fonte | \`font-family\` |
+| \`cen\` | centralizar | \`text-align: center\` |
+Fontes: \`moderna\` \`classica\` \`mono\` \`divertida\` \`grossa\`
+### Tamanho e espaço
+| DNZ | O que faz | No CSS |
+| \`lar\` | largura | \`width\` |
+| \`alt\` | altura | \`height\` |
+| \`esp\` | espaço por dentro | \`padding\` |
+| \`mrg\` | espaço por fora | \`margin\` |
+| \`brd\` | borda arredondada | \`border-radius\` |
+| \`bor\` | linha em volta | \`border\` |
+| \`som\` | sombra: leve, forte, brilho, neon | \`box-shadow\` |
+### Efeitos e animações
+| DNZ | O que faz |
+| \`anim surgir\` | aparece devagar |
+| \`anim pular\` | fica pulando |
+| \`anim girar\` | fica girando |
+| \`anim tremer\` | treme |
+| \`anim pulsar\` | cresce e diminui |
+| \`anim deslizar\` | entra deslizando do lado |
+| \`anim piscar\` | pisca |
+| \`passar { }\` | muda quando passa o mouse |
+| \`subir 5\` | sobe um pouco (bom no passar) |
+| \`clicar { }\` | faz algo quando clica |
+| \`esconder\` / \`mostrar\` | some / aparece |
+### Variáveis
+| DNZ | O que faz | No JavaScript |
+| \`v pontos = 0\` | cria uma variável (pode mudar) | \`let pontos = 0\` |
+| \`c nome = "Daniel"\` | cria uma constante (nunca muda) | \`const nome = "Daniel"\` |
+| \`pontos + 1\` | soma 1 | \`pontos += 1\` |
+| \`pontos - 1\` | tira 1 | \`pontos -= 1\` |
+| \`pontos = 5\` | troca o valor | \`pontos = 5\` |
+| \`"Oi [nome]"\` | coloca a variável no texto | \`\\\`Oi \${nome}\\\`\` |
+### Comparar
+| DNZ | O que significa | No JavaScript |
+| \`se pontos = 10 { }\` | se for igual | \`if (pontos === 10)\` |
+| \`se pontos > 10 { }\` | se for maior | \`if (pontos > 10)\` |
+| \`se pontos < 10 { }\` | se for menor | \`if (pontos < 10)\` |
+| \`se pontos != 10 { }\` | se for diferente | \`if (pontos !== 10)\` |
+| \`senao { }\` | se não | \`else { }\` |
+| \`e\` / \`ou\` | juntar condições | \`&&\` / \`\\|\\|\` |
+### Outros
+| DNZ | O que faz | No JavaScript |
+| \`msg "Oi"\` | mostra uma mensagem | \`alert("Oi")\` |
+| \`rep 5 { }\` | repete 5 vezes | \`for\` |
+| \`ir "link"\` | pra onde o link leva | \`href\` |
+| \`dica "..."\` | texto cinza no campo | \`placeholder\` |
+| \`tipo numero\` | campo só de número | \`type="number"\` |`;
+  let dnzEd = null;
+  function dnzShow(html) {
+    sheet(`<h2>🔎 Ver por dentro</h2><p class="mu small" style="margin:4px 0 12px">Isto é o que o seu código DNZ virou: HTML, CSS e JavaScript de verdade. É isso que o navegador entende!</p><div id="dzIn"></div>`, sh => { new CodeEd.Editor($('#dzIn', sh), { lang: 'html', code: html, minLines: 4, readOnly: true, label: 'index.html (gerado pela DNZ)' }); const ta = $('#dzIn textarea', sh); if (ta) ta.readOnly = true; });
+  }
+  function dnz() {
+    const s = S(); document.body.dataset.course = 'dnz';
+    const cur = s.dnzCode != null ? s.dnzCode : DNZ_EX[0][1];
+    V.innerHTML = `<div class="dzhead"><img src="${LOGO.dnz}" alt=""><div><h1 style="font-size:24px">Linguagem DNZ</h1><div class="mu small">Criada por Daniel Loquetti · vira HTML, CSS e JS</div></div></div>
+      <div class="pgbtns dz3"><button class="btn ghost" id="dzTab">📖 Tabela</button><button class="btn ghost" id="dzEx">✨ Exemplos</button><button class="btn ghost" id="dzAulas">🎓 Aulas</button></div>
+      <div id="dzEd"></div>
+      <div class="pgbtns"><button class="btn ok" id="dzRun">▶ Rodar</button><button class="btn ghost" id="dzIn">🔎 Ver por dentro</button></div>
+      <div class="pgbtns"><button class="btn ghost" id="dzFull">⛶ Tela cheia</button><button class="btn ghost" id="dzDown">⬇️ Baixar index.html</button></div>
+      <div id="dzOut"></div>`;
+    dnzEd = new CodeEd.Editor($('#dzEd'), { lang: 'dnz', code: cur, minLines: 12, label: 'Meu site · DNZ', onChange: v => { s.dnzCode = v; SC.save(); }, onRun: () => run() });
+    const comp = () => { const r = Dnz.compile(dnzEd.value); if (!r.ok) { dnzEd.markError(r.error.line); $('#dzOut').innerHTML = teach(dnzErr(r.error)); setTimeout(() => $('#dzOut').scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 80); return null; } dnzEd.markError(0); return r.html; };
+    const run = (quiet) => { CodeEd.hideKeybar(); const h = comp(); if (!h) return; $('#dzOut').innerHTML = `<div class="outcard"><div class="oh">🖥️ Seu site</div><iframe class="webframe page" sandbox="allow-scripts allow-modals" title="Resultado"></iframe></div>`; $('#dzOut iframe').srcdoc = Runner.webDoc(h, true); if (quiet !== true) setTimeout(() => $('#dzOut iframe').scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 100); if (!s.badges.run1) { s.runs++; SC.save(); } };
+    $('#dzRun').onclick = () => run();
+    $('#dzIn').onclick = () => { const h = comp(); if (h) dnzShow(h); };
+    $('#dzTab').onclick = () => sheet(`<h2>📖 Tabela da DNZ</h2><p class="mu small" style="margin:4px 0 8px">Todas as palavras da linguagem e o que elas viram no HTML, CSS e JavaScript.</p><div class="md">${md(DNZ_TAB)}</div>`);
+    $('#dzEx').onclick = () => sheet(`<h2>✨ Exemplos em DNZ</h2><p class="mu small" style="margin:4px 0 12px">Abra, rode e mude para ver o que acontece.</p><div class="list">${DNZ_EX.map((e, i) => `<button class="li" data-ex="${i}"><span class="e">📄</span><span class="t">${e[0]}</span><span class="x">›</span></button>`).join('')}</div>`, sh => $$('[data-ex]', sh).forEach(b => b.onclick = () => { const e = DNZ_EX[+b.dataset.ex]; if (dnzEd.value.trim() && dnzEd.value !== e[1] && !confirm('Trocar o código atual pelo exemplo?')) return; s.dnzCode = e[1]; SC.save(); closeSheet(); go('dnz'); setTimeout(() => $('#dzRun') && $('#dzRun').click(), 50); }));
+    $('#dzAulas').onclick = () => { trCourse = 'dnz'; go('trilhas'); };
+    $('#dzFull').onclick = () => { const h = comp(); if (!h) return; CodeEd.hideKeybar(); const d = document.createElement('div'); d.className = 'fullsite'; d.innerHTML = `<iframe sandbox="allow-scripts allow-modals" title="Seu site"></iframe><button class="fsx" aria-label="Fechar">✕ Fechar</button>`; document.body.appendChild(d); d.querySelector('iframe').srcdoc = Runner.webDoc(h, true); d.querySelector('.fsx').onclick = () => d.remove(); };
+    $('#dzDown').onclick = () => { const h = comp(); if (!h) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([h], { type: 'text/html' })); a.download = 'index.html'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); SC.toast('⬇️ Baixei o index.html (veja em Downloads)'); };
+    run(true);
+  }
+
   function mySnips(lang) {
     const s = S(), list = s.snippets;
     sheet(`<h2>📂 Meus códigos</h2><p class="mu small" style="margin:4px 0 12px">${list.length ? 'Toque para abrir. Segure o 🗑️ para apagar.' : 'Você ainda não salvou nenhum código. Use 💾 Salvar no editor.'}</p><div class="list">${list.map((x, i) => `<div class="li"><span class="e">${x.lang === 'web' ? '🌐' : `<img src="${LOGO[x.lang]}" width="24" alt="">`}</span><button style="flex:1;text-align:left" data-sn="${i}"><div class="t">${esc(x.name)}</div><div class="d">${PGL[x.lang][0]} · ${new Date(x.at).toLocaleDateString('pt-BR')}</div></button><button class="x" data-del="${i}" aria-label="Apagar">🗑️</button></div>`).join('')}</div>`, sh => {
