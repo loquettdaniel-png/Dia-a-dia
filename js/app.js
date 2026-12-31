@@ -454,109 +454,55 @@
   /* ---------- aba Zelt: a linguagem do Daniel ---------- */
   const zeltErr = e => ({ t: `Linha ${e.line}: ${SC.inline(e.t).replace(/^<p>|<\/p>$/g, '')}`, x: e.x ? `<p>${SC.inline(e.x)}</p>` : '' });
   const Zelt_EX = [
-    ['Meu primeiro site', 'pag "Meu site" { fdo escuro; cen }\n\ntit "Olá, mundo!" { cor branco; anim surgir }\n\ntxt "Este é o meu primeiro site em Zelt." { cor cinza }\n\nbot "Clique aqui" {\n    fdo roxo; cor branco; brd 12; esp 15\n    passar { fdo rosa }\n    clicar { msg "Você clicou!" }\n}'],
-    ['Cartão de perfil', 'pag "Meu Perfil" { grad roxo rosa; cen }\n\ncx {\n    fdo branco; brd 20; esp 30; lar 280; som forte\n    anim surgir\n\n    tit "Daniel" { cor roxo }\n    txt "Programador e criador de jogos" { cor cinza }\n\n    lin {\n        txt "JavaScript" { fdo #ede9fe; cor roxo; brd 99; esp 8 }\n        txt "Python" { fdo #ede9fe; cor roxo; brd 99; esp 8 }\n        txt "Jogos" { fdo #ede9fe; cor roxo; brd 99; esp 8 }\n    }\n\n    lnk "Meu GitHub" {\n        ir "https://github.com"\n        cor roxo; neg\n        passar { cor rosa }\n    }\n}'],
-    ['Jogo de cliques', 'v pontos = 0\nc meta = 10\n\npag "Clique Rápido" { fdo #111827; cen }\n\ntit "Pontos: [pontos]" { cor amarelo; tam 40 }\ntxt "Chegue a [meta] pontos!" { cor cinza }\n\nbot "CLIQUE!" {\n    fdo laranja; cor branco; tam 30; brd 100; esp 40\n    anim pulsar\n    passar { fdo vermelho }\n    clicar {\n        pontos + 1\n        se pontos = meta {\n            msg "Você ganhou!"\n            fdo verde\n        }\n    }\n}'],
-    ['Botões com efeitos', 'pag "Efeitos" { fdo preto; cen }\n\ntit "Escolha um botão" { cor branco; anim pular }\n\nlin {\n    bot "Brilha" {\n        fdo roxo; cor branco; esp 15\n        passar { som neon; tam 22 }\n    }\n    bot "Treme" {\n        fdo vermelho; cor branco; esp 15\n        clicar { anim tremer }\n    }\n    bot "Gira" {\n        fdo verde; cor branco; brd 50; esp 15\n        clicar { anim girar }\n    }\n    bot "Some" {\n        fdo azul; cor branco; esp 15\n        clicar { opa 20 }\n    }\n}'],
-    ['Lojinha', 'pag "Minha Loja" { fdo claro; cen }\n\ntit "Loja Zelt" { cor #1e293b }\n\nlin {\n    cx {\n        fdo branco; brd 16; esp 20; som leve; lar 160\n        passar { som forte; subir 6 }\n        sub "Tênis" { tam 20 }\n        txt "R$ 199" { cor verde; neg }\n        bot "Comprar" {\n            fdo preto; cor branco; lar 100%\n            clicar { msg "Tênis no carrinho!" }\n        }\n    }\n    cx {\n        fdo branco; brd 16; esp 20; som leve; lar 160\n        passar { som forte; subir 6 }\n        sub "Boné" { tam 20 }\n        txt "R$ 79" { cor verde; neg }\n        bot "Comprar" {\n            fdo preto; cor branco; lar 100%\n            clicar { msg "Boné no carrinho!" }\n        }\n    }\n}'],
-    ['Cadastro', 'pag "Cadastro" { grad roxo azul; cen }\n\ncx {\n    fdo branco; brd 20; esp 30; lar 280\n\n    tit "Cadastro" { cor roxo }\n    cmp nome { dica "Seu nome"; lar 100% }\n    cmp idade { dica "Sua idade"; tipo numero; lar 100% }\n\n    bot "Enviar" {\n        fdo roxo; cor branco; lar 100%; mrg 8\n        clicar {\n            se idade >= 12 {\n                msg "Bem-vindo, [nome]!"\n            } senao {\n                msg "Você precisa ter 12 anos ou mais"\n            }\n        }\n    }\n}']
-  ];
-  const Zelt_TAB = `### Estrutura
-| Zelt | O que faz | No HTML/CSS/JS |
-| \`{ }\` | abre e fecha um bloco | \`{ }\` ou \`<tag></tag>\` |
-| \`;\` | separa coisas na mesma linha | \`;\` |
-| \`// texto\` | comentário (o programa ignora) | \`// texto\` |
-### Elementos
-| Zelt | O que é | No HTML |
-| \`pag\` | configura a página | \`<body>\` |
-| \`tit\` | título | \`<h1>\` |
-| \`sub\` | subtítulo | \`<h2>\` |
-| \`txt\` | texto | \`<p>\` |
-| \`bot\` | botão | \`<button>\` |
-| \`img\` | imagem | \`<img>\` |
-| \`lnk\` | link | \`<a>\` |
-| \`cx\` | caixa | \`<div>\` |
-| \`lin\` | coisas lado a lado | \`display: flex\` |
-| \`lst\` | lista | \`<ul>\` |
-| \`item\` | item da lista | \`<li>\` |
-| \`cmp\` | campo pra digitar | \`<input>\` |
-### Cores e fundo
-| Zelt | O que faz | No CSS |
-| \`cor\` | cor da letra | \`color\` |
-| \`fdo\` | cor do fundo | \`background\` |
-| \`grad\` | fundo degradê (2 cores) | \`linear-gradient\` |
-| \`opa\` | transparência (0 a 100) | \`opacity\` |
-Cores: \`branco\` \`preto\` \`cinza\` \`vermelho\` \`verde\` \`azul\` \`amarelo\` \`laranja\` \`roxo\` \`rosa\` \`marrom\` \`ciano\` \`dourado\` \`escuro\` \`claro\`, ou um código tipo \`#8b5cf6\`.
-### Texto
-| Zelt | O que faz | No CSS |
-| \`tam\` | tamanho da letra | \`font-size\` |
-| \`neg\` | negrito | \`font-weight: bold\` |
-| \`ita\` | itálico | \`font-style: italic\` |
-| \`fnt\` | fonte | \`font-family\` |
-| \`cen\` | centralizar | \`text-align: center\` |
-Fontes: \`moderna\` \`classica\` \`mono\` \`divertida\` \`grossa\`
-### Tamanho e espaço
-| Zelt | O que faz | No CSS |
-| \`lar\` | largura | \`width\` |
-| \`alt\` | altura | \`height\` |
-| \`esp\` | espaço por dentro | \`padding\` |
-| \`mrg\` | espaço por fora | \`margin\` |
-| \`brd\` | borda arredondada | \`border-radius\` |
-| \`bor\` | linha em volta | \`border\` |
-| \`som\` | sombra: leve, forte, brilho, neon | \`box-shadow\` |
-### Efeitos e animações
-| Zelt | O que faz |
-| \`anim surgir\` | aparece devagar |
-| \`anim pular\` | fica pulando |
-| \`anim girar\` | fica girando |
-| \`anim tremer\` | treme |
-| \`anim pulsar\` | cresce e diminui |
-| \`anim deslizar\` | entra deslizando do lado |
-| \`anim piscar\` | pisca |
-| \`passar { }\` | muda quando passa o mouse |
-| \`subir 5\` | sobe um pouco (bom no passar) |
-| \`clicar { }\` | faz algo quando clica |
-| \`esconder\` / \`mostrar\` | some / aparece |
-### Variáveis
-| Zelt | O que faz | No JavaScript |
-| \`v pontos = 0\` | cria uma variável (pode mudar) | \`let pontos = 0\` |
-| \`c nome = "Daniel"\` | cria uma constante (nunca muda) | \`const nome = "Daniel"\` |
-| \`pontos + 1\` | soma 1 | \`pontos += 1\` |
-| \`pontos - 1\` | tira 1 | \`pontos -= 1\` |
-| \`pontos = 5\` | troca o valor | \`pontos = 5\` |
-| \`"Oi [nome]"\` | coloca a variável no texto | \`\\\`Oi \${nome}\\\`\` |
-### Comparar
-| Zelt | O que significa | No JavaScript |
-| \`se pontos = 10 { }\` | se for igual | \`if (pontos === 10)\` |
-| \`se pontos > 10 { }\` | se for maior | \`if (pontos > 10)\` |
-| \`se pontos < 10 { }\` | se for menor | \`if (pontos < 10)\` |
-| \`se pontos != 10 { }\` | se for diferente | \`if (pontos !== 10)\` |
-| \`senao { }\` | se não | \`else { }\` |
-| \`e\` / \`ou\` | juntar condições | \`&&\` / \`\\|\\|\` |
-### Outros
-| Zelt | O que faz | No JavaScript |
-| \`msg "Oi"\` | mostra uma mensagem | \`alert("Oi")\` |
-| \`rep 5 { }\` | repete 5 vezes | \`for\` |
-| \`ir "link"\` | pra onde o link leva | \`href\` |
-| \`dica "..."\` | texto cinza no campo | \`placeholder\` |
-| \`tipo numero\` | campo só de número | \`type="number"\` |`;
+     [
+      "Meu primeiro site",
+      "// 1. CABEÇA: as configurações do site\ncab {\n    nome \"Meu site\"\n    icone \"🔥\"\n    tema escuro\n    cor1 roxo\n}\n\n// 2. ESTILOS: o visual de tudo\nest {\n    sub { cor roxo }\n    #oi { passar { subir 4 } }\n}\n\n// 3. O SITE: o que aparece na tela\ntop {\n    tit \"Meu site\"\n    men {\n        lnk \"Sobre\" { ir #sobre }\n        lnk \"Contato\" { ir #contato }\n    }\n}\n\nsec #sobre {\n    sub \"Sobre mim\"\n    txt \"Oi! Eu sou o Daniel e este site foi feito em Zelt.\"\n    bot \"Diga oi\" #oi\n}\n\nsec #contato {\n    sub \"Contato\"\n    frm {\n        cmp nome { dica \"Seu nome\"; obg }\n        are recado { dica \"Sua mensagem\" }\n        bot \"Enviar\"\n    }\n}\n\nrod { txt \"Criado por Daniel Loquetti\" }\n\n// 4. PROGRAMAÇÃO: o que acontece\nprog {\n    #oi clicar { msg \"Oi! Tudo bem?\" }\n}"
+     ],
+     [
+      "Loja",
+      "// 1. CABEÇA\ncab {\n    nome \"Loja do Daniel\"\n    icone \"🛒\"\n    tema escuro\n    cor1 roxo\n}\n\n// 2. ESTILOS\nest {\n    .produto { cen; passar { subir 6; som forte } }\n    .preco { cor verde; neg; tam 20 }\n    .comprar { lar 100% }\n}\n\n// 3. O SITE\ntop {\n    tit \"Loja do Daniel\"\n    men {\n        lnk \"Produtos\" { ir #produtos }\n        lnk \"Contato\" { ir #contato }\n    }\n}\n\nsec #produtos {\n    sub \"Produtos\"\n    txt \"No carrinho: [carrinho] itens\"\n    gra 3 {\n        cx .produto {\n            img \"https://picsum.photos/seed/camisa/400/260\"\n            sub \"Camisa\"\n            txt \"R$ 50\" .preco\n            bot \"Comprar\" .comprar\n        }\n        cx .produto {\n            img \"https://picsum.photos/seed/bone/400/260\"\n            sub \"Boné\"\n            txt \"R$ 30\" .preco\n            bot \"Comprar\" .comprar\n        }\n        cx .produto {\n            img \"https://picsum.photos/seed/tenis/400/260\"\n            sub \"Tênis\"\n            txt \"R$ 199\" .preco\n            bot \"Comprar\" .comprar\n        }\n    }\n}\n\nsec #contato {\n    sub \"Fale comigo\"\n    frm #pedido {\n        cmp nome { dica \"Seu nome\"; obg }\n        esc assunto \"Assunto\" {\n            opc \"Dúvida\"\n            opc \"Troca\"\n            opc \"Elogio\"\n        }\n        are recado { dica \"Sua mensagem\" }\n        bot \"Enviar\"\n    }\n}\n\nrod { txt \"Criado por Daniel Loquetti\" }\n\n// 4. PROGRAMAÇÃO\nprog {\n    v carrinho = 0\n\n    .comprar clicar {\n        carrinho + 1\n        msg \"Foi para o carrinho!\"\n    }\n\n    #pedido enviar {\n        msg \"Valeu, [nome]! Recebi sua mensagem.\"\n    }\n}"
+     ],
+     [
+      "Portfólio",
+      "// 1. CABEÇA\ncab {\n    nome \"Portfólio do Daniel\"\n    icone \"💻\"\n    tema claro\n    cor1 azul\n    desc \"Meus projetos de programação\"\n}\n\n// 2. ESTILOS\nest {\n    #inicio { cen; esp 60 }\n    #inicio tit { tam 44 }\n    .projeto { passar { subir 6; som forte } }\n    .habilidade { fdo #dbeafe; cor azul; brd 99; esp 10; neg }\n\n    // só no celular\n    cel {\n        #inicio tit { tam 30 }\n    }\n}\n\n// 3. O SITE\ntop {\n    tit \"Daniel\"\n    men {\n        lnk \"Projetos\" { ir #projetos }\n        lnk \"Habilidades\" { ir #habilidades }\n        lnk \"Contato\" { ir #contato }\n    }\n}\n\nsec #inicio {\n    tit \"Oi, eu sou o Daniel 👋\"\n    txt \"Eu crio sites, jogos e até a minha própria linguagem de programação.\"\n    bot \"Ver meus projetos\" { ir #projetos }\n}\n\nsec #projetos {\n    sub \"Projetos\"\n    gra 3 {\n        cx .projeto {\n            img \"https://picsum.photos/seed/zelt1/400/250\"\n            sub \"Linguagem Zelt\"\n            txt \"Uma linguagem em português para criar sites.\"\n        }\n        cx .projeto {\n            img \"https://picsum.photos/seed/zelt2/400/250\"\n            sub \"DNZ Racing\"\n            txt \"Um jogo de corrida.\"\n        }\n        cx .projeto {\n            img \"https://picsum.photos/seed/zelt3/400/250\"\n            sub \"Pastas Online\"\n            txt \"Um app para organizar documentos.\"\n        }\n    }\n}\n\nsec #habilidades {\n    sub \"Habilidades\"\n    lin {\n        txt \"HTML\" .habilidade\n        txt \"CSS\" .habilidade\n        txt \"JavaScript\" .habilidade\n        txt \"Python\" .habilidade\n        txt \"Zelt\" .habilidade\n    }\n}\n\nsec #contato {\n    sub \"Contato\"\n    frm #recado {\n        cmp nome { dica \"Seu nome\"; obg }\n        cmp { dica \"Seu email\"; tipo email; obg }\n        are mensagem { dica \"Sua mensagem\" }\n        bot \"Enviar\"\n    }\n}\n\nrod { txt \"Criado por Daniel Loquetti\" }\n\n// 4. PROGRAMAÇÃO\nprog {\n    #recado enviar { msg \"Obrigado, [nome]! Vou responder logo.\" }\n}"
+     ],
+     [
+      "Site de jogo (3 páginas)",
+      "// 1. CABEÇA\ncab {\n    nome \"Clique Mania\"\n    icone \"🎮\"\n    tema escuro\n    cor1 laranja\n}\n\n// 2. ESTILOS\nest {\n    .centro { cen }\n    #botao { tam 30; brd 100; esp 40; anim pulsar }\n    #placar { tam 48; cor amarelo; neg }\n}\n\n// 3. O SITE (com 3 páginas)\ntop {\n    tit \"Clique Mania\"\n    men {\n        lnk \"Início\" { ir #inicio }\n        lnk \"Jogar\" { ir #jogar }\n        lnk \"Regras\" { ir #regras }\n    }\n}\n\npag #inicio {\n    sec .centro {\n        tit \"Bem-vindo ao Clique Mania!\"\n        txt \"Clique o mais rápido que puder e chegue a 20 pontos.\"\n        bot \"Começar a jogar\" { ir #jogar }\n    }\n}\n\npag #jogar {\n    sec .centro {\n        txt \"[pontos]\" #placar\n        bot \"CLIQUE!\" #botao\n        txt \"Meta: [meta] pontos\"\n        bot \"Zerar\" #zerar\n    }\n}\n\npag #regras {\n    sec {\n        sub \"Regras\"\n        tab {\n            lin \"Ação\" \"Pontos\"\n            lin \"Clicar no botão\" \"+1\"\n            lin \"Chegar na meta\" \"Você ganha!\"\n        }\n    }\n}\n\nrod { txt \"Criado por Daniel Loquetti\" }\n\n// 4. PROGRAMAÇÃO\nprog {\n    v pontos = 0\n    c meta = 20\n\n    #botao clicar {\n        pontos + 1\n        se pontos = meta {\n            msg \"Você ganhou! 🏆\"\n            fdo verde\n        }\n    }\n\n    #zerar clicar {\n        pontos = 0\n        #botao fdo laranja\n    }\n}"
+     ],
+     [
+      "Jogo de cliques",
+      "// 1. CABEÇA\ncab { nome \"Clique Rápido\"; fdo #111827; cen }\n\n// 2. ESTILOS\nest {\n    tit { cor amarelo; tam 40 }\n    txt { cor cinza }\n    #clique {\n        fdo laranja; cor branco; tam 30; brd 100; esp 40\n        anim pulsar\n        passar { fdo vermelho }\n    }\n}\n\n// 3. O SITE\ntit \"Pontos: [pontos]\"\ntxt \"Chegue a [meta] pontos!\"\nbot \"CLIQUE!\" #clique\n\n// 4. PROGRAMAÇÃO\nprog {\n    v pontos = 0\n    c meta = 10\n\n    #clique clicar {\n        pontos + 1\n        se pontos = meta {\n            msg \"Você ganhou!\"\n            fdo verde\n        }\n    }\n}"
+     ],
+     [
+      "Cartão de perfil",
+      "// 1. CABEÇA\ncab { nome \"Meu Perfil\"; grad roxo rosa; cen }\n\n// 2. ESTILOS\nest {\n    .perfil { fdo branco; brd 20; esp 30; lar 280; som forte; anim surgir }\n    tit { cor roxo }\n    txt { cor cinza }\n    .tag { fdo #ede9fe; cor roxo; brd 99; esp 8 }\n    lnk { cor roxo; neg; passar { cor rosa } }\n}\n\n// 3. O SITE\ncx .perfil {\n    tit \"Daniel\"\n    txt \"Programador e criador de jogos\"\n    lin {\n        txt \"JavaScript\" .tag\n        txt \"Python\" .tag\n        txt \"Jogos\" .tag\n    }\n    lnk \"Meu GitHub\" { ir \"https://github.com\" }\n}"
+     ],
+     [
+      "Botões com efeitos",
+      "// 1. CABEÇA\ncab { nome \"Efeitos\"; fdo preto; cen }\n\n// 2. ESTILOS\nest {\n    tit { cor branco; anim pular }\n    bot { cor branco; esp 15 }\n    #brilha { fdo roxo; passar { som neon; tam 22 } }\n    #treme { fdo vermelho }\n    #gira { fdo verde; brd 50 }\n    #some { fdo azul }\n}\n\n// 3. O SITE\ntit \"Escolha um botão\"\nlin {\n    bot \"Brilha\" #brilha\n    bot \"Treme\" #treme\n    bot \"Gira\" #gira\n    bot \"Some\" #some\n}\n\n// 4. PROGRAMAÇÃO\nprog {\n    #treme clicar { anim tremer }\n    #gira clicar { anim girar }\n    #some clicar { opa 20 }\n}"
+     ]
+    ];
+  const Zelt_TAB = "### As 4 partes do arquivo\nTodo arquivo `.zelt` organizado tem 4 partes, **sempre nesta ordem**:\n| Parte | O que é | Vira no site |\n| `cab { }` | cabeça: as configurações (nome, ícone, tema) | o `<head>` |\n| `est { }` | estilos: o visual de tudo, num lugar só | o CSS |\n| o site | o que aparece na tela (topo, seções, rodapé) | o HTML |\n| `prog { }` | programação: variáveis e o que acontece | o JavaScript |\nRegra: **se repete, vai pro `est`**. Se é só uma vez, pode escrever na frente: `tit \"Oi\" { cor azul }`.\n### cab: configurações\n| Zelt | O que faz | No HTML/CSS |\n| `nome \"Meu site\"` | nome na aba do navegador | `<title>` |\n| `icone \"🔥\"` | ícone da aba | `<link rel=\"icon\">` |\n| `tema escuro` | tema pronto: `escuro` ou `claro` | cores do site todo |\n| `cor1 roxo` | cor principal (botões, links, menu) | `--cor1` |\n| `cor2 rosa` | segunda cor | `--cor2` |\n| `fnt moderna` | fonte do site todo | `font-family` |\n| `desc \"...\"` | descrição (aparece no Google) | `<meta name=\"description\">` |\n### est: estilos\n| Zelt | Vale para | No CSS |\n| `tit { cor roxo }` | **todos** os títulos | `h1 { }` |\n| `.cartao { esp 20 }` | quem tem `.cartao` | `.cartao { }` |\n| `#topo { fdo preto }` | o elemento com nome `#topo` | `#topo { }` |\n| `men lnk { neg }` | links que estão no menu | `nav a { }` |\n| `passar { }` | quando passa o mouse | `:hover` |\n| `cel { }` | só no celular | `@media (max-width: 700px)` |\n### Nomes e classes\n| Zelt | O que faz | No HTML |\n| `bot \"Comprar\" #comprar` | dá um **nome** (só um elemento tem) | `id=\"comprar\"` |\n| `cx .cartao { }` | dá uma **classe** (vários podem ter) | `class=\"cartao\"` |\n| `txt \"Oi\" .grande .roxo` | várias classes juntas | `class=\"grande roxo\"` |\n### Partes do site\n| Zelt | O que é | No HTML |\n| `top { }` | topo do site (nome e menu) | `<header>` |\n| `men { }` | menu com os links | `<nav>` |\n| `sec #sobre { }` | uma seção (parte da página) | `<section id=\"sobre\">` |\n| `rod { }` | rodapé, lá embaixo | `<footer>` |\n| `gra 3 { }` | grade com 3 colunas (no celular vira 1) | `display: grid` |\n| `pag #loja { }` | uma página (o site pode ter várias) | `<main>` |\n| `ir #sobre` | no `lnk` ou `bot`: vai até a seção ou página | `href=\"#sobre\"` |\n### Elementos\n| Zelt | O que é | No HTML |\n| `tit` | título | `<h1>` |\n| `sub` | subtítulo | `<h2>` |\n| `txt` | texto | `<p>` |\n| `bot` | botão | `<button>` |\n| `img \"link\"` | imagem | `<img>` |\n| `vid \"link do YouTube\"` | vídeo | `<iframe>` |\n| `lnk` | link | `<a>` |\n| `cx` | caixa | `<div>` |\n| `lin` | coisas lado a lado | `display: flex` |\n| `lst` / `item` | lista / item da lista | `<ul>` / `<li>` |\n| `tab { lin \"A\" \"B\" }` | tabela (a 1ª `lin` é o cabeçalho) | `<table>` |\n### Formulários\n| Zelt | O que é | No HTML |\n| `frm { }` | formulário | `<form>` |\n| `cmp nome { }` | campo de uma linha | `<input>` |\n| `are recado { }` | caixa de texto grande | `<textarea>` |\n| `esc cor { opc \"Azul\" }` | lista de escolhas | `<select>` / `<option>` |\n| `dica \"...\"` | texto cinza no campo | `placeholder` |\n| `obg` | obrigatório preencher | `required` |\n| `tipo email` | `numero`, `email`, `senha`, `data`, `telefone`, `cor` | `type=\"email\"` |\n| `enviar { }` | o que acontece ao enviar | `submit` |\n### Cores e fundo\n| Zelt | O que faz | No CSS |\n| `cor` | cor da letra | `color` |\n| `fdo` | cor do fundo | `background` |\n| `fdo img \"link\"` | imagem de fundo | `background: url()` |\n| `grad` | fundo degradê (2 cores) | `linear-gradient` |\n| `opa` | transparência (0 a 100) | `opacity` |\nCores: `branco` `preto` `cinza` `vermelho` `verde` `azul` `amarelo` `laranja` `roxo` `rosa` `marrom` `ciano` `dourado` `escuro` `claro`, ou um código tipo `#8b5cf6`.\n### Texto\n| Zelt | O que faz | No CSS |\n| `tam` | tamanho da letra | `font-size` |\n| `neg` | negrito | `font-weight: bold` |\n| `ita` | itálico | `font-style: italic` |\n| `fnt` | fonte | `font-family` |\n| `cen` | centralizar | `text-align: center` |\nFontes: `moderna` `classica` `mono` `divertida` `grossa`\n### Tamanho e espaço\n| Zelt | O que faz | No CSS |\n| `lar` | largura | `width` |\n| `alt` | altura | `height` |\n| `esp` | espaço por dentro | `padding` |\n| `mrg` | espaço por fora | `margin` |\n| `brd` | borda arredondada | `border-radius` |\n| `bor` | linha em volta | `border` |\n| `som` | sombra: leve, forte, brilho, neon | `box-shadow` |\n### Efeitos e animações\n| Zelt | O que faz |\n| `anim surgir` | aparece devagar |\n| `anim pular` | fica pulando |\n| `anim girar` | fica girando |\n| `anim tremer` | treme |\n| `anim pulsar` | cresce e diminui |\n| `anim deslizar` | entra deslizando do lado |\n| `anim piscar` | pisca |\n| `subir 5` | sobe um pouco (bom no `passar`) |\n| `esconder` / `mostrar` | some / aparece |\n### prog: programação\n| Zelt | O que faz | No JavaScript |\n| `v pontos = 0` | cria uma variável (pode mudar) | `let pontos = 0` |\n| `c meta = 10` | cria uma constante (nunca muda) | `const meta = 10` |\n| `#comprar clicar { }` | quando clicar no `#comprar` | `addEventListener(\"click\")` |\n| `.cartao clicar { }` | quando clicar em qualquer `.cartao` | `querySelectorAll` |\n| `#form enviar { }` | quando enviar o formulário | `\"submit\"` |\n| `#campo mudar { }` | quando digitar no campo | `\"input\"` |\n| `abrir { }` | assim que o site abre | (roda no começo) |\n| `#caixa esconder` | mexe em outro elemento | `caixa.style...` |\n### Variáveis e contas\n| Zelt | O que faz | No JavaScript |\n| `pontos + 1` | soma 1 | `pontos += 1` |\n| `pontos - 1` | tira 1 | `pontos -= 1` |\n| `pontos = 5` | troca o valor | `pontos = 5` |\n| `\"Oi [nome]\"` | coloca a variável no texto | `\\`Oi ${nome}\\`` |\n### Comparar\n| Zelt | O que significa | No JavaScript |\n| `se pontos = 10 { }` | se for igual | `if (pontos === 10)` |\n| `se pontos > 10 { }` | se for maior | `if (pontos > 10)` |\n| `se pontos < 10 { }` | se for menor | `if (pontos < 10)` |\n| `se pontos != 10 { }` | se for diferente | `if (pontos !== 10)` |\n| `senao { }` | se não | `else { }` |\n| `e` / `ou` | juntar condições | `&&` / `\\|\\|` |\n### Outros\n| Zelt | O que faz | No JavaScript |\n| `msg \"Oi\"` | mostra uma mensagem | `alert(\"Oi\")` |\n| `rep 5 { }` | repete 5 vezes | `for` |\n| `// texto` | comentário (o programa ignora) | `// texto` |\n| `;` | separa coisas na mesma linha | `;` |";
   let zeltEd = null;
   function zeltShow(html) {
     sheet(`<h2>🔎 Ver por dentro</h2><p class="mu small" style="margin:4px 0 12px">Isto é o que o seu código Zelt virou: HTML, CSS e JavaScript de verdade. É isso que o navegador entende!</p><div id="dzIn"></div>`, sh => { new CodeEd.Editor($('#dzIn', sh), { lang: 'html', code: html, minLines: 4, readOnly: true, label: 'index.html (gerado pela Zelt)' }); const ta = $('#dzIn textarea', sh); if (ta) ta.readOnly = true; });
   }
   function zelt() {
     const s = S(); document.body.dataset.course = 'zelt';
+    if (s.zeltCode === 'pag "Meu site" { fdo escuro; cen }\n\ntit "Olá, mundo!" { cor branco; anim surgir }\n\ntxt "Este é o meu primeiro site em Zelt." { cor cinza }\n\nbot "Clique aqui" {\n    fdo roxo; cor branco; brd 12; esp 15\n    passar { fdo rosa }\n    clicar { msg "Você clicou!" }\n}') s.zeltCode = null; // modelo antigo → modelo organizado
     const cur = s.zeltCode != null ? s.zeltCode : Zelt_EX[0][1];
     V.innerHTML = `<div class="dzhead"><img src="${LOGO.zelt}" alt=""><div><h1 style="font-size:24px">Linguagem Zelt</h1><div class="mu small">Criada por Daniel Loquetti · vira HTML, CSS e JS</div></div></div>
       <div class="pgbtns dz3"><button class="btn ghost" id="dzTab">📖 Tabela</button><button class="btn ghost" id="dzEx">✨ Exemplos</button><button class="btn ghost" id="dzAulas">🎓 Aulas</button></div>
       <div id="dzEd"></div>
-      <div class="pgbtns"><button class="btn ok" id="dzRun">▶ Rodar</button><button class="btn ghost" id="dzIn">🔎 Ver por dentro</button></div>
+      <div class="pgbtns dz3"><button class="btn ok" id="dzRun">▶ Rodar</button><button class="btn ghost" id="dzFix">🧹 Arrumar</button><button class="btn ghost" id="dzIn">🔎 Por dentro</button></div>
       <div class="pgbtns dz3"><button class="btn ghost" id="dzFull">⛶ Tela cheia</button><button class="btn ghost" id="dzDown">⬇️ Site</button><button class="btn ghost" id="zeltSrc">💾 .zelt</button></div>
       <div id="dzOut"></div>`;
     zeltEd = new CodeEd.Editor($('#dzEd'), { lang: 'zelt', code: cur, minLines: 12, label: 'Meu site · Zelt', onChange: v => { s.zeltCode = v; SC.save(); }, onRun: () => run() });
     const comp = () => { const r = Zelt.compile(zeltEd.value); if (!r.ok) { zeltEd.markError(r.error.line); $('#dzOut').innerHTML = teach(zeltErr(r.error)); setTimeout(() => $('#dzOut').scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 80); return null; } zeltEd.markError(0); return r.html; };
     const run = (quiet) => { CodeEd.hideKeybar(); const h = comp(); if (!h) return; $('#dzOut').innerHTML = `<div class="outcard"><div class="oh">🖥️ Seu site</div><iframe class="webframe page" sandbox="allow-scripts allow-modals" title="Resultado"></iframe></div>`; $('#dzOut iframe').srcdoc = Runner.webDoc(h, true); if (quiet !== true) setTimeout(() => $('#dzOut iframe').scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 100); if (!s.badges.run1) { s.runs++; SC.save(); } };
     $('#dzRun').onclick = () => run();
+    $('#dzFix').onclick = () => { const v = Zelt.arrumar(zeltEd.value); if (v === zeltEd.value) { SC.toast('🧹 Já está arrumado!'); return; } zeltEd.set(v); s.zeltCode = v; SC.save(); SC.toast('🧹 Código arrumado!'); };
     $('#dzIn').onclick = () => { const h = comp(); if (h) zeltShow(h); };
     $('#dzTab').onclick = () => sheet(`<h2>📖 Tabela da Zelt</h2><p class="mu small" style="margin:4px 0 8px">Todas as palavras da linguagem e o que elas viram no HTML, CSS e JavaScript.</p><div class="md">${md(Zelt_TAB)}</div>`);
     $('#dzEx').onclick = () => sheet(`<h2>✨ Exemplos em Zelt</h2><p class="mu small" style="margin:4px 0 12px">Abra, rode e mude para ver o que acontece.</p><div class="list">${Zelt_EX.map((e, i) => `<button class="li" data-ex="${i}"><span class="e">📄</span><span class="t">${e[0]}</span><span class="x">›</span></button>`).join('')}</div>`, sh => $$('[data-ex]', sh).forEach(b => b.onclick = () => { const e = Zelt_EX[+b.dataset.ex]; if (zeltEd.value.trim() && zeltEd.value !== e[1] && !confirm('Trocar o código atual pelo exemplo?')) return; s.zeltCode = e[1]; SC.save(); closeSheet(); go('zelt'); setTimeout(() => $('#dzRun') && $('#dzRun').click(), 50); }));

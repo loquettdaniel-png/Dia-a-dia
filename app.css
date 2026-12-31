@@ -399,3 +399,4 @@ body.lesson #view { padding-top: calc(var(--top) + 76px); padding-bottom: calc(v
 .dzhead { display: flex; gap: 14px; align-items: center; margin: 6px 2px 12px; } .dzhead img { width: 54px; height: 54px; border-radius: 14px; }
 .md h3 { margin: 18px 0 6px; }
 .pgbtns.dz3 { display: grid; grid-template-columns: repeat(3, 1fr); } .pgbtns.dz3 .btn { padding-left: 4px; padding-right: 4px; min-width: 0; }
+.k-id { color: #a3e635; } [data-theme="light"] .k-id, .light .k-id { color: #4d7c0f; } .k-part { color: #f472b6; font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
