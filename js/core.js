@@ -5,6 +5,7 @@
   const DEF = () => ({ v: 1, name: '', av: '🦊', first: 'py', started: today(), xp: 0, days: {}, done: {}, ex: {}, mistakes: {}, cfg: { theme: 'dark', fs: 16, cfs: 14, autoClose: true, sound: true, vib: true }, snippets: [], pg: { lang: 'py', code: {}, input: {} }, badges: {}, last: '', daily: {}, dailyN: 0, runs: 0, fixed: 0, perfectRun: 0, certs: {} });
   let S;
   try { S = Object.assign(DEF(), JSON.parse(localStorage.getItem(KEY) || '{}')); S.cfg = Object.assign(DEF().cfg, S.cfg); } catch (e) { S = DEF(); }
+  if (S.last === 'zelt') S.last = S.first; if (S.first === 'zelt') S.first = 'js'; // a Zelt saiu do app
   // uma vez: tira os emojis do código guardado dos exercícios (os exercícios não usam mais emojis)
   if (!S.noEmo) { const E = /[ \t]?[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u{FE0F}\u{200D}\u{20E3}]+/gu; for (const k in S.ex) if (S.ex[k] && typeof S.ex[k].code === 'string') S.ex[k].code = S.ex[k].code.replace(E, ''); S.noEmo = 1; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   let saveT = 0;
@@ -69,7 +70,6 @@
         case 'need': case 'ban': { const i = rest.indexOf(' :: '); (step[d] = step[d] || []).push([rest.slice(0, i).trim(), rest.slice(i + 4).trim()]); break; }
         case 'web': step.web = true; break;
         case 'html': step.html = true; break;
-        case 'zelt': step.html = true; step.zelt = true; break;
         case 'check': { const i = rest.lastIndexOf(' :: '); (step.checks = step.checks || []).push([rest.slice(0, i).trim(), rest.slice(i + 4).trim()]); break; }
         case 'free': step.free = true; break;
         case 'after': step.after = rest; break;
@@ -81,7 +81,7 @@
     if (!C.tests) C.modules.forEach(mo => mo.lessons.forEach(l => l.steps.forEach(st => { if (st.ex != null && st.out != null && st.tests) st.tests.unshift({ in: st.in || [], out: st.out }); })));
     return C;
   }
-  const ready = Promise.all(['py', 'js', 'lua', 'site', 'zelt'].map(id => fetch(`content/${id}.txt`).then(r => r.text()))).then(ts => ts.forEach(t => course(parseCourse(t))));
+  const ready = Promise.all(['py', 'js', 'lua', 'site'].map(id => fetch(`content/${id}.txt`).then(r => r.text()))).then(ts => ts.forEach(t => course(parseCourse(t))));
 
   /* --- XP, nível, sequência --- */
   const lvlOf = xp => Math.floor(Math.sqrt(xp / 60)) + 1;
@@ -176,8 +176,8 @@
         const spec = l.slice(3).trim().split(/\s+/), bl = spec[0] || lang, flags = spec.slice(1); const buf = []; i++;
         while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]); i++;
         const code = buf.join('\n'), id = 'b' + (++blockId); BLOCKS[id] = { code, lang: bl, input: (flags.find(f => f.startsWith('in=')) || '').slice(3).split('|').filter(Boolean) };
-        const can = ['js', 'py', 'lua', 'web', 'html', 'zelt'].includes(bl) && !flags.includes('norun');
-        const name = { js: 'JavaScript', py: 'Python', lua: 'Lua', web: 'JavaScript (página)', html: 'Página (HTML · CSS · JS)', zelt: 'Zelt', txt: 'Saída', roblox: 'Lua · Roblox Studio' }[bl] || bl;
+        const can = ['js', 'py', 'lua', 'web', 'html'].includes(bl) && !flags.includes('norun');
+        const name = { js: 'JavaScript', py: 'Python', lua: 'Lua', web: 'JavaScript (página)', html: 'Página (HTML · CSS · JS)', txt: 'Saída', roblox: 'Lua · Roblox Studio' }[bl] || bl;
         h += `<div class="cblock" data-b="${id}"><div class="ch"><span class="dot"></span>${name}<span class="sp"></span>${can ? `<button class="cp" data-cb="try">✏️ Editar</button><button class="run" data-cb="run">▶ Rodar</button>` : `<button class="cp" data-cb="copy">Copiar</button>`}</div><pre>${bl === 'txt' ? esc(code) : CodeEd.hl(code, bl === 'web' ? 'js' : bl === 'roblox' ? 'lua' : bl)}</pre><div class="outw" hidden></div></div>`;
         continue;
       }

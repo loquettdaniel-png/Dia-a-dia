@@ -24,7 +24,6 @@
     html: {}
   };
   function hl(code, lang) {
-    if (lang === 'zelt') return window.Zelt ? Zelt.hl(code) : esc(code);
     const L = LANGS[lang];
     if (!L || !L.re) return hlHtml(code);
     let out = '', last = 0, m; const re = new RegExp(L.re.source, L.re.flags);
@@ -64,7 +63,6 @@
     js: ['⇥', '>=', '!==', '<=', '===', '>', '<', '=', '(', ')', '{', '}', '[', ']', '"', "'", '`', ';', '+', '-', '*', '/', '!', '&&', '||', '.', ',', ':', '=>', '$', '_', '%'],
     py: ['⇥', '>=', '!=', '<=', '==', '>', '<', '=', '(', ')', ':', '"', "'", '[', ']', '{', '}', '+', '-', '*', '/', '.', ',', '#', '_', '%', 'f"'],
     lua: ['⇥', '>=', '~=', '<=', '==', '>', '<', '(', ')', '"', "'", '..', '=', '{', '}', '[', ']', '#', '+', '-', '*', '/', '.', ',', ':', '_', '%', 'end'],
-    zelt: ['⇥', '{', '}', '"', ';', '#', '[', ']', '=', '+', '-', '>', '<', '!=', '>=', '<=', '//', '%', '*', '/'],
     html: ['⇥', '<', '>', '</', '"', '=', '{', '}', ':', ';', '(', ')', '.', '#', "'", '`', '${', '>=', '!==', '<=', '===', '=>', '+', '-', '!', '&&', '||', ',', '_', '%']
   };
   let active = null;
@@ -102,7 +100,7 @@
   class Editor {
     constructor(host, { lang = 'js', code = '', onChange, onRun, runLabel, label, minLines = 5, readOnly = false } = {}) {
       this.runLabel = runLabel; this.lang = lang; this.onChange = onChange; this.onRun = onRun; this.minLines = minLines;
-      host.innerHTML = `<div class="editor"><div class="eh"><span class="dot"></span><span class="lbl">${esc(label || ({ js: 'JavaScript', py: 'Python', lua: 'Lua', html: 'Site · HTML + CSS + JS', zelt: 'Zelt' })[lang])}</span><span class="sp"></span><button data-e="copy">Copiar</button><button data-e="clear">Limpar</button></div><div class="eb"><div class="gut"></div><div class="ew"><pre class="hl" aria-hidden="true"></pre><textarea class="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Editor de código"></textarea></div></div></div>`;
+      host.innerHTML = `<div class="editor"><div class="eh"><span class="dot"></span><span class="lbl">${esc(label || ({ js: 'JavaScript', py: 'Python', lua: 'Lua', html: 'Site · HTML + CSS + JS' })[lang])}</span><span class="sp"></span><button data-e="copy">Copiar</button><button data-e="clear">Limpar</button></div><div class="eb"><div class="gut"></div><div class="ew"><pre class="hl" aria-hidden="true"></pre><textarea class="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Editor de código"></textarea></div></div></div>`;
       this.el = host.firstChild; this.ta = this.el.querySelector('textarea'); this.pre = this.el.querySelector('pre'); this.gut = this.el.querySelector('.gut'); this.ew = this.el.querySelector('.ew');
       this.ta.value = code; this.ta.readOnly = readOnly; this.errLine = 0;
       this.ta.addEventListener('input', () => { this.errLine = 0; this.refresh(); this.onChange && this.onChange(this.ta.value); });
@@ -138,7 +136,7 @@
         const ls = v.lastIndexOf('\n', s - 1) + 1, line = v.slice(ls, s), ind = line.match(/^[ \t]*/)[0], tr = line.trimEnd();
         let extra = '';
         if (this.lang === 'py' && /:\s*(#.*)?$/.test(tr)) extra = '    ';
-        if ((this.lang === 'js' || this.lang === 'html' || this.lang === 'zelt') && /[{[(]$/.test(tr)) extra = '    ';
+        if ((this.lang === 'js' || this.lang === 'html') && /[{[(]$/.test(tr)) extra = '    ';
         if (this.lang === 'html' && /<(html|head|body|div|section|ul|ol|nav|header|footer|main|style|script|form|table|tr|article|label|button)\b[^>]*>$/i.test(tr)) { const tg = tr.match(/<(\w+)[^>]*>$/)[1]; if (v.slice(s).startsWith('</' + tg)) { this.insert('\n' + ind + '    ' + '\n' + ind); const p = s + 1 + ind.length + 4; ta.setSelectionRange(p, p); return; } extra = '    '; }
         if (this.lang === 'lua' && (/\b(then|do|else|repeat)\s*$/.test(tr) || /\bfunction\b[^)]*\)\s*$/.test(tr) || /[{(]$/.test(tr))) extra = '    ';
         const next = v[s];
