@@ -1,6 +1,6 @@
 /* StudyCode · editor de código com cores, números de linha e teclado de símbolos */
 (function () {
-  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const W = s => new Set(s.split(' '));
   const LANGS = {
     js: {
